@@ -891,9 +891,13 @@ summary {
 
 .overview-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-items: start;
+}
+
+.overview-grid-with-change {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
 }
 
 .data-panel {
@@ -932,24 +936,23 @@ summary {
   font-size: 13px;
 }
 
-.portrait-panel {
-  padding: 28px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
-  background: var(--muted);
+.overview-month-change {
+  padding-block: 30px;
+  border-top: 2px solid var(--primary);
 }
 
-.portrait-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+.overview-month-change > p {
+  max-inline-size: 15em;
   margin-bottom: 16px;
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
-.portrait-head h2 {
-  font-size: 23px;
-  font-weight: 400;
+.overview-month-change strong {
+  color: var(--primary);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .portrait-seal {
@@ -962,7 +965,6 @@ summary {
   color: var(--muted-foreground);
 }
 
-.portrait-panel > p,
 .method-details p,
 .method-details li {
   font-size: 14px;
@@ -1803,8 +1805,11 @@ summary {
     padding-left: 0;
     border-left: 0;
   }
-  .overview-grid {
+  .overview-grid-with-change {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .overview-month-change > p {
+    max-inline-size: none;
   }
   .book-grid:not(.book-list) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1855,7 +1860,6 @@ summary {
     gap: 24px 16px;
   }
   .data-panel,
-  .portrait-panel,
   .settings-connection {
     padding: 20px;
   }

@@ -29,6 +29,7 @@ import {
   resumedPublicView,
 } from '@/lib/analytics'
 import { flow, message, queries, useAction } from '@/lib/business'
+import { overviewMonthChange } from '@/lib/overview-month-change'
 import { saveView, selectViewOwner, views, viewVersion } from '@/lib/view-memory'
 import { readingPath, reportView } from '@/navigation'
 
@@ -498,6 +499,7 @@ export function WorkspaceContent({
     }
   }, [viewKey, saved, location.hash, memoryVersion])
   const monthlyModule = report.modules.find((module) => module.id === 2)
+  const monthChange = view === 'overview' ? overviewMonthChange(report.insights?.comparison) : null
   const month = params.get('month') ?? ''
   const bookId = params.get('book') ?? '全部'
   const pathFor = (target: string) => readingPath(location.pathname, location.search, target)
@@ -668,7 +670,9 @@ export function WorkspaceContent({
               </div>
             ))}
           </section>
-          <div className="overview-grid">
+          <div
+            className={monthChange ? 'overview-grid overview-grid-with-change' : 'overview-grid'}
+          >
             <div className="overview-main">
               {monthlyModule && (
                 <ReportModule
@@ -684,21 +688,17 @@ export function WorkspaceContent({
                 查看深度报告 →
               </Link>
             </div>
-            <section className="portrait-panel">
-              <div className="portrait-head">
-                <h2>{report.portrait.title}</h2>
-                <span className="portrait-seal">阅读画像</span>
-              </div>
-              <p>{report.portrait.text}</p>
-              <details className="method-details">
-                <summary>查看画像依据</summary>
-                <ul>
-                  {report.portrait.evidence.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </details>
-            </section>
+            {monthChange && (
+              <section className="data-panel overview-month-change" aria-label="月度比较">
+                <p>
+                  {monthChange.context}
+                  <strong>{monthChange.result}</strong>。
+                </p>
+                <Link className="text-link" to={monthPath(monthChange.month)}>
+                  查看 {monthChange.monthLabel}明细
+                </Link>
+              </section>
+            )}
           </div>
           <div className="section-heading">
             <h2>最近阅读</h2>
