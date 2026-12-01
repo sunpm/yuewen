@@ -4,7 +4,7 @@
 
 ## 当前阶段
 
-笔记复盘：pending。先从概览划线进入同书笔记，再完善分页筛选的空结果。年度类别比较先核对数据覆盖。[分期实施与验收](docs/plans/note-review.md)
+笔记复盘：同书回看、分页空结果和年度数据核对均为 complete。两个完整年的可复算样本来自模拟报告，读者年度类别比较界面为 pending。[分期状态](docs/plans/note-review.md) · [验证与计数](docs/quality-log.md#pc-note-review-2026-12-01)
 
 PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull/55) 已合入主分支。概览从月度变化进入同一份报告的月份统计、书榜和笔记。桌面模拟示例已验收，真实实例和存档未联调。[分步方案](docs/plans/report-experience.md#overview-monthly-change) · [质量记录与截图](docs/quality-log.md#pc-monthly-review-2026-12-01)
 
@@ -28,7 +28,7 @@ PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull
 
 ## 下一步
 
-执行[笔记复盘计划](docs/plans/note-review.md)第一期，核对从概览划线到同一份报告、同一本书的路径。有可用实例或存档时再补月度复盘联调。
+取得获准使用且覆盖两个完整自然年的实例报告或存档后，复核笔记日期、一级分类和采集完整性，再决定是否展示年度变化。有真实样本时补验同书回看、分页筛选和月度复盘。
 
 自部署的本地实现与检查见[质量记录](docs/quality-log.md#self-host-2026-11-21)。后续在可启动 Chrome 的环境补 PC/H5 关键交互；远端 Access、部署按钮、真实上游和生产恢复均留给实例部署者主动验收。
 
