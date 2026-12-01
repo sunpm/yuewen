@@ -32,6 +32,8 @@ PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull
 
 ## 下一步
 
+公开官网、同域 PC 示例和个人实例的发布目标与操作顺序已确认；接续时先核对 PR 最新提交与远端资源。[发布方案](docs/plans/website.md#production-handoff)
+
 历史统计剩余专项为真实授权来源与上海跨日、跨月、跨年采样。有可用样本时复验月末白天的日记录、月报和年末偏好能在周期结束后补采。[本地覆盖与剩余项](docs/plans/reading-history.md#本地验收结果)
 
 有获准使用的真实实例与历史快照后，补验采集恢复和只读存档。[分批方案](docs/plans/report-experience.md#pc-layout-theme-review)

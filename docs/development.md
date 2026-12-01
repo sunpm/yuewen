@@ -1,6 +1,6 @@
 # 开发说明
 
-实例运行于 Cloudflare Workers + D1，本地开发、部署和更新见[自部署说明](self-host-cloudflare.md)。Netlify 的生产站和 PR 预览均提供 PC 模拟示例，可直接打开 `/demo?range=2025`，或刷新带有月份筛选的示例链接。
+实例运行于 Cloudflare Workers + D1，本地开发、部署和更新见[自部署说明](self-host-cloudflare.md)。Netlify 按根目录的 `netlify.toml` 将 Astro 官网发布到根目录、PC 公开示例发布到 `/me/`。旧 `/demo` 链接保留查询参数跳转。个人 Worker 仍从根路径提供 PC 和 H5。
 
 PC：React/Vite，`web/`；H5：Vue/Vant，`web-mobile/`；共用图表、采集契约和导出见 `client/`、`shared/`。`pnpm build` 顺序生成 `dist/` 和 `dist/m/`。构建后执行类型检查可同时得到 Vant 自动生成的声明文件。
 

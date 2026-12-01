@@ -1,5 +1,24 @@
 # 官网与说明文档
 
+<a id="production-handoff"></a>
+
+## 公开站与私有实例发布方案
+
+2026-12-01 · 发布 `pending`。公开页和私有实例分别部署。
+
+| 地址 | 用途 | 发布目标 |
+| --- | --- | --- |
+| `read.sunpm.me/` | 官网、`/docs/` 指南、`/sample/` 年鉴 | 现有 Netlify 项目，使用仓库根 `netlify.toml` |
+| `read.sunpm.me/me/` | 2025 年可交互 PC 示例 | 同一 Netlify 产物的 `me/`，旧 `/demo` 链接保留查询并跳转 |
+| `my-read.sunpm.me` | 个人 PC/H5、采集与存档 | 独立 Cloudflare Worker 和专用 D1；Access 仅允许当前 Cloudflare 账户的完整邮箱 |
+
+1. 查看 [PR #58](https://github.com/sunpm/yuewen/pull/58) 最新提交的 Netlify 预览。检查官网首页「翻开示例报告」进入 `/me/`，书架到同书笔记可操作、刷新可恢复；`/sample/`、`/docs/`、`/pagefind/pagefind.js` 可读，错误官网路径返回 404。
+2. 预览通过后合入 `main`。确认 Netlify 生产部署状态为 `ready`，其 `published_deploy.commit_ref` 等于合并提交，再在正式域名复查以上路径。
+3. 私有实例先核对当前账户、`my-read` Worker、D1 及子域占用。确认是本实例的专用 D1 后，使用包含其实际 `database_id` 的独立生产配置对绑定 `DB` 应用 0001–0003，并查看远端迁移列表。先看资源创建结果，避免重复创建或迁移其他数据库。
+4. 在 Zero Trust 为整个 `my-read.sunpm.me` 创建自托管 Access 应用。Allow 只匹配本人完整邮箱。将团队 issuer 与应用 AUD 填入生产 Worker 配置，关闭未受该域名策略覆盖的默认访问地址。个人配置留在部署环境。
+5. 私有部署使用根路径 PC/H5 产物 `dist/`、`server/worker.ts` 与专用 D1。优先在 Cloudflare 远程构建；若获准为发布本地构建，再运行仓库的 `pnpm build`。用生产配置部署 Worker，将自定义域绑定到该 Worker。微信读书授权通过 Worker Secret 设置。
+6. 匿名访问私有域名应进入 Access 验证。本人通过后检查 `/api/health`、PC 与 H5，再用本月范围确认读取、重开历史和保存。生产真实采集只在有可用授权后验收。
+
 日期：2026-11-21。实现、静态验证与 Chrome 交互验收：complete。
 
 <a id="sample-book-selection"></a>

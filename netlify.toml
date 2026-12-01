@@ -1,0 +1,20 @@
+[build]
+  publish = "site/dist"
+  command = '''
+    pnpm --dir site install --frozen-lockfile &&
+    SITE_URL="${SITE_URL:-$URL}" pnpm --dir site build &&
+    pnpm exec vite build --base=/me/ --outDir=../site/dist/me
+  '''
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/demo"
+  to = "/me/"
+  status = 301
+
+[[redirects]]
+  from = "/me/*"
+  to = "/me/index.html"
+  status = 200

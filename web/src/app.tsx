@@ -4,7 +4,15 @@ import { Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { Feedback } from '@/components/feedback'
 import { useTheme } from '@/hooks/use-theme'
-import { instanceNavigation, navigation, pageTitle, readingPath, reportView } from '@/navigation'
+import {
+  instanceNavigation,
+  isDemoPath,
+  navigation,
+  pageTitle,
+  publicDemo,
+  readingPath,
+  reportView,
+} from '@/navigation'
 
 const Home = lazy(() => import('@/pages/home'))
 const Workspace = lazy(() => import('@/pages/workspace'))
@@ -18,8 +26,9 @@ export default function App() {
   const previousKey = useRef(location.key)
   const title = pageTitle(location.pathname, location.search)
   const currentPath = location.pathname.replace(/\/+$/, '') || '/'
+  const home = publicDemo ? window.location.origin : '/'
   const activePath =
-    currentPath === '/demo' || currentPath.startsWith('/archives/')
+    isDemoPath(currentPath) || currentPath.startsWith('/archives/')
       ? `/${reportView(currentPath, location.search)}`
       : currentPath
 
@@ -27,7 +36,10 @@ export default function App() {
     document.title = `${title} · 阅纹`
     document
       .querySelector('meta[name="robots"]')
-      ?.setAttribute('content', currentPath === '/' ? 'index, follow' : 'noindex, nofollow')
+      ?.setAttribute(
+        'content',
+        !publicDemo && currentPath === '/' ? 'index, follow' : 'noindex, nofollow',
+      )
     if (previousKey.current !== location.key) {
       window.scrollTo(0, 0)
       main.current?.focus({ preventScroll: true })
@@ -43,17 +55,17 @@ export default function App() {
       <div className="app-shell">
         <header className="site-header">
           <div className="site-header-inner">
-            <Link to="/" className="brand" aria-label="阅纹首页">
+            <Link to={home} className="brand" aria-label="阅纹首页">
               <img
                 className="logo-light"
-                src="/brand/logo-mark-light.svg"
+                src={`${import.meta.env.BASE_URL}brand/logo-mark-light.svg`}
                 width="32"
                 height="32"
                 alt=""
               />
               <img
                 className="logo-dark"
-                src="/brand/logo-mark-dark.svg"
+                src={`${import.meta.env.BASE_URL}brand/logo-mark-dark.svg`}
                 width="32"
                 height="32"
                 alt=""
@@ -74,18 +86,19 @@ export default function App() {
             </nav>
             <div className="header-actions">
               <nav className="utility-nav" aria-label="报告与连接">
-                {instanceNavigation.map(({ path, title: label, icon: Icon }) => (
-                  <NavLink
-                    key={path}
-                    to={{ pathname: path, search: location.search }}
-                    className={({ isActive }) => `utility-link${isActive ? ' active' : ''}`}
-                    aria-label={label}
-                    title={label}
-                  >
-                    <Icon size={18} aria-hidden="true" />
-                    <span className="utility-label">{label}</span>
-                  </NavLink>
-                ))}
+                {!publicDemo &&
+                  instanceNavigation.map(({ path, title: label, icon: Icon }) => (
+                    <NavLink
+                      key={path}
+                      to={{ pathname: path, search: location.search }}
+                      className={({ isActive }) => `utility-link${isActive ? ' active' : ''}`}
+                      aria-label={label}
+                      title={label}
+                    >
+                      <Icon size={18} aria-hidden="true" />
+                      <span className="utility-label">{label}</span>
+                    </NavLink>
+                  ))}
                 <Feedback key={location.key} />
               </nav>
               <fieldset className="theme-switcher">
@@ -129,11 +142,18 @@ export default function App() {
                 }
               >
                 <Routes>
-                  {[...navigation.slice(1), { path: '/demo' }].map(({ path }) => (
-                    <Route key={path} path={path} element={<Workspace />} />
-                  ))}
-                  <Route path="/archives" element={<Archives />} />
-                  <Route path="/archives/:id" element={<Archives />} />
+                  <Route path="/demo" element={<Workspace />} />
+                  {publicDemo ? (
+                    <Route path="/" element={<Workspace />} />
+                  ) : (
+                    <>
+                      {navigation.slice(1).map(({ path }) => (
+                        <Route key={path} path={path} element={<Workspace />} />
+                      ))}
+                      <Route path="/archives" element={<Archives />} />
+                      <Route path="/archives/:id" element={<Archives />} />
+                    </>
+                  )}
                   <Route
                     element={
                       <>
@@ -142,15 +162,19 @@ export default function App() {
                       </>
                     }
                   >
-                    <Route path="/" element={<Home />} />
-                    <Route path="/settings" element={<Settings />} />
+                    {!publicDemo && (
+                      <>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/settings" element={<Settings />} />
+                      </>
+                    )}
                     <Route
                       path="*"
                       element={
                         <section className="empty-state">
                           <h2>这一页还没有留下纹理</h2>
                           <p>地址可能有误，请从顶部导航选择页面。</p>
-                          <Link className="text-link" to="/">
+                          <Link className="text-link" to={home}>
                             返回首页
                           </Link>
                         </section>

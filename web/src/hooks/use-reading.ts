@@ -25,6 +25,7 @@ import {
   useConnections,
   write,
 } from '@/lib/business'
+import { isDemoPath, publicDemo } from '@/navigation'
 
 type CachedTask = ReportTask & { deadline: number }
 const cacheTask = (task: ReportTask): CachedTask => ({
@@ -53,11 +54,13 @@ function matchesRange(task: ReportTask, key: RangeKey) {
 export function useReading() {
   const location = useLocation()
   const [params, setParams] = useSearchParams()
-  const demo = location.pathname.replace(/\/+$/, '') === '/demo'
+  const demo = isDemoPath(location.pathname)
   const development = false
   const sample = demo && !development
-  const candidate = params.getAll('range').length === 1 ? params.get('range') : null
-  const range: RangeKey = isRangeKey(candidate) ? candidate : 'recent'
+  const ranges = params.getAll('range')
+  const defaultRange = publicDemo ? '2025' : 'recent'
+  const candidate = ranges.length > 1 ? null : (ranges[0] ?? (publicDemo ? defaultRange : null))
+  const range: RangeKey = isRangeKey(candidate) ? candidate : defaultRange
   const connections = useConnections(!sample && !development)
   const developmentStatus = useQuery({
     queryKey: ['development-connection'],
@@ -118,14 +121,14 @@ export function useReading() {
     ) {
       const next = new URLSearchParams(params)
       if (!isRangeKey(candidate)) {
-        next.set('range', 'recent')
+        next.set('range', defaultRange)
         next.delete('month')
       }
       if (!sample && !development && !['instance'].includes(selection ?? ''))
         next.set('connection', 'instance')
       setParams(next, { replace: true })
     }
-  }, [candidate, sample, connections.data, selection, params, setParams])
+  }, [candidate, defaultRange, sample, connections.data, selection, params, setParams])
 
   function publish(value: ReportTask, run: number) {
     if (run !== flow.generation) throw new DOMException('读取已取消', 'AbortError')

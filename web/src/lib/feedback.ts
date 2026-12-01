@@ -1,5 +1,5 @@
 import { isRangeKey } from '@shared/report'
-import { pageTitle, reportView } from '@/navigation'
+import { isDemoPath, pageTitle, reportView } from '@/navigation'
 
 export const feedbackIssuesUrl = 'https://github.com/sunpm/yuewen/issues/new'
 
@@ -36,8 +36,8 @@ export function feedbackIssueUrl(pathname: string, search: string) {
             ? 'Linux'
             : 'unknown'
   const environment = [
-    `- 页面：${pageTitle(path, search)} (${safePath})`,
-    ...(path === '/demo' || path.startsWith('/archives/')
+    `- 页面：${pageTitle(path, search)} (${import.meta.env.BASE_URL.slice(0, -1)}${safePath})`,
+    ...(isDemoPath(path) || path.startsWith('/archives/')
       ? [`- 视图：${reportView(path, search)}`]
       : []),
     ...(isRangeKey(range) ? [`- 时间范围：${range}`] : []),
