@@ -4,6 +4,8 @@
 
 ## 当前阶段
 
+PC 概览月度复盘：pending。实施方案已就绪，目标是从一条可核对的月度变化进入同月阅读记录。原型、实现与界面验收待执行。见[分步方案与完成判据](docs/plans/report-experience.md#overview-monthly-change)。
+
 公开模拟年报：complete（本地构建及 Chrome 验收；未上线）。新增独立静态示例，从全年节奏进入书架，再回到同一本书的原创模拟划线；不动私有 API、数据或生产托管。见[官网与说明文档](docs/plans/website.md)。
 
 官网完善与公开指南扩写：complete。公开首页优化，中文指南增至七页；静态构建、站内链接、窄宽和全文搜索通过本地验收，线上托管未变更。见[官网与说明文档](docs/plans/website.md)。
@@ -16,6 +18,7 @@
 
 ## 目标与完成判据
 
+- PC 阅读概览显示可复算的月份变化，月份链接、图柱和深度报告指向一致的周期。可比数据缺失时按[报告体验计划](docs/plans/report-experience.md#overview-monthly-change)收起该区。
 - 删除应用登录、用户资料/身份关联、旧后台与 PostgreSQL/Netlify 运维链路。
 - Workers 静态 PC/H5 + D1；新实例迁移与部署按钮/CLI 说明。
 - 无账号但默认拒绝私有 API；Access JWT 验证与独立回环开发入口。
@@ -23,6 +26,8 @@
 
 ## 下一步
 
-本地实现与检查完成，见[质量记录](docs/quality-log.md#self-host-2026-11-21)。下一步在可启动 Chrome 的环境补 PC/H5 关键交互；远端 Access、部署按钮、真实上游和生产恢复均留给实例部署者后续主动验收。本次不执行提交、推送或部署。
+报告体验先按[月度复盘方案](docs/plans/report-experience.md#overview-monthly-change)做有比较、无比较两版概览原型，再接入现有环比和月份明细。跨年笔记分析留待单独评估数据覆盖。
+
+自部署的本地实现与检查见[质量记录](docs/quality-log.md#self-host-2026-11-21)。后续在可启动 Chrome 的环境补 PC/H5 关键交互；远端 Access、部署按钮、真实上游和生产恢复均留给实例部署者主动验收。
 
 旧生产迁移与多用户上线任务已被本次产品方向替代，不再作为执行队列，历史见[改造前快照](docs/plans/archive/2026-11-21-pre-self-host.md)。原 PC 视觉和完整多浏览器专项未因此自动验收；本轮只检查直接受影响路径。

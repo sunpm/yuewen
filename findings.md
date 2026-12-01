@@ -67,6 +67,8 @@
 
 ## 研究发现
 
+- 2026-12-01 对照 we-read 公开档案和阅纹代码后，确认阅纹已有可复用的完整月比较及月份回看路径；真实概览的画像正文重复有效阅读天数。月书榜只有书名和时长，不能据书名推断某本书造成了两月时长差。公开模拟年鉴的单书排行覆盖全年。实现边界、数据条件与外部参考见[月度复盘方案](docs/plans/report-experience.md#overview-monthly-change)。
+
 - GitHub [新建 Issue 参数](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query)支持 `title/body`，但长 URL 可能被拒绝；本轮只预填固定模板和有界环境，不把用户正文、完整地址或图片塞入 URL。[附件](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files)需在编辑页添加且立即上传，公开仓库附件无需认证即可访问。因此截图仅本地预览/下载，交用户检查后上传，不自动公开阅读内容。仓库公开、未归档；搜索本仓库反馈 Issue 无结果。沿用现有 html-to-image，已查看其当前 Safari/大 DOM 截图问题，不引入新的截图库或自动重试。
 
 - 当前 PC 与旧规范有明确数值差异：侧栏 208 px、页头最小 88 px、首页标题上限 64 px、常规面板 8 px 圆角、设置主卡片 12 px 圆角、书架常规四列。document 按当前 CSS/组件提取；旧 Vue 记录保留但不作为现行 PC 规则。
