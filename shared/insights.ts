@@ -28,6 +28,18 @@ export interface Insights {
     reason: string
   }[]
 }
+export function periodDifference(
+  previous: PeriodStatistics,
+  current: PeriodStatistics,
+  field: 'seconds' | 'readDays',
+) {
+  const before = previous[field]
+  const after = current[field]
+  if (before == null || after == null || !Number.isFinite(before) || !Number.isFinite(after))
+    return null
+  return { previous: before, difference: after - before }
+}
+
 export function buildInsights(
   report: ReadingReport,
   input: {
@@ -126,22 +138,20 @@ export function buildInsights(
       ['seconds', '阅读时长', '小时', 3600],
       ['readDays', '有效阅读日', '天', 1],
     ] as const) {
-      const previous = periods[0]![field],
-        current = periods[1]![field]
-      const known = previous != null && current != null
+      const change = periodDifference(periods[0]!, periods[1]!, field)
       changes.push({
         label: `${label}变化量`,
-        value: known ? (current - previous) / divisor : null,
+        value: change ? change.difference / divisor : null,
         unit,
-        reason: known ? '本期 − 上期。' : '相邻月份缺少该字段，无法比较。',
+        reason: change ? '本期 − 上期。' : '相邻月份缺少该字段，无法比较。',
       })
       changes.push({
         label: `${label}变化率`,
-        value: known && previous > 0 ? ((current - previous) / previous) * 100 : null,
+        value: change && change.previous > 0 ? (change.difference / change.previous) * 100 : null,
         unit: '%',
-        reason: !known
+        reason: !change
           ? '相邻月份缺少该字段。'
-          : previous === 0
+          : change.previous === 0
             ? '基期为零，不计算百分比。'
             : '变化量 ÷ 上期 × 100%。',
       })
