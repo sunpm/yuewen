@@ -1,31 +1,58 @@
 ---
 title: 部署到 Cloudflare
-description: 创建自己的阅纹实例，并通过 Cloudflare Access 限制访问范围。
+description: 通过 Cloudflare 按钮或 Wrangler 首次部署，配置 D1、访问保护和微信读书读取授权。
 ---
 
-阅纹实例由 Worker 提供应用和 API，D1 保存阅读数据。每个实例都应使用独立的 Worker 和 D1。
+阅纹的应用由 Cloudflare Worker 提供，D1 保存当前报告与历史快照。**官网文档和私有实例是两个部署目标**：这个页面只部署应用，静态官网不会创建 Worker、D1 或微信读书连接。
 
-## 创建实例
+## 部署前准备
 
-1. 打开 [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/sunpm/yuewen)，登录 Cloudflare 并按页面提示连接代码仓库。
-2. 为新实例创建 Worker 和 D1，保留数据库绑定名 `DB`。应用构建命令是 `pnpm build`，部署命令是 `pnpm deploy`。
-3. 初次可以先留空读取授权和 Access 参数。部署完成后，在实例地址末尾加上 `/demo` 即可打开示例。
+- 能创建 Workers 和 D1 的 Cloudflare 账户，以及能交给 Cloudflare 管理、给实例绑定自定义子域名的域名。
+- 使用按钮时，需要能在自己的 GitHub 账户下创建部署仓库。使用命令行时，准备 Git、Node.js 22 或更新版本及 pnpm 10。
+- 微信读书 Key 可等实例与 Access 保护验证完毕后再加。先不要把 Key 放进代码。
+- 每个实例使用独立的 Worker 和 D1。不要复用旧 PostgreSQL/Netlify 版资源；本版本不自动迁入旧账号、凭据或数据。
 
-## 只允许自己访问
+## 路线 A：使用部署按钮
 
-1. 给 Worker 绑定自定义域名。在 Cloudflare Zero Trust 中创建 **Self-hosted** 类型的 Access 应用，覆盖该域名。
-2. 创建 **Allow** 策略，只允许自己的邮箱或明确授权的可信人员。每个获准访问的人都能读取、保存和删除这个实例的数据。
-3. 在你的部署仓库 `wrangler.jsonc` 的 `vars` 中设置下表两项，并重新部署。将值保存在部署配置里，后续更新也会沿用它们。
+1. 打开 [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/sunpm/yuewen)，核对目标 Cloudflare 账户和 GitHub 账户，按提示创建部署仓库。
+2. 为新实例选择 Worker 和 D1，保留绑定名 `DB`。若页面要求核对构建与部署命令，应用使用 `pnpm build` 构建，使用 `pnpm deploy` 部署。部署按钮依据仓库的 Wrangler 配置提供 D1，部署脚本负责应用迁移。
+3. 初次可不填 `ACCESS_TEAM_DOMAIN`、`ACCESS_AUD` 与 `WEREAD_API_KEY`。部署完成后，在 Worker 地址后加 `/demo` 检查模拟报告，再访问 `/api/health`，确认返回 `{"status":"ok"}`。这时私有 API 会拒绝，不能采集真实数据。
+4. 核对目标 Worker 的 D1 绑定和部署仓库中记录的数据库 ID。后续更新要使用同一个 ID，不能每次部署新建数据库。
 
-| 配置项               | 填写内容                                                             |
-| -------------------- | -------------------------------------------------------------------- |
-| `ACCESS_TEAM_DOMAIN` | 团队地址，形如 `https://你的团队.cloudflareaccess.com`，省略结尾斜杠 |
-| `ACCESS_AUD`         | 该 Access 应用的 Application Audience（AUD）Tag                      |
+按钮在目标账户创建云资源；费用与配额以自己的 Cloudflare 控制台为准。查看 [Cloudflare 部署按钮文档](https://developers.cloudflare.com/workers/platform/deploy-buttons/)。
 
-打开自定义域名，完成 Access 验证，再[配置微信读书读取授权](/docs/connection/)。也可以在同一浏览器打开 `/api/connections` 确认准入；未通过准入时私有 API 会拒绝访问。
+## 路线 B：Wrangler 首次部署
 
-## 更新已有实例
+在仓库根目录运行。登录后先核对 Wrangler 显示的账户，确认 `wrangler.jsonc` 中的 Worker 名和 D1 名是给这个新实例使用的。
 
-先导出重要报告并备份 D1，再更新部署仓库。保留原 Worker 名、D1 ID 和 Access 参数。在仓库根目录运行 `pnpm install --frozen-lockfile` 和 `pnpm deploy`，后者会先应用待执行的数据库迁移。
+```sh
+git clone https://github.com/sunpm/yuewen.git
+cd yuewen
+pnpm install --frozen-lockfile
+pnpm exec wrangler login
+pnpm exec wrangler whoami
+pnpm deploy:init
+```
 
-命令行首次部署、迁移失败处理和备份恢复边界见[仓库自部署手册](https://github.com/sunpm/yuewen/blob/main/docs/self-host-cloudflare.md)。
+`deploy:init` 会先构建和部署，创建或绑定 D1，再对 `DB` 应用迁移。保留 Wrangler 写回的 D1 ID，再继续配 Access。若 Worker 实际已经部署、只有迁移报错，先核对目标数据库，再运行 `pnpm deploy:prepare` 补迁移；不要靠删库或反复初始化来重试。
+
+## 为自定义域名加访问保护
+
+1. 在 Worker 的 **Settings → Domains & Routes** 为该 Worker 添加自定义域名，例如 `reading.example.com`。不要把公开官网的域名指到私有实例。
+2. 在 Cloudflare Zero Trust 的 Access 应用中创建 **Self-hosted** 应用，覆盖此域名的所有路径。添加 **Allow** 策略，只把自己的邮箱或明确授权的人员加入；不要设 **Everyone** 或 **Bypass**。详见 [Cloudflare 自托管应用指南](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/)。
+3. 从该 Access 应用复制 **Application Audience (AUD) Tag**，并取团队域名。将两项写入**你的部署仓库**根目录 `wrangler.jsonc` 现有的 `vars` 段，保留其他配置：
+
+   | 变量                 | 应填什么                                                                                       |
+   | -------------------- | ---------------------------------------------------------------------------------------------- |
+   | `ACCESS_TEAM_DOMAIN` | 例如 `https://your-team.cloudflareaccess.com`，带 `https://`，无结尾斜杠。不是阅纹的实例域名。 |
+   | `ACCESS_AUD`         | 刚创建的 Access 应用 AUD，不是应用名或团队域名。                                               |
+
+4. 重新部署，使 Worker 使用新的变量。在部署配置中维护这两项，避免下一次从仓库部署时覆盖仅在控制台填过的值。
+5. 开一个无痕窗口，用自定义域名访问实例：未登录时应该先被 Access 拦截；用允许的身份通过后，同一窗口打开 `/api/connections`，应能读到连接状态。未验证的请求不得得到私有数据；直接访问未受边缘 Access 保护的 Worker 地址时，Worker 自己也会拒绝私有 API。
+6. 确认只有预期的人员能进入，再[添加微信读书 Secret](/docs/connection/)，并生成第一份短范围报告。
+
+:::caution[Access 不是多账号隔离]
+阅纹没有自己的注册系统。所有通过此实例 Access 准入的人共享同一份阅读数据，均可采集、保存和删除。给另一位读者部署时，应使用自己的 Worker、D1 和授权。
+:::
+
+首次上线验收请继续看[运行检查与升级](/docs/maintenance/)；卡在域名、403 或数据库时看[常见问题](/docs/troubleshooting/)。

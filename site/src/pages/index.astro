@@ -19,21 +19,35 @@ const views = [
   { id: 'shelf', label: '书架排行' },
   { id: 'notes', label: '划线与想法' },
 ]
+const readingSteps = [
+  {
+    title: '看看时间花在哪',
+    desc: '选定一个统计范围，用阅读日历和时长趋势回看阅读节律。看到某个月读得特别多，再查看已有的月份明细。',
+  },
+  {
+    title: '回到那本书',
+    desc: '从书架或排行找到读过的书，再回看已采集的划线与想法。统计说明读了多少，自己的笔记提醒你当时为什么停下来。',
+  },
+  {
+    title: '把这期留住',
+    desc: '在 PC 保存本期报告，下次打开实例还能重读。也可以下载 HTML 离线阅读或打印，或者下载 JSON 自己整理。',
+  },
+]
 const guides = [
   {
     href: '/docs/deploy/',
     title: '部署到 Cloudflare',
-    desc: '创建独立 Worker 与 D1 数据库，配置自己的访问保护',
+    desc: '用部署按钮或命令行创建 Worker 与 D1，再用 Cloudflare Access 限定谁能进入。',
   },
   {
     href: '/docs/connection/',
     title: '连接微信读书',
-    desc: '写入上游读取授权并核验报告采集范围',
+    desc: '把微信读书 API Key 设为 Worker Secret，通过首次采集验证连接。',
   },
   {
-    href: '/docs/export/',
-    title: '保存与下载报告',
-    desc: '留存实例快照，或导出可离线重读的 HTML 与 JSON',
+    href: '/docs/report/',
+    title: '生成第一份报告',
+    desc: '选择统计范围，查看阅读概览与采集状态，按需保存或下载。',
   },
 ]
 ---
@@ -56,7 +70,7 @@ const guides = [
       ;(function () {
         var pref = 'auto'
         try {
-          pref = localStorage.getItem('yuewen-theme') || 'auto'
+          pref = localStorage.getItem('starlight-theme') || 'auto'
         } catch (e) {}
         var dark =
           pref === 'dark' ||
@@ -81,8 +95,9 @@ const guides = [
         </a>
         <div class="header-tools">
           <nav aria-label="主导航">
-            <a href="#sample">报告示例</a>
+            <a href="#sample">示例报告</a>
             <a href="/docs/">使用文档</a>
+            <a href="#deploy">自部署</a>
             <a href="https://github.com/sunpm/yuewen" lang="en">GitHub</a>
           </nav>
           <fieldset class="theme-switcher">
@@ -119,19 +134,20 @@ const guides = [
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="wrap hero" aria-labelledby="hero-title">
         <div class="intro">
           <h1 id="hero-title">
             看见你的<br />阅读轨迹<span class="title-accent">。</span>
           </h1>
           <p>
-            把微信读书里的时间、书架与划线，<br class="wide-only" />整理成一份可以回看的个人阅读档案。
+            把微信读书里的阅读时间、书架和笔记，整理成一份可以回看的个人阅读档案。
           </p>
           <div class="actions">
             <a class="button primary" href="#sample">翻开示例报告</a>
-            <a class="button" href="/docs/deploy/">自己部署</a>
+            <a class="button" href="/docs/">阅读快速开始</a>
           </div>
+          <p class="hero-note">示例不需要登录或微信读书授权。自己的报告在独立实例里生成。</p>
         </div>
         <div
           class="still-life"
@@ -171,7 +187,7 @@ const guides = [
         <div class="wrap spread">
           <div class="section-copy">
             <h2 id="sample-title">翻开示例报告</h2>
-            <p>从一年的阅读时间，翻到一本书，再读一条当时留下的划线。</p>
+            <p>切换三个视图，看看一份阅读报告里有什么：哪月读得最多、哪本书读得最久，以及留下了什么。</p>
             <dl class="sample-stats">
               <div>
                 <dt>全年阅读</dt>
@@ -182,11 +198,11 @@ const guides = [
                 <dd>{report.summary.readDays} 天</dd>
               </div>
               <div>
-                <dt>最高峰月</dt>
+                <dt>阅读最多的月份</dt>
                 <dd>{Number(peakMonth.label.slice(5))} 月</dd>
               </div>
             </dl>
-            <p class="source">{year} 年模拟记录 · 笔记为原创示例</p>
+            <p class="source">{year} 年模拟记录。用时与笔记均为演示数据，不是实际阅读记录。</p>
           </div>
           <fieldset class="sample-report">
             <legend class="sr-only">选择示例内容</legend>
@@ -194,44 +210,42 @@ const guides = [
               <div class="view-options">
                 {views.map((view, i) => (
                   <label>
-                    <input type="radio" name="report-view" value={view.id} checked={i === 0} />
+                    <input
+                      type="radio"
+                      name="report-view"
+                      value={view.id}
+                      checked={i === 0}
+                      aria-controls={`sample-${view.id}`}
+                    />
                     <span>{view.label}</span>
                   </label>
                 ))}
               </div>
               <span class="archive-seal">模拟档案 · {year}</span>
             </div>
-            <div class="panel time-panel">
+            <div class="panel time-panel" id="sample-time">
               <h3>每月阅读时长</h3>
               <p class="caption">全年共 {duration(report.summary.seconds)}</p>
-              <figure class="chart" aria-label="各月阅读时长，单位为小时">
+              <ul class="chart" role="list" aria-label="各月阅读时长，单位为小时">
                 {months.map((month) => (
-                  <div class={`bar-col${month.label === peakMonth.label ? ' is-peak' : ''}`}>
-                    <span class="bar-value">{month.value.toFixed(1)}</span>
-                    <span class="bar" style={{ '--fraction': month.value / chartMax }}></span>
-                    <span class="month">{Number(month.label.slice(5))}月</span>
-                  </div>
+                  <li class={`bar-col${month.label === peakMonth.label ? ' is-peak' : ''}`}>
+                    <span class="sr-only">{Number(month.label.slice(5))} 月，{month.value.toFixed(1)} 小时</span>
+                    <span class="bar-value" aria-hidden="true">{month.value.toFixed(1)}</span>
+                    <span class="bar" aria-hidden="true" style={{ '--fraction': month.value / chartMax }}></span>
+                    <span class="month" aria-hidden="true">{Number(month.label.slice(5))}月</span>
+                  </li>
                 ))}
-              </figure>
+              </ul>
             </div>
-            <div class="panel shelf-panel">
+            <div class="panel shelf-panel" id="sample-shelf">
               <h3>读得最久的四本书</h3>
               <p class="caption">按本期阅读时长排列</p>
-              <ol class="ranking">
+              <ol class="ranking" role="list">
                 {shelf.map((book, index) => (
                   <li>
-                    <span class="rank-num">{String(index + 1).padStart(2, '0')}</span>
+                    <span class="rank-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                     <span class="mini-spine" aria-hidden="true">
-                      <span>{book.title.slice(0, 1)}</span>
-                      {book.cover?.startsWith('https://') && (
-                        <img
-                          src={book.cover}
-                          alt=""
-                          loading="lazy"
-                          referrerpolicy="no-referrer"
-                          onerror="this.remove()"
-                        />
-                      )}
+                      {book.title.slice(0, 1)}
                     </span>
                     <div class="book-meta">
                       <strong>{book.title}</strong>
@@ -247,16 +261,17 @@ const guides = [
                 ))}
               </ol>
             </div>
-            <div class="panel notes-panel">
+            <div class="panel notes-panel" id="sample-notes">
               <h3>重读一条划线</h3>
-              <p class="caption">保留出处与日期，可与统计相互追溯</p>
+              <p class="caption">回到读到这一句的那天</p>
               <div class="quote-frame">
                 <svg class="quote-mark" width="22" height="18" viewBox="0 0 22 18" fill="none" aria-hidden="true">
                   <path d="M8.8 0H2.4L0 8.8V18h8.4V8.8H4.6L8.8 0Zm13.2 0h-6.4L13.2 8.8V18h8.4V8.8h-3.8L22 0Z" fill="currentColor" fill-opacity="0.35" />
                 </svg>
                 <blockquote>{excerpt.text}</blockquote>
                 <p class="caption">
-                  《{excerpt.title}》 · {excerpt.author} · {excerpt.date} · 原创示例
+                  模拟书目：《{excerpt.title}》 · {excerpt.author} · {excerpt.date}<br />
+                  这段文字是阅纹原创示例，不是书籍原文。
                 </p>
               </div>
             </div>
@@ -264,27 +279,41 @@ const guides = [
         </div>
       </section>
 
-      <section class="wrap guide" aria-labelledby="guide-title">
+      <section class="wrap reading" aria-labelledby="reading-title">
         <div class="section-copy">
-          <h2 id="guide-title">建立自己的阅读档案</h2>
-          <p>部署一个属于你的阅纹实例，连接微信读书，就能生成并带走自己的报告。</p>
+          <h2 id="reading-title">从趋势读回一本书</h2>
+          <p>一次复盘，不只看读了多久。顺着报告回到某段时间、某本书，以及读到那里时的想法。</p>
+          <a class="text-link" href="/docs/report/">了解报告里的数据</a>
         </div>
-        <ul class="guide-links">
-          {guides.map((item) => (
-            <li>
-              <a href={item.href}>
-                <span>
+        <div class="reading-steps">
+          {readingSteps.map((step) => (
+            <div class="reading-step">
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="setup-band" id="deploy" aria-labelledby="guide-title">
+        <div class="wrap guide">
+          <div class="section-copy">
+            <h2 id="guide-title">建立自己的阅读档案</h2>
+            <p>
+              准备自己的 Cloudflare 账户、实例域名和微信读书读取授权。阅纹没有独立账号；由 Cloudflare Access 控制谁能打开你的实例。
+            </p>
+          </div>
+          <ol class="guide-links" role="list">
+            {guides.map((item) => (
+              <li>
+                <a href={item.href}>
                   <span class="guide-title">{item.title}</span>
                   <span class="guide-desc">{item.desc}</span>
-                </span>
-                <svg class="guide-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </a>
-            </li>
-          ))}
-        </ul>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
     </main>
 
@@ -296,6 +325,7 @@ const guides = [
       </a>
       <span class="footer-motto">每一页，都留下你的纹理。</span>
       <a href="/docs/">使用文档</a>
+      <a href="/docs/troubleshooting/">排查问题</a>
       <a href="https://github.com/sunpm/yuewen">GitHub</a>
     </footer>
 
@@ -305,7 +335,7 @@ const guides = [
         var media = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null
         function readPref() {
           try {
-            var v = localStorage.getItem('yuewen-theme')
+            var v = localStorage.getItem('starlight-theme')
             if (v === 'light' || v === 'dark') return v
           } catch (e) {}
           return 'auto'
@@ -326,8 +356,8 @@ const guides = [
           el.addEventListener('change', function () {
             current = el.value
             try {
-              localStorage.setItem('yuewen-theme', current)
-              localStorage.setItem('starlight-theme', current === 'auto' ? '' : current)
+              if (current === 'auto') localStorage.removeItem('starlight-theme')
+              else localStorage.setItem('starlight-theme', current)
             } catch (e) {}
             apply(current)
           })

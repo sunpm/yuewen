@@ -13,9 +13,11 @@ export default defineConfig({
       sidebar: [
         {
           label: '开始使用',
-          items: [{ slug: 'docs' }, { slug: 'docs/deploy' }, { slug: 'docs/connection' }],
+          items: [{ slug: 'docs' }, { slug: 'docs/connection' }],
         },
         { label: '阅读档案', items: [{ slug: 'docs/report' }, { slug: 'docs/export' }] },
+        { label: '实例管理', items: [{ slug: 'docs/deploy' }, { slug: 'docs/maintenance' }] },
+        { label: '帮助', items: [{ slug: 'docs/troubleshooting' }] },
       ],
       customCss: ['./src/styles/docs.css'],
     }),
