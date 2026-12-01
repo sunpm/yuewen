@@ -6,6 +6,8 @@
 
 2026-12-01 · 发布 `pending`。公开页和私有实例分别部署。
 
+已在目标 Cloudflare 账户创建专用 D1 `my-read`，尚未应用迁移。接续时直接用 `pnpm exec wrangler d1 info my-read` 找回绑定 ID。Worker、自定义域和 Access 应用尚未部署。
+
 | 地址 | 用途 | 发布目标 |
 | --- | --- | --- |
 | `read.sunpm.me/` | 官网、`/docs/` 指南、`/sample/` 年鉴 | 现有 Netlify 项目，使用仓库根 `netlify.toml` |
