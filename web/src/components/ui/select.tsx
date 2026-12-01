@@ -39,7 +39,7 @@ export function SelectContent({
         position="popper"
         sideOffset={6}
         className={cn(
-          'relative z-50 max-h-(--radix-select-content-available-height) min-w-[12rem] overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md',
+          'relative z-50 max-h-(--radix-select-content-available-height) min-w-[12rem] max-w-(--radix-select-content-available-width) overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md',
           className,
         )}
         {...props}

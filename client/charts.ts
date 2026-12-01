@@ -1,7 +1,7 @@
 import { readingFont } from './fonts'
 import { readingColors, type ReadingTheme } from './theme'
 import type { EChartsOption } from 'echarts'
-import type { ReportModule } from '@shared/report'
+import type { RangeKey, ReportModule } from '@shared/report'
 
 export function calendarLayout(module: ReportModule, availableWidth: number) {
   const dates = [
@@ -23,6 +23,7 @@ export function chartOption(
   dark: boolean,
   { width }: { width: number; height: number },
   theme: ReadingTheme = 'olive',
+  overview?: { range: RangeKey; previousMonth?: string; currentMonth?: string },
 ): EChartsOption {
   const colors = readingColors[theme][dark ? 'dark' : 'light']
   const { chartText: ink, chartLine: line, series: palette } = colors
@@ -31,7 +32,8 @@ export function chartOption(
     triggerOn: 'mousemove|click|mousewheel' as const,
     renderMode: 'richText' as const,
     backgroundColor: colors.tooltip,
-    borderColor: line,
+    borderColor:
+      theme === 'pine' ? readingColors.pine[dark ? 'dark' : 'light'].controlBorder : line,
     textStyle: { color: colors.foreground, fontFamily: readingFont },
     valueFormatter: (value: unknown) =>
       `${typeof value === 'number' ? value.toLocaleString('zh-CN', { maximumFractionDigits: 1 }) : value} ${module.unit}`,
@@ -246,31 +248,64 @@ export function chartOption(
   }
   const horizontal =
     !['line'].includes(module.kind) && data.length > 0 && !/^\d{4}/.test(data[0].label)
+  const singleYear = overview && /^\d{4}$/.test(overview.range) && !horizontal
+  const comparison =
+    overview?.previousMonth &&
+    overview.currentMonth &&
+    data.some((row) => row.label === overview.previousMonth) &&
+    data.some((row) => row.label === overview.currentMonth)
+  const seriesData = comparison
+    ? values.map((row) => {
+        const compared = row.name === overview.previousMonth || row.name === overview.currentMonth
+        return {
+          ...row,
+          itemStyle: {
+            color: compared ? colors.primary : readingColors.pine[dark ? 'dark' : 'light'].monthBar,
+          },
+          label: {
+            show: compared,
+            position: 'top' as const,
+            color: colors.primary,
+            fontSize: 14,
+            ...(!singleYear && {
+              formatter: '{b}\n{c}',
+              align: row.name === overview.previousMonth ? ('right' as const) : ('left' as const),
+            }),
+          },
+        }
+      })
+    : values
   const category = {
     type: 'category' as const,
     data: data.map((d) => d.label),
     axisLine: { show: false },
     axisTick: { show: false },
-    axisLabel: { color: ink, width: 112, overflow: 'truncate' as const, fontSize: 11 },
+    axisLabel: {
+      color: ink,
+      width: 112,
+      overflow: 'truncate' as const,
+      fontSize: overview ? 13 : 11,
+      ...(singleYear && { formatter: (value: string) => `${Number(value.slice(5))} 月` }),
+    },
   }
   const numeric = {
     type: 'value' as const,
     name: module.unit,
     nameTextStyle: { color: ink },
     splitLine: { lineStyle: { color: line, type: 'dashed' as const } },
-    axisLabel: { color: ink, fontSize: 10 },
+    axisLabel: { color: ink, fontSize: overview ? 13 : 10 },
   }
   return {
     ...base,
     tooltip: { ...tooltip, trigger: 'axis', confine: true },
-    grid: { ...base.grid, bottom: horizontal ? 52 : 24 },
+    grid: { ...base.grid, top: overview ? 34 : 24, bottom: horizontal ? 52 : 24 },
     xAxis: horizontal ? { ...numeric, nameLocation: 'middle', nameGap: 28 } : category,
     yAxis: horizontal ? { ...category, inverse: true } : numeric,
     series: [
       {
         type: module.kind === 'line' ? 'line' : 'bar',
-        data: values,
-        barMaxWidth: 28,
+        data: seriesData,
+        barMaxWidth: overview ? 38 : 28,
         smooth: 0.25,
         symbol: 'none',
         areaStyle: module.kind === 'line' ? { opacity: 0.08 } : undefined,

@@ -4,6 +4,8 @@
 
 ## 当前阶段
 
+PC 布局与主题色优化：布局、主题与本地验收 `complete`。桌面和窄窗模拟报告、离线导出与打印已复验。[对照原型](docs/screenshots/pc-layout-review/index.html) · [代码落点与验收](docs/plans/report-experience.md#pc-layout-theme-review)
+
 笔记复盘：同书回看、分页空结果和年度数据核对均为 complete。两个完整年的可复算样本来自模拟报告，读者年度类别比较界面为 pending。[分期状态](docs/plans/note-review.md) · [验证与计数](docs/quality-log.md#pc-note-review-2026-12-01)
 
 PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull/55) 已合入主分支。概览从月度变化进入同一份报告的月份统计、书榜和笔记。桌面模拟示例已验收，真实实例和存档未联调。[分步方案](docs/plans/report-experience.md#overview-monthly-change) · [质量记录与截图](docs/quality-log.md#pc-monthly-review-2026-12-01)
@@ -27,6 +29,8 @@ PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull
 - 保留核心采集、报告、下载与 PC 历史功能；执行受影响检查及本地 D1 冒烟。
 
 ## 下一步
+
+有获准使用的真实实例与历史快照后，补验采集恢复和只读存档。[分批方案](docs/plans/report-experience.md#pc-layout-theme-review)
 
 取得获准使用且覆盖两个完整自然年的实例报告或存档后，复核笔记日期、一级分类和采集完整性，再决定是否展示年度变化。有真实样本时补验同书回看、分页筛选和月度复盘。
 

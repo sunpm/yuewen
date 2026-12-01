@@ -1,7 +1,13 @@
-import { type ReportModule as Module, type PeriodStatistics, periodCells } from '@shared/report'
+import {
+  type ReportModule as Module,
+  type PeriodStatistics,
+  periodCells,
+  type RangeKey,
+} from '@shared/report'
 import { Link, useNavigate } from 'react-router'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { ReportChart, WordCloud } from '@/components/report-visual'
+import type { overviewMonthChange } from '@/lib/overview-month-change'
 import type { readingPath } from '@/navigation'
 
 export const number = (value: number | null | undefined) =>
@@ -96,6 +102,35 @@ function DataTable({ module, monthPath }: { module: Module; monthPath: MonthPath
     </section>
   )
 }
+export function ReportHeading({
+  title,
+  change,
+  monthPath,
+}: {
+  title: string
+  change?: ReturnType<typeof overviewMonthChange>
+  monthPath: MonthPath
+}) {
+  return (
+    <div className="panel-heading">
+      <div>
+        <h3>{title}</h3>
+        {change && (
+          <p className="month-comparison">
+            {change.context}
+            <strong>{change.result}</strong>。
+          </p>
+        )}
+      </div>
+      {change && (
+        <Link className="month-detail-link" to={monthPath(change.month)}>
+          查看 {change.monthLabel}明细
+        </Link>
+      )}
+    </div>
+  )
+}
+
 export function ReportModule({
   module,
   scope,
@@ -103,26 +138,31 @@ export function ReportModule({
   monthPath,
   expanded,
   onExpanded,
+  overview,
 }: {
   module: Module
   scope: string
   generatedAt: string
   monthPath: MonthPath
   expanded: boolean
+  overview?: {
+    change: ReturnType<typeof overviewMonthChange>
+    range: RangeKey
+    reportPath: ReturnType<typeof readingPath>
+  }
   onExpanded: (expanded: boolean) => void
 }) {
   const navigate = useNavigate()
+  const change = overview?.change
   const available = !['empty', 'unavailable'].includes(module.status)
   const hasData = module.data.length > 0 || !!module.periods?.length
   return (
     <article
       id={`module-${module.id}`}
-      className={`data-panel report-module${module.kind === 'heatmap' || module.periods?.length ? ' module-wide' : ''}`}
+      className={`data-panel report-module${overview ? ' overview-trend' : ''}${module.kind === 'heatmap' || module.periods?.length ? ' module-wide' : ''}`}
       data-module={module.id}
     >
-      <div className="panel-heading">
-        <h3>{module.title}</h3>
-      </div>
+      <ReportHeading title={module.title} change={change} monthPath={monthPath} />
       {module.scope !== scope && <p className="scope-note">{module.scope}</p>}
       {module.status === 'partial' && (
         <p className="scope-note">
@@ -196,6 +236,9 @@ export function ReportModule({
           ) : (
             <ReportChart
               module={module}
+              overviewRange={overview?.range}
+              previousMonth={change?.previousTimeMonth}
+              currentMonth={change?.month}
               onSelect={(label) => {
                 if (isMonth(label)) void navigate(monthPath(label))
               }}
@@ -203,48 +246,56 @@ export function ReportModule({
           )}
         </ErrorBoundary>
       )}
-      <details
-        className="method-details"
-        open={expanded}
-        onToggle={(event) => {
-          if (event.currentTarget.open !== expanded) onExpanded(event.currentTarget.open)
-        }}
-      >
-        <summary>完整数据与统计口径</summary>
-        {expanded && (
-          <>
-            <p>{module.description}</p>
-            <p>实际范围：{module.scope}</p>
-            <p>
-              采集覆盖：{module.coverage.loaded} / {module.coverage.expected ?? '未知'} ·{' '}
-              {module.coverage.complete ? '已齐全' : '部分或不可用'} · 失败 {module.coverage.failed}
-            </p>
-            {module.coverage.reason && <p>{module.coverage.reason}</p>}
-            <p>
-              采集时间：
-              {new Date(generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}
-              （北京时间）
-            </p>
-            {module.periods?.length ? (
-              <>
-                <PeriodTable periods={module.periods} monthPath={monthPath} />
-                <h4>统计明细原文</h4>
-                {module.periods.map((period) => (
-                  <p key={`${period.start}:${period.end}:${period.label}`}>
-                    {period.label}：
-                    {period.stats.map((stat) => `${stat.name} ${stat.text}`).join('；') ||
-                      '未提供统计摘要'}
-                  </p>
-                ))}
-              </>
-            ) : module.data.length ? (
-              <DataTable module={module} monthPath={monthPath} />
-            ) : (
-              <p>当前没有可展示的明细。</p>
-            )}
-          </>
+      <div className={overview ? 'trend-footer' : undefined}>
+        <details
+          className="method-details"
+          open={expanded}
+          onToggle={(event) => {
+            if (event.currentTarget.open !== expanded) onExpanded(event.currentTarget.open)
+          }}
+        >
+          <summary>完整数据与统计口径</summary>
+          {expanded && (
+            <>
+              <p>{module.description}</p>
+              <p>实际范围：{module.scope}</p>
+              <p>
+                采集覆盖：{module.coverage.loaded} / {module.coverage.expected ?? '未知'} ·{' '}
+                {module.coverage.complete ? '已齐全' : '部分或不可用'} · 失败{' '}
+                {module.coverage.failed}
+              </p>
+              {module.coverage.reason && <p>{module.coverage.reason}</p>}
+              <p>
+                采集时间：
+                {new Date(generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}
+                （北京时间）
+              </p>
+              {module.periods?.length ? (
+                <>
+                  <PeriodTable periods={module.periods} monthPath={monthPath} />
+                  <h4>统计明细原文</h4>
+                  {module.periods.map((period) => (
+                    <p key={`${period.start}:${period.end}:${period.label}`}>
+                      {period.label}：
+                      {period.stats.map((stat) => `${stat.name} ${stat.text}`).join('；') ||
+                        '未提供统计摘要'}
+                    </p>
+                  ))}
+                </>
+              ) : module.data.length ? (
+                <DataTable module={module} monthPath={monthPath} />
+              ) : (
+                <p>当前没有可展示的明细。</p>
+              )}
+            </>
+          )}
+        </details>
+        {overview && (
+          <Link className="text-link deep-report-link" to={overview.reportPath}>
+            查看深度报告 →
+          </Link>
         )}
-      </details>
+      </div>
     </article>
   )
 }

@@ -39,6 +39,7 @@ export function overviewMonthChange(comparison: Insights['comparison'] | undefin
       ? '持平'
       : `${direction}${time && amount < 60 ? '' : ' '}${time ? timeDifference(amount) : `${amount} 天`}`
   return {
+    previousTimeMonth: time ? previous.start.slice(0, 7) : undefined,
     month: current.start.slice(0, 7),
     monthLabel,
     context: `${monthLabel}的${metric}${amount === 0 ? '与' : '比'} ${label(previous.start)}`,

@@ -67,6 +67,8 @@
 
 ## 研究发现
 
+- 2026-12-01，PC 概览右卡留白来自同一网格较高的图表列。保留相同紧凑页头与图高，贴图比较的主要收益是图面从 689 扩到 1206 px，「最近阅读」仅再提前 14 px。长书名控件实际为 90 px，搜索框外高 46 px；二者与焦点轮廓外偏是三个独立现象。已采用贴图版、44 px 外框和独立长文栏。源头、传导范围和尺寸/颜色见[报告体验计划](docs/plans/report-experience.md#pc-layout-theme-review)。
+
 - 2026-12-01 全历史示例覆盖完整的 2024、2025 年，各有 76 条可归年笔记。两年的未归类笔记都来自同一个导入书 ID，评估缺失分类的影响时须对这本书跨年采用同一分类。同截止日的“最近 24 个月”只包含一个完整自然年。[数据核对](docs/quality-log.md#pc-note-review-2026-12-01)
 
 - 2026-12-01 用户确认 PC 概览 A 版：仅呈现比较句与后月链接，无可比数据时月图占整行。完整月份的起止与原值比图形标签可靠；真实实例、示例和存档用各自报告内的比较结果，公开年鉴保持独立。拟议的跨年笔记偏好留待另行排期。
@@ -234,6 +236,7 @@
 
 - [任务计划与下一步](task_plan.md)
 - [会话与验证索引](progress.md)
+- [PC 布局与主题色评审](docs/plans/report-experience.md#pc-layout-theme-review) · [原型对照](docs/screenshots/pc-layout-review/index.html)
 - [笔记复盘与年度类别分析](docs/plans/note-review.md)
 - [官网与说明文档](docs/plans/website.md)
 - [协作及维护规则](AGENTS.md)

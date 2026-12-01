@@ -1,6 +1,6 @@
 import { Monitor, Moon, Sun } from 'lucide-react'
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
+import { Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { Feedback } from '@/components/feedback'
 import { useTheme } from '@/hooks/use-theme'
@@ -120,7 +120,6 @@ export default function App() {
         </header>
         <div className="workspace">
           <main id="main" ref={main} tabIndex={-1} className="page-content">
-            <h1 className={currentPath === '/' ? 'sr-only' : 'page-title'}>{title}</h1>
             <ErrorBoundary key={location.key}>
               <Suspense
                 fallback={
@@ -130,25 +129,34 @@ export default function App() {
                 }
               >
                 <Routes>
-                  <Route path="/" element={<Home />} />
                   {[...navigation.slice(1), { path: '/demo' }].map(({ path }) => (
                     <Route key={path} path={path} element={<Workspace />} />
                   ))}
                   <Route path="/archives" element={<Archives />} />
                   <Route path="/archives/:id" element={<Archives />} />
-                  <Route path="/settings" element={<Settings />} />
                   <Route
-                    path="*"
                     element={
-                      <section className="empty-state">
-                        <h2>这一页还没有留下纹理</h2>
-                        <p>地址可能有误，请从顶部导航选择页面。</p>
-                        <Link className="text-link" to="/">
-                          返回首页
-                        </Link>
-                      </section>
+                      <>
+                        <h1 className={currentPath === '/' ? 'sr-only' : 'page-title'}>{title}</h1>
+                        <Outlet />
+                      </>
                     }
-                  />
+                  >
+                    <Route path="/" element={<Home />} />
+                    <Route path="/settings" element={<Settings />} />
+                    <Route
+                      path="*"
+                      element={
+                        <section className="empty-state">
+                          <h2>这一页还没有留下纹理</h2>
+                          <p>地址可能有误，请从顶部导航选择页面。</p>
+                          <Link className="text-link" to="/">
+                            返回首页
+                          </Link>
+                        </section>
+                      }
+                    />
+                  </Route>
                 </Routes>
               </Suspense>
             </ErrorBoundary>

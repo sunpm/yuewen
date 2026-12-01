@@ -1,7 +1,7 @@
 import { calendarLayout, chartOption, loadCharts } from '@client/charts'
 import { loadReadingFonts, readingFont } from '@client/fonts'
 import type { layoutWords } from '@client/wordCloud'
-import type { ReportModule } from '@shared/report'
+import type { RangeKey, ReportModule } from '@shared/report'
 import type { EChartsType } from 'echarts/core'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -9,10 +9,17 @@ import { Button } from '@/components/ui/button'
 export function ReportChart({
   module,
   onSelect,
+  overviewRange,
+  previousMonth,
+  currentMonth,
 }: {
   module: ReportModule
+  overviewRange?: RangeKey
+  previousMonth?: string
+  currentMonth?: string
   onSelect?: (label: string) => void
 }) {
+  const height = overviewRange ? 232 : 320
   const viewport = useRef<HTMLElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const select = useRef(onSelect)
@@ -38,7 +45,7 @@ export function ReportChart({
         const calendar =
           module.kind === 'heatmap' ? calendarLayout(module, container.clientWidth) : null
         element.style.width = calendar ? `${calendar.width}px` : '100%'
-        element.style.height = calendar ? `${calendar.height}px` : '320px'
+        element.style.height = `${calendar?.height ?? height}px`
         chart.resize()
         chart.setOption(
           {
@@ -47,6 +54,7 @@ export function ReportChart({
               document.documentElement.classList.contains('dark'),
               { width: chart.getWidth(), height: chart.getHeight() },
               'pine',
+              overviewRange ? { range: overviewRange, previousMonth, currentMonth } : undefined,
             ),
             aria: {
               enabled: true,
@@ -104,7 +112,7 @@ export function ReportChart({
       reduced.removeEventListener('change', draw)
       chart?.dispose()
     }
-  }, [module, attempt])
+  }, [module, attempt, overviewRange, height, previousMonth, currentMonth])
   const calendar = module.kind === 'heatmap' ? calendarLayout(module, 0) : null
   return (
     <div data-visual-pending={(!ready && !error) || undefined}>
@@ -133,7 +141,7 @@ export function ReportChart({
           className="report-chart"
           role="img"
           aria-label={`${module.title}，单位${module.unit}；完整数据见下方明细`}
-          style={{ height: calendar?.height ?? 320, minWidth: calendar ? 720 : undefined }}
+          style={{ height: calendar?.height ?? height, minWidth: calendar ? 720 : undefined }}
         />
       </section>
     </div>

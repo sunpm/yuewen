@@ -6,10 +6,10 @@ import {
   shanghaiDate,
 } from '@shared/report'
 import { Copy, Download, Search } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { MonthDetail, NoteDensity, TimeInsights } from '@/components/report-insights'
-import { ReportModule } from '@/components/report-module'
+import { ReportHeading, ReportModule } from '@/components/report-module'
 import { SaveArchive } from '@/components/save-archive'
 import { Button } from '@/components/ui/button'
 import {
@@ -31,24 +31,26 @@ import {
 import { flow, message, queries, useAction } from '@/lib/business'
 import { overviewMonthChange } from '@/lib/overview-month-change'
 import { saveView, selectViewOwner, views, viewVersion } from '@/lib/view-memory'
-import { readingPath, reportView } from '@/navigation'
+import { pageTitle, readingPath, reportView } from '@/navigation'
 
 const sections = ['时间', '偏好', '书架', '笔记'] as const
 
 function Choice({
   label,
+  className,
   value,
   options,
   onChange,
 }: {
   label: string
+  className?: string
   value: string
   options: { value: string; label: string }[]
   onChange: (value: string) => void
 }) {
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger aria-label={label}>
+      <SelectTrigger aria-label={label} className={className}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -130,10 +132,27 @@ function noteBookOptions(report: ReadingReport) {
   ]
 }
 
+function ReportRange({ range }: { range: string }) {
+  const [params, setParams] = useSearchParams()
+  return (
+    <Choice
+      label="统计范围"
+      value={range}
+      options={rangeOptions(range)}
+      onChange={(value) => {
+        const next = new URLSearchParams(params)
+        next.set('range', value)
+        next.delete('month')
+        setParams(next)
+      }}
+    />
+  )
+}
+
 export default function Workspace() {
   const reading = useReading()
   const location = useLocation()
-  const [params, setParams] = useSearchParams()
+  const title = pageTitle(location.pathname, location.search)
   const source = reading.sample
     ? '模拟示例 · 原创演示文本，非书中原文'
     : reading.development
@@ -155,33 +174,19 @@ export default function Workspace() {
             failed: '采集失败',
           }[reading.task.status]
         : '尚未读取'
-  return (
+  const statusContent = (
     <>
       <div className="collection-status">
-        <div className="collection-status-info">
-          {import.meta.env.DEV && location.pathname.replace(/\/+$/, '') === '/demo' && (
-            <Link
-              className="text-link"
-              to={
-                reading.development
-                  ? `/demo?source=mock&range=${reading.range}`
-                  : `/demo?source=development&range=${reading.range}`
-              }
-            >
-              {reading.development ? '切换模拟示例' : '使用本地开发来源'}
-            </Link>
-          )}
-          <p role="status" className="collection-status-line">
-            <span
-              className={`status-dot${reading.busy ? ' is-busy' : reading.sample ? ' is-sample' : reading.task?.status === 'failed' ? ' is-error' : reading.task?.status === 'completed' ? ' is-ready' : ''}`}
-              aria-hidden="true"
-            />
-            <span>
-              {source}
-              {!reading.sample && ` · ${status}`}
-            </span>
-          </p>
-        </div>
+        <p role="status" className="collection-status-line">
+          <span
+            className={`status-dot${reading.busy ? ' is-busy' : reading.sample ? ' is-sample' : reading.task?.status === 'failed' ? ' is-error' : reading.task?.status === 'completed' ? ' is-ready' : ''}`}
+            aria-hidden="true"
+          />
+          <span>
+            {source}
+            {!reading.sample && ` · ${status}`}
+          </span>
+        </p>
         {!reading.sample && (
           <div className="connection-actions">
             {reading.valid && !reading.saving && (
@@ -302,55 +307,59 @@ export default function Workspace() {
           </div>
         </div>
       )}
-      {reading.report ? (
-        <>
-          {reading.task && !reading.development && !reading.sample && !reading.saving && (
-            <div className="archive-save">
-              <SaveArchive
-                key={`${reading.task.id}:${reading.task.version}:${reading.connections.data?.instance?.context ?? ''}`}
-                task={reading.task}
-                connection={reading.connection}
-                disabled={reading.busy || reading.restoring}
-              />
-            </div>
-          )}
-          <WorkspaceContent
-            key={`${reading.task?.id ?? 'sample'}:${reading.task?.keyVersion ?? 0}`}
-            reading={reading}
-            report={reading.report}
+      {reading.task && !reading.development && !reading.sample && !reading.saving && (
+        <div className="archive-save">
+          <SaveArchive
+            key={`${reading.task.id}:${reading.task.version}:${reading.connections.data?.instance?.context ?? ''}`}
+            task={reading.task}
+            connection={reading.connection}
+            disabled={reading.busy || reading.restoring}
           />
-        </>
-      ) : (
-        <section className="empty-state">
-          <Choice
-            label="统计范围"
-            value={reading.range}
-            options={rangeOptions(reading.range)}
-            onChange={(value) => {
-              const next = new URLSearchParams(params)
-              next.set('range', value)
-              next.delete('month')
-              setParams(next)
-            }}
-          />
-          <p>
-            {reading.restoring
-              ? '请稍候，核验通过后显示当前连接的报告。'
-              : reading.saving
-                ? '正在处理保存意图；采集已暂停。'
-                : reading.valid
-                  ? '选择范围后开始采集。刷新和重连只恢复已有结果。'
-                  : '配置微信读书读取授权并通过部署访问保护后即可采集和下载。'}
-          </p>
-        </section>
+        </div>
       )}
+    </>
+  )
+  if (reading.report)
+    return (
+      <WorkspaceContent
+        key={`${reading.task?.id ?? 'sample'}:${reading.task?.keyVersion ?? 0}`}
+        reading={reading}
+        report={reading.report}
+        title={title}
+        status={statusContent}
+      />
+    )
+  return (
+    <>
+      <div className="report-toolbar">
+        <h1 className="page-title">{title}</h1>
+        <div className="range-group">
+          <ReportRange range={reading.range} />
+        </div>
+        <div className="report-status">{statusContent}</div>
+      </div>
+      <section className="empty-state">
+        <p>
+          {reading.restoring
+            ? '请稍候，核验通过后显示当前连接的报告。'
+            : reading.saving
+              ? '正在处理保存意图；采集已暂停。'
+              : reading.valid
+                ? '选择范围后开始采集。刷新和重连只恢复已有结果。'
+                : '配置微信读书读取授权并通过部署访问保护后即可采集和下载。'}
+        </p>
+      </section>
     </>
   )
 }
 export function WorkspaceContent({
   reading,
   report,
+  title,
+  status,
 }: {
+  title: string
+  status: ReactNode
   reading: ContentReading
   report: ReadingReport
 }) {
@@ -533,7 +542,6 @@ export function WorkspaceContent({
     const next = new URLSearchParams(params)
     if (value) next.set(key, value)
     else next.delete(key)
-    if (key === 'range') next.delete('month')
     setParams(next)
   }
   function clearFilters() {
@@ -614,17 +622,9 @@ export function WorkspaceContent({
       onKeyDown={() => void reading.touch()}
     >
       <div className="report-toolbar">
+        <h1 className="page-title">{title}</h1>
         <div className="range-group">
-          {reading.archive ? (
-            <span>{report.range.label}</span>
-          ) : (
-            <Choice
-              label="统计范围"
-              value={range}
-              onChange={(value) => updateParam('range', value)}
-              options={rangeOptions(range)}
-            />
-          )}
+          {reading.archive ? <span>{report.range.label}</span> : <ReportRange range={range} />}
           <span className="date-range">
             {report.range.start} — {report.range.end}
           </span>
@@ -670,6 +670,7 @@ export function WorkspaceContent({
             {downloadError && <p role="alert">{downloadError}</p>}
           </div>
         </details>
+        <div className="report-status">{status}</div>
       </div>
       {view === 'overview' && (
         <>
@@ -691,36 +692,32 @@ export function WorkspaceContent({
               </div>
             ))}
           </section>
-          <div
-            className={monthChange ? 'overview-grid overview-grid-with-change' : 'overview-grid'}
-          >
-            <div className="overview-main">
-              {monthlyModule && (
-                <ReportModule
-                  module={monthlyModule}
-                  expanded={expandedModules.includes(monthlyModule.id)}
-                  onExpanded={(expanded) => expandModule(monthlyModule.id, expanded)}
-                  scope={`${report.range.start} — ${report.range.end}`}
-                  generatedAt={report.meta.generatedAt}
-                  monthPath={monthPath}
-                />
+          {monthlyModule ? (
+            <ReportModule
+              module={monthlyModule}
+              expanded={expandedModules.includes(monthlyModule.id)}
+              onExpanded={(expanded) => expandModule(monthlyModule.id, expanded)}
+              scope={`${report.range.start} — ${report.range.end}`}
+              generatedAt={report.meta.generatedAt}
+              monthPath={monthPath}
+              overview={{
+                change: monthChange,
+                range: report.range.key,
+                reportPath: pathFor('report'),
+              }}
+            />
+          ) : (
+            <>
+              {monthChange && (
+                <section className="data-panel overview-trend">
+                  <ReportHeading title="月度比较" change={monthChange} monthPath={monthPath} />
+                </section>
               )}
               <Link className="text-link" to={pathFor('report')}>
                 查看深度报告 →
               </Link>
-            </div>
-            {monthChange && (
-              <section className="data-panel overview-month-change" aria-label="月度比较">
-                <p>
-                  {monthChange.context}
-                  <strong>{monthChange.result}</strong>。
-                </p>
-                <Link className="text-link" to={monthPath(monthChange.month)}>
-                  查看 {monthChange.monthLabel}明细
-                </Link>
-              </section>
-            )}
-          </div>
+            </>
+          )}
           <div className="section-heading">
             <h2>最近阅读</h2>
             <Link className="text-link" to={pathFor('shelf')}>
@@ -869,6 +866,7 @@ export function WorkspaceContent({
           ) : (
             <>
               <Choice
+                className="book-filter"
                 label="笔记来源书籍"
                 value={bookId}
                 onChange={(value) => updateParam('book', value === '全部' ? '' : value)}
@@ -938,6 +936,11 @@ export function WorkspaceContent({
                     {note.demoText && ' · 演示文本'}
                   </span>
                   <time>{note.date}</time>
+                  {bookId !== '全部' && note.date && (
+                    <Link className="text-link" to={monthPath(note.date.slice(0, 7))}>
+                      查看 {Number(note.date.slice(5, 7))} 月明细
+                    </Link>
+                  )}
                 </div>
                 <blockquote className={note.type === 'highlight' ? 'highlight-text' : ''}>
                   {note.text}

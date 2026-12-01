@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>阅纹 · PC 原型对照</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        color: #252d29;
+        background: #f8f9f6;
+        accent-color: #285c49;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 1512px;
+        margin: auto;
+        padding: 24px clamp(16px, 3vw, 44px) 56px;
+      }
+      h1,
+      h2,
+      p,
+      figure,
+      dl,
+      dd {
+        margin: 0;
+      }
+      h1 {
+        font-family: 'LXGW WenKai Lite', 'Kaiti SC', KaiTi, 'PingFang SC', sans-serif;
+        font-size: 28px;
+        line-height: 1.4;
+        font-weight: 500;
+      }
+      h2 {
+        margin-top: 24px;
+        font-size: 18px;
+      }
+      a {
+        color: #285c49;
+        text-underline-offset: 3px;
+      }
+      header,
+      .controls,
+      fieldset,
+      figcaption {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+      }
+      header {
+        justify-content: space-between;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #cbd2c8;
+      }
+      .controls {
+        margin: 14px 0;
+      }
+      select {
+        min-height: 44px;
+        background: #fffef9;
+        border: 1px solid #7d897e;
+        border-radius: 6px;
+        font: inherit;
+      }
+      select {
+        padding-inline: 10px;
+        max-width: 100%;
+      }
+      fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        gap: 12px;
+      }
+      fieldset label {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      legend {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      label[hidden],
+      [hidden] {
+        display: none;
+      }
+      figure {
+        background: white;
+        border: 1px solid #cbd2c8;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: auto;
+      }
+      figure img.narrow {
+        max-width: 680px;
+      }
+      figcaption {
+        justify-content: space-between;
+        border-top: 1px solid #cbd2c8;
+        padding: 10px 16px;
+        color: #516158;
+        font-size: 14px;
+      }
+      p {
+        max-width: 76ch;
+        margin: 8px 0;
+      }
+      dl {
+        max-width: 1000px;
+        margin-top: 8px;
+      }
+      dl div {
+        display: grid;
+        grid-template-columns: minmax(180px, 1fr) 2fr;
+        gap: 16px;
+        padding: 8px 0;
+        border-bottom: 1px solid #dce2dc;
+      }
+      dt {
+        font-weight: 600;
+      }
+      :focus-visible {
+        outline: 2px solid #285c49;
+        outline-offset: 2px;
+      }
+      @media (max-width: 620px) {
+        dl div {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>阅纹 · PC 原型对照</h1>
+      <span>2026 年 12 月 1 日</span>
+    </header>
+    <div class="controls">
+      <label for="scene">页面与主题</label>
+      <select id="scene">
+        <option value="overview">年度概览 · 浅色</option>
+        <option value="dark">年度概览 · 深色</option>
+        <option value="month">本月概览 · 无月度比较</option>
+        <option value="notes">同书笔记 · 浅色</option>
+        <option value="nightNotes">同书笔记 · 深色</option>
+        <option value="narrow">同书笔记 · 窄窗口</option>
+      </select>
+      <fieldset>
+        <legend>对照版本</legend>
+        <label>
+          <input type="radio" name="version" value="before" />
+          现状
+        </label>
+        <label>
+          <input type="radio" name="version" value="after" checked />
+          建议稿
+        </label>
+        <label id="variant-label">
+          <input type="radio" name="version" value="variant" />
+          <span id="variant-name">同页头分栏稿</span>
+        </label>
+      </fieldset>
+    </div>
+    <figure>
+      <a id="full" href="overview-light.png">
+        <img
+          id="shot"
+          src="overview-light.png"
+          width="1440"
+          height="900"
+          alt="浅色 2025 年概览建议稿"
+        />
+      </a>
+      <figcaption>
+        <span id="caption" aria-live="polite"></span>
+        <a id="original" href="overview-light.png">查看原尺寸截图</a>
+      </figcaption>
+    </figure>
+    <section>
+      <h2>页头与范围</h2>
+      <dl>
+        <div>
+          <dt>阅读概览 / 阅读笔记</dt>
+          <dd>标出当前位置。顶栏保留四个阅读入口、历史报告、连接设置、反馈和主题切换。</dd>
+        </div>
+        <div>
+          <dt>2025 年、起止日期</dt>
+          <dd>选择统计范围并核对真实边界。本月样本仅含 12 月 1 日。</dd>
+        </div>
+        <div>
+          <dt>模拟示例 · 原创演示文本，非书中原文</dt>
+          <dd>点明数据与摘录的来源。真实报告在这个位置保留采集进度、错误和恢复操作。</dd>
+        </div>
+        <div>
+          <dt>下载报告</dt>
+          <dd>展开后可读下载范围、选择是否包含全部已采集笔记，再选 HTML 或 JSON。</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="overview-notes">
+      <h2>概览中的元素</h2>
+      <dl>
+        <div>
+          <dt>阅读与收听、阅读天数</dt>
+          <dd>
+            299.2 小时和 305 天概括全年投入。「所选统计范围」「每日阅读满 1 分钟」说明统计口径。
+          </dd>
+        </div>
+        <div>
+          <dt>书架、笔记</dt>
+          <dd>13 项是含有声内容的当前快照，223 条是含书签的累计数。两项均保留原口径。</dd>
+        </div>
+        <div>
+          <dt>月度阅读时长、小时、月份刻度</dt>
+          <dd>
+            对照同一零基线上的十二个月。两根比较柱直接标出 25.7 和
+            25.1。悬停可读完整年月、数值和单位。
+          </dd>
+        </div>
+        <div>
+          <dt>12 月的阅读与收听时长比 11 月少了 33 分钟。</dt>
+          <dd>用两个完整月份的原始秒数解释变化。色深和直接数值标记指向这两根柱。</dd>
+        </div>
+        <div>
+          <dt>查看 12 月明细</dt>
+          <dd>打开该年 12 月的统计、书榜与按日期筛出的笔记。点月柱也能选择该月。</dd>
+        </div>
+        <div>
+          <dt>完整数据与统计口径、查看深度报告</dt>
+          <dd>展开原始明细与覆盖信息，或到深度报告核对环比、阅读天数及其他模块。</dd>
+        </div>
+        <div>
+          <dt>最近阅读、整个书架</dt>
+          <dd>通过封面、书名和书籍详情追到同书笔记，也能进入完整书架。</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="monthly-notes" hidden>
+      <h2>无比较的本月</h2>
+      <p>
+        2026 年 12 月 1 日读取时，本月有 1.5 小时和 1
+        个有效阅读日。只展示「周期阅读时长」、本月单条数值、小时刻度与原有数据入口。图使用整行，接着是最近阅读。
+      </p>
+    </section>
+    <section id="book-notes" hidden>
+      <h2>笔记中的元素</h2>
+      <dl>
+        <div>
+          <dt>搜索划线与想法</dt>
+          <dd>在当前结果中查正文、书名或关联划线。保留输入框名称及搜索图标。</dd>
+        </div>
+        <div>
+          <dt>书名、全部类型、清除筛选</dt>
+          <dd>书名确认来源。窄窗可打开选项读全名，再选划线或想法，或一次恢复全部笔记。</dd>
+        </div>
+        <div>
+          <dt>已读取笔记 · 5 条</dt>
+          <dd>确认本年度这本书的匹配数，与书籍详情所示累计 17 条区分。</dd>
+        </div>
+        <div>
+          <dt>想法 / 划线 · 演示文本、日期</dt>
+          <dd>识别记录类型、示例属性及创建时间。本人想法用墨色，原划线用暖金细线。</dd>
+        </div>
+        <div>
+          <dt>查看 9 月明细等月份链接</dt>
+          <dd>从同书笔记的日期旁回到同份报告的当月，查看同期其他书和笔记。</dd>
+        </div>
+        <div>
+          <dt>关联划线 · 演示文本</dt>
+          <dd>区分想法所引用的文字和读者自己的段落。</dd>
+        </div>
+        <div>
+          <dt>完整书名、作者、章节、复制笔记</dt>
+          <dd>保留出处和复制当前正文的操作。日期、出处、正文共用长文栏的左右边界。</dd>
+        </div>
+      </dl>
+    </section>
+    <script>
+      const scenes = {
+        overview: ['overview-before', 'overview-light', 'overview-split', '同页头分栏稿'],
+        dark: ['overview-before-dark', 'overview-dark', 'overview-hover-dark', '悬停 12 月'],
+        month: ['month-before', 'month-after'],
+        notes: ['notes-before', 'notes-light'],
+        nightNotes: ['notes-before-dark', 'notes-dark'],
+        narrow: ['notes-narrow-before', 'notes-narrow-after', 'notes-focus', '键盘焦点'],
+      }
+      const scene = document.querySelector('#scene')
+      function render() {
+        const key = scene.value
+        const [before, after, variant, variantName] = scenes[key]
+        document.querySelector('#variant-label').hidden = !variant
+        document.querySelector('#variant-name').textContent = variantName ?? ''
+        const version = document.querySelector('input[name=version]:checked')
+        const file = { before, after, variant }[version.value] + '.png'
+        const shot = document.querySelector('#shot')
+        const viewport = key === 'narrow' ? '680 × 900' : '1440 × 900'
+        const caption =
+          scene.selectedOptions[0].text +
+          ' · ' +
+          version.parentElement.textContent.trim() +
+          ' · ' +
+          viewport
+        shot.src = file
+        shot.alt = caption
+        shot.classList.toggle('narrow', key === 'narrow')
+        shot.width = key === 'narrow' ? 680 : 1440
+        document.querySelector('#full').href = document.querySelector('#original').href = file
+        document.querySelector('#caption').textContent = caption
+        const overview = ['overview', 'dark', 'month'].includes(key)
+        document.querySelector('#overview-notes').hidden = !overview || key === 'month'
+        document.querySelector('#monthly-notes').hidden = key !== 'month'
+        document.querySelector('#book-notes').hidden = overview
+      }
+      scene.addEventListener('change', () => {
+        document.querySelector('input[value=after]').checked = true
+        render()
+      })
+      document.querySelector('fieldset').addEventListener('change', render)
+      render()
+    </script>
+  </body>
+</html>
