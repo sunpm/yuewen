@@ -118,6 +118,18 @@ function rangeOptions(range: string) {
     ? ranges
     : [...ranges, { value: range, label: `${range} 年` }]
 }
+
+function noteBookOptions(report: ReadingReport) {
+  const titles = new Map(report.books.map((book) => [book.id, book.title]))
+  for (const note of [report.portrait.quote, ...report.portrait.selections, ...report.notes]) {
+    if (note?.title && !titles.has(note.bookId)) titles.set(note.bookId, note.title)
+  }
+  return [
+    { value: '全部', label: '全部书籍' },
+    ...Array.from(titles, ([value, label]) => ({ value, label })),
+  ]
+}
+
 export default function Workspace() {
   const reading = useReading()
   const location = useLocation()
@@ -554,6 +566,15 @@ export function WorkspaceContent({
       (noteType === '全部' || note.type === noteType) &&
       (!month || note.date?.startsWith(month)),
   )
+  const hasMoreNotePages = reading.task?.notesComplete === false
+  const hasNoteFilters = Boolean(search || bookId !== '全部' || month || noteType !== '全部')
+  function emptyNotesMessage() {
+    if (reading.archive?.includeNotes === false) return '保存这份报告时未包含笔记正文。'
+    if (hasMoreNotePages) return '已读入的笔记中暂无匹配。'
+    if (!report.coverage.complete) return '本次已采集的笔记中没有匹配项。'
+    if (hasNoteFilters) return '没有找到匹配的笔记，请调整或清除筛选。'
+    return '当前报告没有可展示的笔记。'
+  }
   const scope =
     section === '偏好'
       ? preferenceScope(report.range)
@@ -726,8 +747,8 @@ export function WorkspaceContent({
                   .filter(Boolean)
                   .join(' · ')}
               </p>
-              <Link className="text-link" to={pathFor('notes')}>
-                翻看笔记 →
+              <Link className="text-link" to={notesFor(report.portrait.quote.bookId)}>
+                翻看这本书的笔记 →
               </Link>
             </section>
           )}
@@ -851,10 +872,7 @@ export function WorkspaceContent({
                 label="笔记来源书籍"
                 value={bookId}
                 onChange={(value) => updateParam('book', value === '全部' ? '' : value)}
-                options={[
-                  { value: '全部', label: '全部书籍' },
-                  ...report.books.map((book) => ({ value: book.id, label: book.title })),
-                ]}
+                options={noteBookOptions(report)}
               />
               <Choice
                 label="笔记类型"
@@ -876,10 +894,7 @@ export function WorkspaceContent({
               )}
             </>
           )}
-          {(search ||
-            category !== '全部' ||
-            noteType !== '全部' ||
-            (view === 'notes' && (bookId !== '全部' || month))) && (
+          {(view === 'notes' ? hasNoteFilters : search || category !== '全部') && (
             <Button variant="ghost" onClick={clearFilters}>
               清除筛选
             </Button>
@@ -898,11 +913,14 @@ export function WorkspaceContent({
       {view === 'notes' && (
         <>
           {month && <MonthDetail report={report} month={month} />}
-          <p className="result-count" role="status">
-            已读取笔记 · {notes.length} 条
+          <p
+            className={notes.length || hasMoreNotePages ? 'result-count' : 'empty-state'}
+            role="status"
+          >
+            {notes.length ? `已读取笔记 · ${notes.length} 条` : emptyNotesMessage()}
           </p>
           {copyMessage && <p role="status">{copyMessage}</p>}
-          {reading.task && !reading.task.notesComplete && (
+          {hasMoreNotePages && (
             <Button
               variant="outline"
               disabled={reading.busy}
@@ -942,13 +960,6 @@ export function WorkspaceContent({
               </article>
             ))}
           </div>
-          {!notes.length && (
-            <p className="empty-state">
-              {reading.archive?.includeNotes === false
-                ? '保存这份报告时未包含笔记正文。'
-                : '没有找到匹配的笔记，请调整或清除筛选。'}
-            </p>
-          )}
           {notes.length > noteLimit && (
             <Button variant="outline" onClick={() => setNoteLimit(noteLimit + 24)}>
               加载更多笔记（{noteLimit} / {notes.length}）

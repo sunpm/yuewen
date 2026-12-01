@@ -69,7 +69,7 @@
 
 ### 后续可选 · 跨年笔记偏好
 
-后续按[笔记复盘计划](note-review.md)先打通同书回看、明确筛选结果的读取范围，再评估年度笔记类别比较。统计对象、覆盖条件和验收样例见该计划。
+同书回看与分页筛选反馈已实现。年度笔记类别比较已用模拟报告核对计数，仍需真实数据确认可比性。[笔记复盘专题](note-review.md) · [核对结果](../quality-log.md#pc-note-review-2026-12-01)
 
 阅纹公开年鉴已有“全年高峰月 → 全年投入最多的书 → 该书划线”的示例。真实月份复盘使用该月自己的书榜。[公开年鉴实现](../../site/src/pages/sample.astro) · [we-read 年度视图](https://cochranek.github.io/we-read/#chapter-life) · [年度笔记占比算法](https://github.com/CochraneK/we-read/blob/50a5b014b83866175d80685bf1330c80190365b7/scripts/pages_insights_full.py#L170-L224)
 
