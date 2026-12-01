@@ -173,7 +173,9 @@ export default function Workspace() {
             cancelled: '已停止',
             failed: '采集失败',
           }[reading.task.status]
-        : '尚未读取'
+        : reading.report
+          ? '历史统计'
+          : '尚未读取'
   const statusContent = (
     <>
       <div className="collection-status">
@@ -201,7 +203,7 @@ export default function Workspace() {
                       : '重新读取结果'
                     : '开始采集'}
                 </Button>
-                {reading.busy && (
+                {reading.task && reading.busy && (
                   <Button variant="outline" onClick={() => void reading.changeTask('cancel')}>
                     {reading.phase === 'notes' ? '停止读取' : '停止采集'}
                   </Button>
@@ -367,6 +369,8 @@ export function WorkspaceContent({
   const [params, setParams] = useSearchParams()
   const range = reading.range
   const view = reportView(location.pathname, location.search)
+  const historyOnly = !reading.sample && !reading.archive && !reading.task
+  const shelfLoaded = report.summary.shelfCount != null
   const owner = `${reading.development ? 'development' : reading.sample ? 'sample' : reading.connections.data?.[reading.connection]?.context}:${reading.archive?.id ?? reading.task?.id ?? 'demo'}`
   const viewKey = `${owner}:${location.key}`
   const [saved] = useState(() => {
@@ -629,47 +633,49 @@ export function WorkspaceContent({
             {report.range.start} — {report.range.end}
           </span>
         </div>
-        <details className="download-preview">
-          <summary>
-            <Download size={16} aria-hidden="true" />
-            下载报告
-          </summary>
-          <div>
-            <p>下载当前范围的整份报告；月份、单书、分类和搜索不改变下载范围。</p>
-            <label>
-              <input
-                type="checkbox"
-                checked={includeNotes}
-                disabled={reading.archive?.includeNotes === false}
-                onChange={(event) => setIncludeNotes(event.target.checked)}
-              />{' '}
-              包含全部已采集笔记
-            </label>
-            <div className="connection-actions">
-              <Button
-                disabled={downloading.isPending || reading.busy || reading.saving}
-                onClick={() => void downloadReport('html')}
-              >
-                HTML
-              </Button>
-              <Button
-                variant="outline"
-                disabled={downloading.isPending || reading.busy || reading.saving}
-                onClick={() => void downloadReport('json')}
-              >
-                JSON
-              </Button>
+        {!historyOnly && (
+          <details className="download-preview">
+            <summary>
+              <Download size={16} aria-hidden="true" />
+              下载报告
+            </summary>
+            <div>
+              <p>下载当前范围的整份报告；月份、单书、分类和搜索不改变下载范围。</p>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={includeNotes}
+                  disabled={reading.archive?.includeNotes === false}
+                  onChange={(event) => setIncludeNotes(event.target.checked)}
+                />{' '}
+                包含全部已采集笔记
+              </label>
+              <div className="connection-actions">
+                <Button
+                  disabled={downloading.isPending || reading.busy || reading.saving}
+                  onClick={() => void downloadReport('html')}
+                >
+                  HTML
+                </Button>
+                <Button
+                  variant="outline"
+                  disabled={downloading.isPending || reading.busy || reading.saving}
+                  onClick={() => void downloadReport('json')}
+                >
+                  JSON
+                </Button>
+              </div>
+              {downloading.isPending && (
+                <p role="status">
+                  {includeNotes && !reading.archive
+                    ? '正在补齐已采集分页并生成下载文件…'
+                    : '正在生成下载文件…'}
+                </p>
+              )}
+              {downloadError && <p role="alert">{downloadError}</p>}
             </div>
-            {downloading.isPending && (
-              <p role="status">
-                {includeNotes && !reading.archive
-                  ? '正在补齐已采集分页并生成下载文件…'
-                  : '正在生成下载文件…'}
-              </p>
-            )}
-            {downloadError && <p role="alert">{downloadError}</p>}
-          </div>
-        </details>
+          </details>
+        )}
         <div className="report-status">{status}</div>
       </div>
       {view === 'overview' && (
@@ -718,13 +724,17 @@ export function WorkspaceContent({
               </Link>
             </>
           )}
-          <div className="section-heading">
-            <h2>最近阅读</h2>
-            <Link className="text-link" to={pathFor('shelf')}>
-              整个书架 →
-            </Link>
-          </div>
-          <div className="book-grid">{books.slice(0, 4).map(bookCard)}</div>
+          {shelfLoaded && (
+            <>
+              <div className="section-heading">
+                <h2>最近阅读</h2>
+                <Link className="text-link" to={pathFor('shelf')}>
+                  整个书架 →
+                </Link>
+              </div>
+              <div className="book-grid">{books.slice(0, 4).map(bookCard)}</div>
+            </>
+          )}
           {report.portrait.quote && (
             <section className="quote-panel">
               <div className="quote-panel-head">
@@ -822,7 +832,7 @@ export function WorkspaceContent({
           )}
         </>
       )}
-      {(view === 'shelf' || view === 'notes') && (
+      {((view === 'shelf' && shelfLoaded) || (view === 'notes' && !historyOnly)) && (
         <div className="filter-toolbar">
           <label className="search-field">
             <Search size={17} aria-hidden="true" />
@@ -899,18 +909,22 @@ export function WorkspaceContent({
           )}
         </div>
       )}
-      {view === 'shelf' && (
+      {view === 'shelf' && shelfLoaded && (
         <>
           <p className="result-count" role="status">
             {reading.archive ? '存档书架' : '当前书架'} · {books.length} 个条目
           </p>
           <div className={`book-grid${list ? ' book-list' : ''}`}>{books.map(bookCard)}</div>
-          {!books.length && <p className="empty-state">没有找到匹配的书籍，请调整或清除筛选。</p>}
+          {!books.length && (search || category !== '全部') && (
+            <p className="empty-state">没有找到匹配的书籍，请调整或清除筛选。</p>
+          )}
         </>
       )}
-      {view === 'notes' && (
+      {view === 'notes' && month && (
+        <MonthDetail report={report} month={month} canDownload={!historyOnly} />
+      )}
+      {view === 'notes' && !historyOnly && (
         <>
-          {month && <MonthDetail report={report} month={month} />}
           <p
             className={notes.length || hasMoreNotePages ? 'result-count' : 'empty-state'}
             role="status"

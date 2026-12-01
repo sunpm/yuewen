@@ -26,6 +26,7 @@ export interface CollectorState {
   failed: Operation[]
   issues: string[]
   results: Record<string, JsonObject>
+  historyDays?: Record<string, number>
   notebookBooks: JsonObject[]
   notes: Note[]
   requests: number
@@ -45,21 +46,26 @@ export const str = (v: unknown): string => (typeof v === 'string' ? v : '')
 const timestamp = (date: string) => Math.floor(Date.parse(`${date}T00:00:00+08:00`) / 1000)
 const dateOf = (value: unknown) =>
   typeof value === 'number' && value > 0 ? shanghaiDate(new Date(value * 1000)) : undefined
+export function dailySeconds(result: JsonObject, range: ReadingRange) {
+  const days: Record<string, number> = {}
+  const from = timestamp(range.start)
+  const until = timestamp(range.end) + 86400
+  for (const [time, seconds] of Object.entries(obj(result.readTimes))) {
+    const at = Number(time)
+    if (
+      at >= from &&
+      at < until &&
+      typeof seconds === 'number' &&
+      Number.isFinite(seconds) &&
+      seconds >= 0
+    )
+      days[shanghaiDate(new Date(at * 1000))] = seconds
+  }
+  return days
+}
 export function newCollector(key: RangeKey, now = new Date()): CollectorState {
   const range = getRange(key, now)
-  const queue: Operation[] = [
-    { id: 'shelf', api: '/shelf/sync', params: {} },
-    ...(!['weekly', 'monthly', 'overall'].includes(key)
-      ? [
-          {
-            id: 'preference',
-            api: '/readdata/detail' as const,
-            params: { mode: 'annually', baseTime: timestamp(`${range.end.slice(0, 4)}-01-01`) },
-          },
-        ]
-      : []),
-    { id: 'notebooks', api: '/user/notebooks', params: { count: 100 } },
-  ]
+  const queue: Operation[] = [{ id: 'shelf', api: '/shelf/sync', params: {} }]
   if (['weekly', 'monthly', 'overall'].includes(key))
     queue.push({
       id: `period:${key}`,
@@ -78,7 +84,13 @@ export function newCollector(key: RangeKey, now = new Date()): CollectorState {
       })
       cursor.setUTCMonth(cursor.getUTCMonth() + 1)
     }
+    queue.push({
+      id: 'preference',
+      api: '/readdata/detail',
+      params: { mode: 'annually', baseTime: timestamp(`${range.end.slice(0, 4)}-01-01`) },
+    })
   }
+  queue.push({ id: 'notebooks', api: '/user/notebooks', params: { count: 100 } })
   return {
     range,
     queue,
@@ -364,9 +376,10 @@ export function buildReport(state: CollectorState): ReadingReport {
   const outstandingPeriods = [...state.queue, ...state.failed].some((op) =>
     op.id.startsWith('period:'),
   )
-  const completePeriods = periods.length > 0 && !outstandingPeriods
-  const timeKnown = completePeriods && periods.every(([, p]) => num(p.totalReadTime) != null)
-  const daysKnown = completePeriods && periods.every(([, p]) => num(p.readDays) != null)
+  const allPeriodsReturned = periods.length > 0 && !outstandingPeriods
+  const timeKnown = allPeriodsReturned && periods.every(([, p]) => num(p.totalReadTime) != null)
+  const daysKnown = allPeriodsReturned && periods.every(([, p]) => num(p.readDays) != null)
+  const completePeriods = timeKnown && daysKnown
   const seconds = timeKnown
     ? periods.reduce((sum, [, p]) => sum + Number(p.totalReadTime), 0)
     : null
@@ -396,20 +409,13 @@ export function buildReport(state: CollectorState): ReadingReport {
     .map(normalizeNote)
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
   const books = normalizeShelf(results.shelf ?? {}, state.notebookBooks)
-  const daily: Datum[] = periods
-    .flatMap(([, p]) => {
-      if (range.key === 'overall') return []
-      return Object.entries(obj(p.readTimes))
-        .filter(([, v]) => num(v) != null)
-        .filter(([t]) => Number.isFinite(Number(t)) && Number(t) > 0)
-        .map(([t, v]) => ({ label: shanghaiDate(new Date(Number(t) * 1000)), value: Number(v) }))
-        .filter((d) => d.label >= range.start && d.label <= range.end)
-    })
+  const days = { ...state.historyDays }
+  if (range.key !== 'overall')
+    for (const [, period] of periods) Object.assign(days, dailySeconds(period, range))
+  const daily: Datum[] = Object.entries(days)
+    .map(([label, value]) => ({ label, value }))
     .sort((a, b) => a.label.localeCompare(b.label))
-  const dailyComplete =
-    completePeriods &&
-    !!range.start &&
-    new Set(daily.map((d) => d.label)).size === naturalDays(range)
+  const dailyComplete = !!range.start && daily.length === naturalDays(range)
   const months: Datum[] = periods
     .map(([key, p]) => ({
       label: periodLabel(key),
@@ -536,7 +542,9 @@ export function buildReport(state: CollectorState): ReadingReport {
   modules[6].coverage = {
     expected:
       periods.length +
-      [...state.queue, ...state.failed].filter((op) => op.id.startsWith('period:')).length,
+      [...state.queue, ...state.failed].filter(
+        (op) => op.id.startsWith('period:') && !results[op.id],
+      ).length,
     loaded: periods.length,
     failed: state.failed.filter((op) => op.id.startsWith('period:')).length,
     complete: completePeriods,

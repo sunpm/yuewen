@@ -1,8 +1,12 @@
-import type { ReadingReport } from './report'
+import type { ReadingRange, ReadingReport } from './report'
 export type Connection = 'instance'
 export interface Connections {
   serverTime: string
   instance: { status: string; context: string; expiresAt: string }
+}
+export interface ReadingStatsPreview {
+  range: ReadingRange
+  report: ReadingReport | null
 }
 export interface ReportTask {
   id: string

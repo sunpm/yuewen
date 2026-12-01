@@ -30,7 +30,10 @@ const excerpts = [
   '风经过书页，文字仍然留在那里。阅读留下的，是我们看世界的新方式。',
 ]
 
-export function createDemo(key: RangeKey = 'recent', now = new Date()): ReadingReport {
+export function createDemo(
+  key: RangeKey = 'recent',
+  now = key === '2025' ? new Date('2025-12-31T12:00:00Z') : new Date(),
+): ReadingReport {
   const range = getRange(key, now)
   const history = {
     ...getRange('recent', now),
@@ -55,7 +58,7 @@ export function createDemo(key: RangeKey = 'recent', now = new Date()): ReadingR
         '文学-中国文学',
         '社会文化-社科',
         '心理-心理学研究',
-        '人物传记-历史人物',
+        '历史-历史小说',
       ][i],
     ),
     publisher: undefined,

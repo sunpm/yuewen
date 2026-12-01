@@ -93,7 +93,7 @@ export default function Settings() {
           <div>
             <h2>当前报告</h2>
             <p className="muted-copy">
-              当前采集结果保留两小时。长期保留请选择保存报告或下载；清除当前报告不会删除历史存档。
+              采集结果保留两小时。阅读统计会自动保存在此实例；要保留整份报告，请保存或下载。
             </p>
           </div>
           <Link className="text-link" to="/archives">
@@ -104,7 +104,7 @@ export default function Settings() {
         <div className="settings-danger-box">
           {confirm ? (
             <div className="settings-confirm-bar">
-              <span>确认清除当前报告？已保存的历史存档不受影响。</span>
+              <span>确认清除当前报告？阅读统计和已保存的报告将保留。</span>
               <div className="connection-actions">
                 <Button variant="destructive" disabled={busy} onClick={() => void clear()}>
                   {busy ? '正在清除…' : '确认清除当前报告'}

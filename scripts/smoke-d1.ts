@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { getPlatformProxy } from 'wrangler'
 import { app } from '../server/app'
 import { localRequest, type Bindings } from '../server/access'
@@ -49,15 +49,15 @@ async function json<T>(path: string, method = 'GET', body?: unknown): Promise<T>
   return response.json() as Promise<T>
 }
 try {
-  const migration =
-    (await readFile('migrations/0001_instance.sql', 'utf8')) +
-    (await readFile('migrations/0002_collection_lease.sql', 'utf8'))
-  await env.DB.batch(
-    migration
-      .split(';')
-      .filter((x) => x.trim())
-      .map((sql) => env.DB.prepare(sql)),
-  )
+  for (const file of (await readdir('migrations')).filter((name) => name.endsWith('.sql')).sort()) {
+    const migration = await readFile(`migrations/${file}`, 'utf8')
+    await env.DB.batch(
+      migration
+        .split(';')
+        .filter((x) => x.trim())
+        .map((sql) => env.DB.prepare(sql)),
+    )
+  }
   assert.deepEqual(await json('/session/reports'), [])
   const requestId = crypto.randomUUID()
   let task = await json<ReportTask>('/reports', 'POST', {
