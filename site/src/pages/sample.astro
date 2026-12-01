@@ -1,0 +1,167 @@
+---
+import { createDemo } from '../../../shared/demo'
+import { duration } from '../../../shared/report'
+import '../styles/sample.css'
+
+const report = createDemo('2025', new Date('2025-12-31T12:00:00Z'))
+const months = report.modules.find((module) => module.id === 2)?.data ?? []
+const year = report.range.key
+const peak = months.reduce((best, item) => (item.value > best.value ? item : best), months[0])
+const ceiling = Math.ceil(peak.value / 10) * 10
+const books = report.books
+  .filter((book) => (book.seconds ?? 0) > 0)
+  .sort((a, b) => (b.seconds ?? 0) - (a.seconds ?? 0))
+const first = books[0]
+const notes = report.notes.filter((note) => note.demoText && note.type === 'highlight')
+const highlights = books
+  .map((book) => ({ book, note: notes.find((note) => note.bookId === book.id) }))
+  .filter((item) => item.note)
+const featured = highlights.find((item) => item.book.id === first.id) ?? highlights[0]
+const recommended = featured ? '#quote-' + featured.book.id : '#highlights'
+const monthName = (label: string) => Number(label.slice(5)) + ' 月'
+const hours = (value: number) => value.toLocaleString('zh-CN', { maximumFractionDigits: 1 })
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="翻阅阅纹的模拟年报，从每月阅读节奏找到最投入的一本书，再读一条留下的划线。不用登录或提供微信读书 Key。" />
+    <title>2025 阅读年鉴 · 阅纹示例</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {Astro.site && <link rel="canonical" href={new URL('/sample/', Astro.site).href} />}
+    <script is:inline>
+      ;(function () {
+        var pref
+        try {
+          pref = localStorage.getItem('starlight-theme')
+        } catch (e) {}
+        var media = window.matchMedia('(prefers-color-scheme: dark)')
+        function apply() {
+          document.documentElement.classList.toggle('dark', pref === 'dark' || (pref !== 'light' && media.matches))
+        }
+        apply()
+        if (media.addEventListener) media.addEventListener('change', apply)
+      })()
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="masthead">
+      <div class="frame masthead-row">
+        <a class="brand" href="/" aria-label="阅纹首页"><img src="/favicon.svg" width="30" height="30" alt="" />阅纹</a>
+        <nav aria-label="站点"><a href="/docs/">使用文档</a><a href="/docs/deploy/">自部署</a></nav>
+      </div>
+    </header>
+
+    <main class="frame" id="main">
+      <div class="cover">
+        <span class="folio" aria-hidden="true">{year}</span>
+        <div class="cover-copy">
+          <p class="label">阅纹阅读档案 · 模拟示例</p>
+          <h1>{year} 阅读年鉴</h1>
+          <p class="lede">从这一年读过的时间，回到最投入的一本书，再读一条当时留下的划线。</p>
+          <p class="fine">无需登录。时长和阅读轨迹为模拟数据，划线是阅纹原创演示文字，不是书中原文。</p>
+        </div>
+        <dl class="totals">
+          <div><dt>全年阅读</dt><dd>{duration(report.summary.seconds)}</dd></div>
+          <div><dt>有效阅读日</dt><dd>{report.summary.readDays} 天</dd></div>
+          <div><dt>书架书目</dt><dd>{report.summary.shelfCount} 本</dd></div>
+        </dl>
+      </div>
+      <nav class="chapters" aria-label="年鉴目录">
+        <a href="#rhythm">全年节奏</a>
+        <a href="#shelf">书架与单书</a>
+        <a href="#highlights">重读划线</a>
+      </nav>
+
+      <section class="chapter" id="rhythm" aria-labelledby="rhythm-heading">
+        <div class="chapter-intro">
+          <h2 id="rhythm-heading">这一年，什么时候读得最多？</h2>
+          <p><strong>{monthName(peak.label)}</strong>读了 <strong>{hours(peak.value)} 小时</strong>，是示例中阅读时长最高的月份。</p>
+        </div>
+        <figure>
+          <figcaption>每月阅读时长 <span>单位：小时</span></figcaption>
+          <ul class="chart" role="list">
+            {months.map((month) => (
+              <li class:list={[{ peak: month === peak }]} style={'--fill:' + (month.value / ceiling) * 100 + '%'}>
+                <span class="value">{hours(month.value)}</span>
+                <span class="track" aria-hidden="true"><span></span></span>
+                <span class="month">{monthName(month.label)}</span>
+              </li>
+            ))}
+          </ul>
+        </figure>
+        <p class="fine">时长由模拟的逐日记录汇总；一天累计达到 1 分钟，计为一个有效阅读日。</p>
+        <a class="next" href="#book-featured">到书架看看读得最久的一本</a>
+      </section>
+
+      <section class="chapter" id="shelf" aria-labelledby="shelf-heading">
+        <div class="chapter-intro">
+          <h2 id="shelf-heading">哪本书留住了最多时间？</h2>
+          <p>按全年模拟阅读时长排列。统计说的是投入，不等于读完，也不是给书打分。</p>
+        </div>
+        <ol class="shelf">
+          {books.map((book, i) => {
+            const quote = highlights.find((item) => item.book.id === book.id)
+            return (
+              <li id={i === 0 ? 'book-featured' : undefined} class:list={[{ featured: i === 0 }]}>
+                <div>
+                  <h3>《{book.title}》</h3>
+                  <p>{book.author} · {book.category}</p>
+                </div>
+                <div class="book-data">
+                  <span>{duration(book.seconds)}</span>
+                  {quote && <a href={'#quote-' + book.id} aria-label={'重读《' + book.title + '》的示例划线'}>重读划线</a>}
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+
+      <section class="chapter" id="highlights" aria-labelledby="highlights-heading">
+        <div class="chapter-intro">
+          <h2 id="highlights-heading">重读那条划线</h2>
+          <p>从每本书取一条当年留下的演示划线。你也可以从书架直接跳到相应的书。</p>
+        </div>
+        {featured && (
+          <figure class="quote" id={'quote-' + featured.book.id}>
+            <blockquote>{featured.note?.text}</blockquote>
+            <figcaption>《{featured.book.title}》的示例记录 · {featured.note?.date}</figcaption>
+          </figure>
+        )}
+        <div class="other-quotes">
+          {highlights.filter((item) => item.book.id !== featured?.book.id).map(({ book, note }) => (
+            <details id={'quote-' + book.id}>
+              <summary>《{book.title}》 <span>{note?.date}</span></summary>
+              <blockquote>{note?.text}</blockquote>
+            </details>
+          ))}
+        </div>
+        <p class="fine">书名、作者取自公开书目；本页不请求第三方封面、不调用微信读书接口，也不接收 API Key。</p>
+        <a class="next" href={recommended}>回到推荐划线</a>
+      </section>
+
+      <div class="closing">
+        <h2>想回看自己的阅读？</h2>
+        <p>真实数据在你自己部署的实例里生成，不会出现在这份公开示例中。</p>
+        <div><a class="next" href="/docs/">阅读快速开始</a><a href="/docs/deploy/">查看 Cloudflare 自部署</a></div>
+      </div>
+    </main>
+    <footer class="frame footer"><a href="/">阅纹首页</a><a href="https://github.com/sunpm/yuewen">GitHub</a></footer>
+    <script is:inline>
+      ;(function () {
+        function reveal() {
+          var id = window.location.hash.slice(1)
+          if (!id.startsWith('quote-')) return
+          var target = document.getElementById(id)
+          if (target && target.tagName === 'DETAILS') target.open = true
+        }
+        reveal()
+        window.addEventListener('hashchange', reveal)
+      })()
+    </script>
+  </body>
+</html>
