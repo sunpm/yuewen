@@ -41,18 +41,17 @@ export default defineConfig(({ mode, command }) => {
     plugins: [
       React(),
       Tailwind(),
-      process.env.NETLIFY === 'true' &&
-        process.env.CONTEXT === 'deploy-preview' && {
-          name: 'netlify-demo-preview',
-          apply: 'build',
-          generateBundle() {
-            this.emitFile({
-              type: 'asset',
-              fileName: '_redirects',
-              source: '/demo /index.html 200\n',
-            })
-          },
+      process.env.NETLIFY === 'true' && {
+        name: 'netlify-demo-route',
+        apply: 'build',
+        generateBundle() {
+          this.emitFile({
+            type: 'asset',
+            fileName: '_redirects',
+            source: '/demo /index.html 200\n',
+          })
         },
+      },
     ],
     optimizeDeps: { exclude: ['@napi-rs/canvas'] },
     server: {
