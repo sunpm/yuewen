@@ -38,7 +38,22 @@ export default defineConfig(({ mode, command }) => {
         '@shared': fileURLToPath(new URL('./shared', import.meta.url)),
       },
     },
-    plugins: [React(), Tailwind()],
+    plugins: [
+      React(),
+      Tailwind(),
+      process.env.NETLIFY === 'true' &&
+        process.env.CONTEXT === 'deploy-preview' && {
+          name: 'netlify-demo-preview',
+          apply: 'build',
+          generateBundle() {
+            this.emitFile({
+              type: 'asset',
+              fileName: '_redirects',
+              source: '/demo /index.html 200\n',
+            })
+          },
+        },
+    ],
     optimizeDeps: { exclude: ['@napi-rs/canvas'] },
     server: {
       host: '127.0.0.1',

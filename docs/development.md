@@ -1,6 +1,6 @@
 # 开发说明
 
-当前运行入口为 Cloudflare Workers + D1；具体本地、部署、更新和安全配置统一见 [自部署说明](self-host-cloudflare.md)。旧 PostgreSQL、Better Auth、管理后台、Netlify 和恢复脚本已移除，历史质量记录仅供追溯。
+实例运行于 Cloudflare Workers + D1，本地开发、部署和更新见[自部署说明](self-host-cloudflare.md)。Netlify 的 PR 预览提供 PC 模拟示例，可直接打开 `/demo?range=2025`，或刷新带有月份筛选的示例链接。
 
 PC：React/Vite，`web/`；H5：Vue/Vant，`web-mobile/`；共用图表、采集契约和导出见 `client/`、`shared/`。`pnpm build` 顺序生成 `dist/` 和 `dist/m/`。构建后执行类型检查可同时得到 Vant 自动生成的声明文件。
 

@@ -41,7 +41,7 @@ export function overviewMonthChange(comparison: Insights['comparison'] | undefin
   return {
     month: current.start.slice(0, 7),
     monthLabel,
-    context: `${monthLabel}的${metric}比 ${label(previous.start)}`,
+    context: `${monthLabel}的${metric}${amount === 0 ? '与' : '比'} ${label(previous.start)}`,
     result,
   }
 }
