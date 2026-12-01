@@ -4,6 +4,8 @@
 
 ## 2026-12-01 · PC 概览月度复盘
 
+- 合并后复验：两个完整月均为 0 秒时，实际文案函数返回“11 月的阅读与收听时长与 10 月持平”。在桌面浏览器打开 2025 年模拟报告，比较区显示两月时长差，月份链接进入 12 月统计及 5 条当月笔记。切至本月，图表和容器均为 1256 px。两张截图取自相同的 1440 × 1120 视口。[年度概览，有比较](screenshots/pc-monthly-change.png) · [本月概览，无比较](screenshots/pc-monthly-no-change.png)
+- 原 PR 的预览首页能加载 PC 应用，直接打开 `/demo?range=2025` 返回 404。后续 Netlify PR 预览为 `/demo` 输出指向 PC 入口的静态重写规则。修复通过 React 类型检查、变更代码 Biome 检查和已有数据测试（10/10）。本地离线安装最初缺少锁定的包，按锁文件安装后完成检查。
 - 基线 `79324c6`。仅改共享差值和 PC 概览（`shared/insights.ts`、`web/src/lib/overview-month-change.ts`、`web/src/pages/workspace.tsx`、`web/src/styles.css`）。未改变保存结构、H5/离线画像、公开年鉴、下载范围或真实实例数据。
 - 使用同锁文件的已安装依赖执行 React 类型检查、受影响文件的 Biome / ESLint、CSS Prettier、现有 `tests/data.test.ts`（10/10）及 PC Vite 构建，均通过。环境自带 pnpm 启动时尝试写不可用的缓存目录，改用已安装的同一组二进制执行对应命令；PC 构建仍有原来的 Zod 注释与大 chunk 提示。未改依赖和自动化测试。
 - 桌面 Chrome 验证实际应用的模拟 `/demo?range=2025`。月度环比显示 11 月 25.7 小时／25 天、12 月 25.1 小时／26 天；模拟原值为 92,514 秒和 90,491 秒，减少 2,023 秒（33 分 43 秒），概览按整分钟显示“少了 33 分钟”。
