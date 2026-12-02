@@ -6,6 +6,14 @@
 
 [返回总计划](../../task_plan.md) · [产品范围](product.md) · [设计规范](../design-system.md) · [现行数据契约](../data-contract.md) · [游客接入](guest-access.md)
 
+<a id="shelf-book-dialog"></a>
+
+## PC 书架详情弹窗
+
+2026-12-02 · 书架交互与桌面模拟验收 `complete`。PC 书架列表整行响应悬停，点击书名、封面或行内空白都可就地查看详情。封面视图与概览「最近阅读」使用相同入口。关闭后回到原书，选择「翻看这本书的笔记」则进入当前报告和范围下的同书笔记。[截图与实测](../quality-log.md#shelf-book-dialog)
+
+书架工具栏并排显示「封面」和「列表」，默认选中封面。切换时沿用当前的搜索、分类与排序。书目、简介和已取得的阅读数据在详情中展示。公开示例使用固定书单与模拟统计，历史存档读取快照，当前报告沿用单书详情接口。[书架组件](../../web/src/pages/workspace.tsx) · [书目选择](website.md#sample-book-selection)
+
 <a id="pc-layout-theme-review"></a>
 
 ## PC 布局与主题色优化

@@ -41,34 +41,18 @@ export function createDemo(
   }
   if (key === 'overall') range.start = history.start
   const books: Book[] = publicBooks.map((book, i) => ({
-    id: `demo-${i}`,
+    id: book.id,
     title: book.title,
     author: book.author,
     cover: book.cover,
-    ...bookCategory(
-      [
-        '文学-中国文学',
-        '文学-散文杂著',
-        '文学-外国文学',
-        '文学-散文杂著',
-        '文学-中国文学',
-        '文学-外国文学',
-        '文学-外国文学',
-        '精品小说-科幻小说',
-        '文学-中国文学',
-        '社会文化-社科',
-        '心理-心理学研究',
-        '历史-历史小说',
-      ][i],
-    ),
-    publisher: undefined,
+    ...bookCategory(book.category),
+    publisher: book.publisher,
+    description: book.description,
     kind: 'book',
     progress: [100, 68, 100, 42, 100, 13, 100, 100, 28, 0, 81, 35][i],
     finished: [0, 2, 4, 6, 7].includes(i),
     secret: i % 4 === 0,
     archive: i % 3 === 0 ? '值得重读' : '慢慢读',
-    description:
-      '书名、作者及封面来自微信读书公开书目。阅读记录为模拟数据，笔记为阅纹原创演示文本，不是本书原文。',
   }))
   books.push({
     id: 'demo-imported',
@@ -280,7 +264,7 @@ export function createDemo(
     '本数与时长来自模拟阅读记录。',
     prefScope,
   )
-  set(14, [], '公开书目未核验出版社，不生成虚构出版社偏好。', prefScope)
+  set(14, [], '示例未提供出版社偏好统计。', prefScope)
   const listen = books.filter((b) => b.kind === 'audio').reduce((a, b) => a + (b.seconds ?? 0), 0)
   set(
     15,
@@ -402,7 +386,7 @@ export function createDemo(
     },
     coverage: { expected: notes.length, loaded: notes.length, failed: 0, complete: true },
     issues: [
-      `书名、作者和封面取自微信读书公开书目，分类为本站展示分组；阅读记录均为模拟，笔记是原创演示文本，不是书中原文。书架快照日期：${shanghaiDate(now)}。`,
+      `出版书目来自微信读书。阅读记录为模拟数据，笔记为原创演示文本。书架快照日期：${shanghaiDate(now)}。`,
     ],
   }
   output.insights = buildInsights(output, {

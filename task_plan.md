@@ -4,6 +4,8 @@
 
 ## 当前阶段
 
+PC 示例选书、书架视图与详情弹窗实施和本地验收 `complete`。整行悬停、点击打开详情及同书笔记跳转均已复验。[示例选书](docs/plans/website.md#sample-book-selection) · [实测与截图](docs/quality-log.md#shelf-book-dialog)
+
 公开站与私有实例发布 `in_progress`。官网和 PC 示例从 `main` 发布，私有实例专用 D1 已应用 0001–0003。[发布进度](docs/plans/website.md#production-handoff)
 
 历史阅读统计复用与示例选书：本地实施与两项重点验收 `complete`。同一完整往年的月统计及年度偏好请求由 13 次降为 0；临时任务到期后，PC 在 943 ms 显示历史，上游请求 0 次。官网与 PC 的 2025 年鉴均可从《长安的荔枝》回到同一条原创划线。[质量记录](docs/quality-log.md#reading-history-local) · [历史统计](docs/plans/reading-history.md) · [示例书目](docs/plans/website.md#sample-book-selection)

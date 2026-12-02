@@ -36,6 +36,14 @@ Select、Dialog、Table 从 [shadcn/vue 官方 new-york registry](https://www.sh
 
 字体来源：[LXGW WenKai Lite v1.522](https://github.com/lxgw/LxgwWenKai-Lite/releases/tag/v1.522)。使用官方 Regular、Medium TTF，以 FontTools 4.60.2 进行 WOFF2 格式转换，原文件未裁剪字符或修改字形；实际字重为 400、500。PC4 使用同版 FontTools 从原 WOFF2 生成界面字集子集供 PC 按需加载，不修改字形，原完整字体继续用于其他字符和导出。完整版权与 SIL OFL 1.1 许可保留在 [OFL.txt](../web/public/fonts/OFL.txt)。品牌组合 SVG 的文字使用相同字形转路径，PNG 由矢量文件生成。
 
-[微信读书公开首页](https://weread.qq.com/) 的公开书目数据（2026-10-03）用于 `shared/demo-books.json`：只保存书籍 ID、书名、作者及该书对应封面 URL。没有保存用户阅读数据；统计与演示文本来自本项目的独立模拟数据。
+[示例书目](../shared/demo-books.json)采用微信读书公开的书名、作者、分类和对应版本封面。单书简介由阅纹撰写，阅读时长、进度和笔记来自模拟报告。[微信读书公开书目](https://weread.qq.com/)
 
 2026-12-01 核对微信读书总榜时，马伯庸《长安的荔枝（同名影视原著）》列第 2 位。示例采用湖南文艺出版社 2022 年 10 月版，微信读书 ID 为 `3300003224`，分类为「历史－历史小说」。[微信读书总榜](https://weread.qq.com/web/category/all) · [版本详情](https://weread.qq.com/web/bookDetail/cc932860813ab67c2g014597) · [对应封面](https://cdn.weread.qq.com/weread/cover/75/cpPlatform_dbb14284a55f1e733b60202b0777255d/t6_cpPlatform_dbb14284a55f1e733b60202b0777255d.jpg)
+
+2026-12-02 核对的三个版本如下。榜单只在选书时查阅。
+
+| 书名 | 微信读书 ID | 选书来源 |
+| --- | --- | --- |
+| [明朝那些事儿（全集）](https://weread.qq.com/web/bookDetail/a57325c05c8ed3a57224187) | `822995` | [总榜](https://weread.qq.com/web/category/all) |
+| [追风筝的人（珍藏纪念版）](https://weread.qq.com/web/bookDetail/0d332e805856230d3bebc23) | `546339` | [总榜](https://weread.qq.com/web/category/all) |
+| [津巴多普通心理学（第8版）](https://weread.qq.com/web/bookDetail/631324c0813ab735bg01382c) | `3300032913` | [神作榜·出版](https://weread.qq.com/web/category/newrating_publish) |

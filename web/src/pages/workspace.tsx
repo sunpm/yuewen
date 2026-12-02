@@ -1,11 +1,12 @@
 import {
   type Book,
   duration,
+  mergeBookDetail,
   preferenceScope,
   type ReadingReport,
   shanghaiDate,
 } from '@shared/report'
-import { Copy, Download, Search } from 'lucide-react'
+import { Copy, Download, Grid2X2, List, Search, X } from 'lucide-react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { MonthDetail, NoteDensity, TimeInsights } from '@/components/report-insights'
@@ -64,11 +65,13 @@ function Choice({
   )
 }
 
-function BookCover({ book }: { book: Book }) {
+function BookCover({ book, imageOnly = false }: { book: Book; imageOnly?: boolean }) {
   const [failed, setFailed] = useState(false)
+  const showImage = book.cover?.startsWith('https://') && !failed
+  if (imageOnly && !showImage) return null
   return (
     <div className="book-cover" aria-hidden="true">
-      {book.cover?.startsWith('https://') && !failed ? (
+      {showImage ? (
         <img
           src={book.cover}
           alt=""
@@ -597,25 +600,7 @@ export function WorkspaceContent({
           : `${report.range.start} — ${report.range.end}`
 
   function bookCard(book: Book) {
-    return (
-      <article className="book-item" key={book.id}>
-        <BookCover book={book} />
-        <div className="book-copy">
-          <h3>{book.title}</h3>
-          <p>{book.author}</p>
-          <span>
-            {book.imported ? '导入书籍' : book.category} ·{' '}
-            {book.progress == null ? '进度未获取' : `已读 ${book.progress}%`}
-          </span>
-          <BookDetails
-            key={`${book.id}:${reading.task?.version ?? 0}`}
-            book={book}
-            reading={reading}
-            notesPath={notesFor(book.id)}
-          />
-        </div>
-      </article>
-    )
+    return <ShelfBook key={book.id} book={book} reading={reading} notesPath={notesFor(book.id)} />
   }
 
   return (
@@ -869,9 +854,27 @@ export function WorkspaceContent({
                   { value: 'progress', label: '阅读进度' },
                 ]}
               />
-              <Button variant="outline" aria-pressed={list} onClick={() => setList(!list)}>
-                {list ? '封面视图' : '列表视图'}
-              </Button>
+              <fieldset className="shelf-view">
+                <legend className="sr-only">书架视图</legend>
+                {[
+                  { label: '封面', icon: Grid2X2, isList: false },
+                  { label: '列表', icon: List, isList: true },
+                ].map(({ label, icon: Icon, isList }) => (
+                  <label key={label}>
+                    <input
+                      className="sr-only"
+                      type="radio"
+                      name="shelf-view"
+                      checked={list === isList}
+                      onChange={() => setList(isList)}
+                    />
+                    <span>
+                      <Icon size={16} aria-hidden="true" />
+                      {label}
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
             </>
           ) : (
             <>
@@ -988,7 +991,7 @@ export function WorkspaceContent({
   )
 }
 
-function BookDetails({
+function ShelfBook({
   book,
   reading,
   notesPath,
@@ -997,61 +1000,117 @@ function BookDetails({
   reading: ContentReading
   notesPath: ReturnType<typeof readingPath>
 }) {
-  const [detail, setDetail] = useState<Partial<Book>>()
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState(false)
+  const [detail, setDetail] = useState<{ version: number; data: Partial<Book> }>()
   const [error, setError] = useState('')
   const action = useAction()
   const alive = useRef(true)
+  const version = reading.task?.version ?? 0
+  const selected = detail?.version === version ? mergeBookDetail(book, detail.data) : book
   useEffect(() => {
     alive.current = true
     return () => {
       alive.current = false
     }
   }, [])
+  useEffect(() => {
+    if (open) dialog.current?.showModal()
+  }, [open])
   async function load() {
-    if (detail || action.isPending) return
+    if (reading.sample || reading.archive || detail?.version === version || action.isPending) return
     const run = flow.generation
     setError('')
     try {
       await action.run(async () => {
         const result = await reading.bookDetail(book.id)
-        if (alive.current && run === flow.generation) setDetail(result)
+        if (alive.current && run === flow.generation) setDetail({ version, data: result })
       })
     } catch (value) {
       if (alive.current && run === flow.generation) setError(message(value))
     }
   }
   return (
-    <details
-      className="book-details"
-      onToggle={(event) => {
-        if (event.currentTarget.open) void load()
-      }}
-    >
-      <summary>书籍详情</summary>
-      <p>{detail?.title || book.title}</p>
-      {action.isPending && <p role="status">正在读取详情…</p>}
-      {error && (
-        <p role="alert">
-          {error}{' '}
-          <Button variant="ghost" onClick={() => void load()}>
-            重试
-          </Button>
-        </p>
+    <>
+      <article className="book-item">
+        <BookCover book={book} />
+        <div className="book-copy">
+          <h3>
+            <button
+              type="button"
+              className="book-trigger"
+              aria-haspopup="dialog"
+              onClick={() => {
+                setOpen(true)
+                void load()
+              }}
+            >
+              {book.title}
+            </button>
+          </h3>
+          <p>{book.author}</p>
+          <span>
+            {book.imported ? '导入书籍' : book.category} ·{' '}
+            {book.progress == null ? '进度未获取' : `已读 ${book.progress}%`}
+          </span>
+        </div>
+      </article>
+      {open && (
+        <dialog
+          ref={dialog}
+          className="book-dialog"
+          aria-labelledby="book-dialog-title"
+          closedby="any"
+          onClose={() => setOpen(false)}
+        >
+          <header className="book-dialog-heading">
+            <BookCover book={selected} imageOnly />
+            <div className="book-dialog-title">
+              <h2 id="book-dialog-title">{selected.title}</h2>
+              <p>
+                {[selected.author, selected.category, selected.publisher]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            </div>
+            <Button
+              variant="ghost"
+              className="size-11 p-0"
+              aria-label="关闭书籍详情"
+              onClick={() => dialog.current?.close()}
+            >
+              <X size={18} aria-hidden="true" />
+            </Button>
+          </header>
+          {action.isPending && <p role="status">正在读取详情…</p>}
+          {error && (
+            <p role="alert">
+              {error}{' '}
+              <Button variant="ghost" onClick={() => void load()}>
+                重试
+              </Button>
+            </p>
+          )}
+          {selected.description && <p className="book-description">{selected.description}</p>}
+          <dl className="book-reading-stats">
+            <div>
+              <dt>阅读进度</dt>
+              <dd>{selected.progress == null ? '未获取' : `${selected.progress}%`}</dd>
+            </div>
+            <div>
+              <dt>本期阅读</dt>
+              <dd>{duration(selected.seconds)}</dd>
+            </div>
+            <div>
+              <dt>累计笔记</dt>
+              <dd>{selected.noteCount == null ? '未知' : `${selected.noteCount} 条`}</dd>
+            </div>
+          </dl>
+          <Link className="text-link" to={notesPath} onClick={() => dialog.current?.close()}>
+            翻看这本书的笔记 →
+          </Link>
+        </dialog>
       )}
-      <p>
-        {detail?.description ||
-          book.description ||
-          (book.imported
-            ? '导入书籍可能没有公开简介，保留已取得的信息。'
-            : '暂未取得这本书的简介。')}
-      </p>
-      {detail?.publisher && <p>{detail.publisher}</p>}
-      <p>
-        本期 {duration(book.seconds)} · 累计 {book.noteCount ?? '未知'} 条笔记
-      </p>
-      <Link className="text-link" to={notesPath}>
-        翻看这本书的笔记 →
-      </Link>
-    </details>
+    </>
   )
 }
