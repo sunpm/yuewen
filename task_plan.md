@@ -10,6 +10,8 @@
 
 PC 布局与主题色优化：布局、主题与本地验收 `complete`。桌面和窄窗模拟报告、离线导出与打印已复验。[对照原型](docs/screenshots/pc-layout-review/index.html) · [代码落点与验收](docs/plans/report-experience.md#pc-layout-theme-review)
 
+公开示例布局复查本地验收 `complete`。官网顶栏和年鉴标题、窄窗概览指标、《小王子》封面已复验，发布待安排。[截图与实测](docs/quality-log.md#public-layout-followup)
+
 笔记复盘：同书回看、分页空结果和年度数据核对均为 complete。两个完整年的可复算样本来自模拟报告，读者年度类别比较界面为 pending。[分期状态](docs/plans/note-review.md) · [验证与计数](docs/quality-log.md#pc-note-review-2026-12-01)
 
 PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull/55) 已合入主分支。概览从月度变化进入同一份报告的月份统计、书榜和笔记。桌面模拟示例已验收，真实实例和存档未联调。[分步方案](docs/plans/report-experience.md#overview-monthly-change) · [质量记录与截图](docs/quality-log.md#pc-monthly-review-2026-12-01)

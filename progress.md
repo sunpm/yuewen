@@ -1,5 +1,10 @@
 # 进度日志
 
+## 会话：2026-12-02 · 官网与示例布局复查
+
+- 统一两页官网顶栏，调整年鉴标题换行、PC 指标布局和《小王子》示例封面。涉及 `site/src/`、`web/src/styles.css` 和 `shared/demo-books.json`。
+- Chrome 复验宽窄窗标题、品牌对齐、月份入口的位置与封面原图尺寸；现有模拟报告数据用例通过。官网以本地共享字体完成复验，本轮交付为本地修改。[截图、实测与预览环境](docs/quality-log.md#public-layout-followup)
+
 ## 会话：2026-12-02 · 公开站发布与私有实例迁移
 
 - 验收 PR 预览并合入 `main`。Netlify 生产部署已就绪，合并版本、正式域名路由及官网到同书划线和刷新的浏览器流程已核对。同步官网专题、总计划和[发布验收记录](docs/quality-log.md#production-release-58)。

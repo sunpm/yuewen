@@ -1,6 +1,7 @@
 ---
 import { createDemo } from '../../../shared/demo'
 import { duration } from '../../../shared/report'
+import SiteHeader from '../components/SiteHeader.astro'
 import '../styles/sample.css'
 
 const report = createDemo('2025')
@@ -48,19 +49,17 @@ const hours = (value: number) => value.toLocaleString('zh-CN', { maximumFraction
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
-    <header class="masthead">
-      <div class="frame masthead-row">
-        <a class="brand" href="/" aria-label="阅纹首页"><img src="/favicon.svg" width="30" height="30" alt="" />阅纹</a>
-        <nav aria-label="站点"><a href="/docs/">使用文档</a><a href="/docs/deploy/">自部署</a></nav>
-      </div>
-    </header>
+    <SiteHeader>
+      <a href="/docs/">使用文档</a>
+      <a href="/docs/deploy/">自部署</a>
+    </SiteHeader>
 
     <main class="frame" id="main">
       <div class="cover">
         <span class="folio" aria-hidden="true">{year}</span>
         <div class="cover-copy">
           <p class="label">阅纹阅读档案 · 模拟示例</p>
-          <h1>{year} 阅读年鉴</h1>
+          <h1>{year} <span>阅读年鉴</span></h1>
           <p class="lede">从这一年读过的时间，回到最投入的一本书，再读一条当时留下的划线。</p>
           <p class="fine">无需登录。时长和阅读轨迹为模拟数据，划线是阅纹原创演示文字，不是书中原文。</p>
         </div>
