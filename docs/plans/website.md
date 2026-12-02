@@ -1,6 +1,39 @@
 # 官网与说明文档
 
+<a id="production-handoff"></a>
+
+## 公开站与私有实例发布方案
+
+2026-12-01 · 发布 `pending`。公开页和私有实例分别部署。
+
+已在目标 Cloudflare 账户创建专用 D1 `my-read`，尚未应用迁移。接续时直接用 `pnpm exec wrangler d1 info my-read` 找回绑定 ID。Worker、自定义域和 Access 应用尚未部署。
+
+| 地址 | 用途 | 发布目标 |
+| --- | --- | --- |
+| `read.sunpm.me/` | 官网、`/docs/` 指南、`/sample/` 年鉴 | 现有 Netlify 项目，使用仓库根 `netlify.toml` |
+| `read.sunpm.me/me/` | 2025 年可交互 PC 示例 | 同一 Netlify 产物的 `me/`，旧 `/demo` 链接保留查询并跳转 |
+| `my-read.sunpm.me` | 个人 PC/H5、采集与存档 | 独立 Cloudflare Worker 和专用 D1；Access 仅允许当前 Cloudflare 账户的完整邮箱 |
+
+1. 查看 [PR #58](https://github.com/sunpm/yuewen/pull/58) 最新提交的 Netlify 预览。检查官网首页「翻开示例报告」进入 `/me/`，书架到同书笔记可操作、刷新可恢复；`/sample/`、`/docs/`、`/pagefind/pagefind.js` 可读，错误官网路径返回 404。
+2. 预览通过后合入 `main`。确认 Netlify 生产部署状态为 `ready`，其 `published_deploy.commit_ref` 等于合并提交，再在正式域名复查以上路径。
+3. 私有实例先核对当前账户、`my-read` Worker、D1 及子域占用。确认是本实例的专用 D1 后，使用包含其实际 `database_id` 的独立生产配置对绑定 `DB` 应用 0001–0003，并查看远端迁移列表。先看资源创建结果，避免重复创建或迁移其他数据库。
+4. 在 Zero Trust 为整个 `my-read.sunpm.me` 创建自托管 Access 应用。Allow 只匹配本人完整邮箱。将团队 issuer 与应用 AUD 填入生产 Worker 配置，关闭未受该域名策略覆盖的默认访问地址。个人配置留在部署环境。
+5. 私有部署使用根路径 PC/H5 产物 `dist/`、`server/worker.ts` 与专用 D1。优先在 Cloudflare 远程构建；若获准为发布本地构建，再运行仓库的 `pnpm build`。用生产配置部署 Worker，将自定义域绑定到该 Worker。微信读书授权通过 Worker Secret 设置。
+6. 匿名访问私有域名应进入 Access 验证。本人通过后检查 `/api/health`、PC 与 H5，再用本月范围确认读取、重开历史和保存。生产真实采集只在有可用授权后验收。
+
 日期：2026-11-21。实现、静态验证与 Chrome 交互验收：complete。
+
+<a id="sample-book-selection"></a>
+
+## 公开示例选书
+
+2026-12-01 · 本地实施与验收 `complete`。2025 模拟年鉴已收录马伯庸《长安的荔枝（同名影视原著）》；核对当日为微信读书总榜第 2，采用湖南文艺出版社 2022 年 10 月版。[书目 ID、封面与来源](../third-party-notices.md#本轮组件字体与公开书目)
+
+1. 保留已经收录的《三体全集》《活着》《平凡的世界》《置身事内》。首选补入马伯庸的《长安的荔枝》，历史类备选为《明朝那些事儿》。这些作品见[微信读书总榜](https://weread.qq.com/web/category/all)。核对所选版本在示例年份已出版，记下具体书名、作者、书籍 ID、对应封面、榜单来源与核对日期。
+2. 在[书目源](../../shared/demo-books.json)中等量替换一至两本，更新[来源说明](../third-party-notices.md)。[模拟生成器](../../shared/demo.ts)按书目位置分配 ID、分类和进度；替换时同步核对该位置的配置，保留原创导入书。模拟读者的时长决定书架顺序，示例按版本固定，不在打开页面时读取榜单。
+3. 核对固定 2025 年的官网首页、[年鉴](../../site/src/pages/sample.astro)和 PC 首页，以及 PC 可交互示例。桌面检查读者能在示例中看见所选书，从书架跳到同一本书的原创演示划线，书名、作者和分类一致。运行已有数据测试，核对 27 个模块、模拟来源标识和书架合计。公开入口不依赖真实实例或 D1。
+
+官网与 PC 的 2025 公开年鉴共用同一截止日。桌面实测从两个首页选中模拟时长第一的该书（93,706 秒），最终均读到 2025-12-13 的原创划线。13 本书与 27 个模块保留，时长合计 1,076,750 秒。[本地证据](../quality-log.md#reading-history-local)
 
 ## 2026-12-01 · 公开模拟年报
 

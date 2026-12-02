@@ -1,8 +1,9 @@
 import { ApiError, api } from '@client/api'
-import type { Connection, ReportTask } from '@shared/connection'
+import type { Connection, ReadingStatsPreview, ReportTask } from '@shared/connection'
 import { createDemo } from '@shared/demo'
 import {
   type Book,
+  getRange,
   isRangeKey,
   type RangeKey,
   type ReadingReport,
@@ -24,6 +25,7 @@ import {
   useConnections,
   write,
 } from '@/lib/business'
+import { isDemoPath, publicDemo } from '@/navigation'
 
 type CachedTask = ReportTask & { deadline: number }
 const cacheTask = (task: ReportTask): CachedTask => ({
@@ -38,14 +40,27 @@ const cacheTask = (task: ReportTask): CachedTask => ({
 const taskKey = (scope: string, task?: ReportTask) =>
   ['private', scope, 'report', task?.id ?? '', task?.keyVersion ?? 0, task?.version ?? 0] as const
 
+function matchesRange(task: ReportTask, key: RangeKey) {
+  const range = task.report.range
+  const expected = getRange(key, new Date(task.serverTime))
+  // An overall report may have resolved its start to the reader's registration date.
+  return (
+    range.key === key &&
+    range.end === expected.end &&
+    (key === 'overall' || range.start === expected.start)
+  )
+}
+
 export function useReading() {
   const location = useLocation()
   const [params, setParams] = useSearchParams()
-  const demo = location.pathname.replace(/\/+$/, '') === '/demo'
+  const demo = isDemoPath(location.pathname)
   const development = false
   const sample = demo && !development
-  const candidate = params.getAll('range').length === 1 ? params.get('range') : null
-  const range: RangeKey = isRangeKey(candidate) ? candidate : 'recent'
+  const ranges = params.getAll('range')
+  const defaultRange = publicDemo ? '2025' : 'recent'
+  const candidate = ranges.length > 1 ? null : (ranges[0] ?? (publicDemo ? defaultRange : null))
+  const range: RangeKey = isRangeKey(candidate) ? candidate : defaultRange
   const connections = useConnections(!sample && !development)
   const developmentStatus = useQuery({
     queryKey: ['development-connection'],
@@ -68,8 +83,7 @@ export function useReading() {
   const currentKey = useRef(pointer)
   const currentRun = useRef(0)
   const [phase, setPhase] = useState<'collect' | 'notes'>('collect')
-  const [restoring, setRestoring] = useState(false)
-  const [restoredScope, setRestoredScope] = useState('')
+  const [restoration, setRestoration] = useState<{ scope: string; ok: boolean }>()
   const [error, setError] = useState<unknown>(null)
   const [conflict, setConflict] = useState<{ target: ReportTarget; requestId: string } | null>(null)
   const action = useAction()
@@ -87,7 +101,18 @@ export function useReading() {
     valid && pointer[1] === scope && taskQuery.data && taskQuery.data.deadline > performance.now()
       ? taskQuery.data
       : null
-  const report = local ?? task?.report
+  const restored = restoration?.scope === scope && restoration.ok
+  const readHistory = valid && !development && !task && restored
+  const history = useQuery({
+    queryKey: ['private', scope, 'reading-stats'],
+    enabled: readHistory,
+    queryFn: ({ signal }) =>
+      request<ReadingStatsPreview>(access, `/reading-stats?range=${range}`, { signal }),
+  })
+  const report = local ?? task?.report ?? (readHistory ? history.data?.report : null)
+  const restoring =
+    (valid && !saving && restoration?.scope !== scope) ||
+    (readHistory && (history.isPending || history.isFetching))
 
   useEffect(() => {
     if (
@@ -96,14 +121,14 @@ export function useReading() {
     ) {
       const next = new URLSearchParams(params)
       if (!isRangeKey(candidate)) {
-        next.set('range', 'recent')
+        next.set('range', defaultRange)
         next.delete('month')
       }
       if (!sample && !development && !['instance'].includes(selection ?? ''))
         next.set('connection', 'instance')
       setParams(next, { replace: true })
     }
-  }, [candidate, sample, connections.data, selection, params, setParams])
+  }, [candidate, defaultRange, sample, connections.data, selection, params, setParams])
 
   function publish(value: ReportTask, run: number) {
     if (run !== flow.generation) throw new DOMException('读取已取消', 'AbortError')
@@ -202,11 +227,10 @@ export function useReading() {
     stopPrivate()
     const run = flow.generation
     currentRun.current = run
-    setRestoredScope('')
+    setRestoration(undefined)
     setPointer(taskKey(scope))
     setError(null)
     setConflict(null)
-    setRestoring(valid && !saving)
     if (valid && !saving) {
       void (async () => {
         try {
@@ -217,23 +241,22 @@ export function useReading() {
             queryFn: ({ signal }) => request<ReportTask[]>(access, '/session/reports', { signal }),
           })
           if (run !== flow.generation) return
-          const restored = list.find((item) => item.report.range.key === range)
-          if (restored) {
-            const cached = cacheTask(restored)
-            if (!Number.isFinite(cached.deadline) || cached.deadline <= performance.now())
-              throw new ApiError('REPORT_EXPIRED', '临时报告已到期，请重新生成。')
-            const key = taskKey(scope, restored)
-            queries.setQueryData(key, cached)
-            currentKey.current = key
-            setPointer(key)
+          const matchingTask = list.find((item) => matchesRange(item, range))
+          if (matchingTask) {
+            const cached = cacheTask(matchingTask)
+            if (cached.deadline > performance.now()) {
+              const key = taskKey(scope, matchingTask)
+              queries.setQueryData(key, cached)
+              currentKey.current = key
+              setPointer(key)
+            }
           }
+          setRestoration({ scope, ok: true })
           queries.removeQueries({ queryKey: ['private', scope, 'restore'] })
         } catch (e) {
-          if (run === flow.generation) setError(e)
-        } finally {
           if (run === flow.generation) {
-            setRestoring(false)
-            setRestoredScope(scope)
+            setRestoration({ scope, ok: false })
+            setError(e)
           }
         }
       })()
@@ -278,7 +301,7 @@ export function useReading() {
               )
             else {
               const list = await read<ReportTask[]>('/session/reports', ['recover'], run)
-              next = list.find((item) => item.report.range.key === range)
+              next = list.find((item) => matchesRange(item, range))
             }
           }
           if (development && (!next || fresh)) {
@@ -370,7 +393,7 @@ export function useReading() {
 
   const consumeIntent = useEffectEvent(() => {
     const intent = flow.intent
-    if (!valid || restoring || saving || restoredScope !== scope || !intent) return
+    if (!valid || restoring || saving || !restored || !intent) return
     if (
       intent.connection !== connection ||
       intent.range !== range ||
@@ -381,21 +404,17 @@ export function useReading() {
     void collect()
   })
   useEffect(() => {
-    if (valid && !restoring && !saving && restoredScope === scope) consumeIntent()
-  }, [valid, restoring, restoredScope, scope])
+    if (valid && !restoring && !saving && restored) consumeIntent()
+  }, [valid, restoring, restored])
 
   async function changeTask(kind: 'cancel' | 'retry' | 'continue') {
-    if (!valid || saving || taskAction.isPending || (kind !== 'cancel' && !task)) return
+    if (!valid || saving || taskAction.isPending || !task) return
     const run = ++flow.generation
     currentRun.current = run
     setError(null)
     if (kind === 'cancel' && phase === 'notes') {
       await queries.cancelQueries({ queryKey: ['private', scope] })
       setError(new Error('已停止补齐笔记，已读取的内容保留。'))
-      return
-    }
-    if (!task) {
-      setError(new Error('已停止发起后续采集，可重新读取服务端结果。'))
       return
     }
     try {
@@ -497,6 +516,10 @@ export function useReading() {
       showError(e, run)
     }
   }
+  const visibleError =
+    error ??
+    (readHistory ? history.error : null) ??
+    (development ? developmentStatus.error : sample ? null : connections.error)
   return {
     sample,
     development,
@@ -509,19 +532,16 @@ export function useReading() {
     saving,
     phase,
     restoring:
-      restoring || (development ? developmentStatus.isFetching : !sample && connections.isFetching),
+      restoring ||
+      (development
+        ? developmentStatus.isFetching
+        : !sample &&
+          (connections.isFetching ||
+            (!!owner && !connections.isError && selection !== connection))),
     busy: (action.isPending || taskAction.isPending) && currentRun.current === flow.generation,
-    error: error ?? (development ? developmentStatus.error : sample ? null : connections.error),
-    errorMessage: error
-      ? message(error)
-      : development
-        ? developmentStatus.error
-          ? message(developmentStatus.error)
-          : ''
-        : !sample && connections.error
-          ? message(connections.error)
-          : '',
-    errorCode: errorCode(error),
+    error: visibleError,
+    errorMessage: visibleError ? message(visibleError) : '',
+    errorCode: errorCode(visibleError),
     conflict,
     collect,
     changeTask,

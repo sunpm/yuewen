@@ -3,7 +3,7 @@ import { bodyLimit } from 'hono/body-limit'
 import { createDemo } from '../shared/demo'
 import { isRangeKey, type RangeKey } from '../shared/report'
 import { ARCHIVE_LIMIT, ARCHIVE_MAX_BYTES, type ArchivedReport } from '../shared/archive'
-import type { ReportTask } from '../shared/connection'
+import type { ReadingStatsPreview, ReportTask } from '../shared/connection'
 import { protect, type Bindings } from './access'
 import {
   advanceCollector,
@@ -13,6 +13,7 @@ import {
   newCollector,
   type CollectorState,
 } from './collector'
+import { historyWrites, hydrateHistory } from './reading-history'
 import { read, save } from './storage'
 import { AppError } from './weread'
 
@@ -29,6 +30,11 @@ async function credentialTag(key: string) {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key))
   return Array.from(new Uint8Array(hash), (x) => x.toString(16).padStart(2, '0')).join('')
 }
+function configuredKey(env: Bindings) {
+  if (!env.WEREAD_API_KEY)
+    throw new AppError('WEREAD_KEY_MISSING', '请在部署环境设置微信读书读取授权。', 409)
+  return env.WEREAD_API_KEY
+}
 export const app = new Hono<{ Bindings: Bindings }>()
 export function parseRange(value: unknown): RangeKey {
   if (!isRangeKey(value)) throw new AppError('INVALID_INPUT', '请选择有效的时间范围。', 400)
@@ -44,7 +50,7 @@ function dto(value: Current): ReportTask {
     version: value.version,
     keyVersion: 1,
     status: value.status,
-    stage: value.status === 'running' ? '正在读取阅读数据' : '已有结果已保留',
+    stage: ['queued', 'running'].includes(value.status) ? '正在读取阅读数据' : '已有结果已保留',
     report,
     noteTotal,
     notesComplete: noteTotal <= 200,
@@ -55,11 +61,14 @@ function dto(value: Current): ReportTask {
     issueCode: value.state.issueCode,
   }
 }
-async function current(db: D1Database, id?: string) {
-  const row = await read<Current>(db, 'current')
+async function current(env: Bindings, id?: string) {
+  const row = await read<Current>(env.DB, 'current')
   if (!row || (id && row.value.id !== id) || Date.parse(row.value.expiresAt) <= Date.now())
     throw new AppError('REPORT_EXPIRED', '当前报告已到期或被替换，请重新生成。', 404)
-  return row
+  const key = configuredKey(env)
+  if (row.value.credentialTag !== (await credentialTag(key)))
+    throw new AppError('KEY_CHANGED', '上游授权已变化，请重新生成报告以避免混合数据。', 409)
+  return { ...row, key }
 }
 const target = (value?: Current) => ({ id: value?.id ?? null, keyVersion: 1 })
 app.use('/api/*', async (c, next) => {
@@ -90,7 +99,23 @@ app.get('/api/connections', (c) =>
 )
 app.get('/api/session/reports', async (c) => {
   const row = await read<Current>(c.env.DB, 'current')
-  return c.json(row && Date.parse(row.value.expiresAt) > Date.now() ? [dto(row.value)] : [])
+  return c.json(
+    row &&
+      Date.parse(row.value.expiresAt) > Date.now() &&
+      c.env.WEREAD_API_KEY &&
+      row.value.credentialTag === (await credentialTag(c.env.WEREAD_API_KEY))
+      ? [dto(row.value)]
+      : [],
+  )
+})
+app.get('/api/reading-stats', async (c) => {
+  const state = newCollector(parseRange(c.req.query('range')))
+  const key = c.env.WEREAD_API_KEY
+  const found = key && (await hydrateHistory(c.env.DB, await credentialTag(key), state))
+  return c.json({
+    range: state.range,
+    report: found ? buildReport(state) : null,
+  } satisfies ReadingStatsPreview)
 })
 app.delete('/api/session/reports', async (c) => {
   await c.env.DB.prepare("DELETE FROM entity WHERE id='current'").run()
@@ -101,8 +126,7 @@ app.get('/api/reports/target', async (c) => {
   return c.json(target(row && Date.parse(row.value.expiresAt) > Date.now() ? row.value : undefined))
 })
 app.post('/api/reports', async (c) => {
-  if (!c.env.WEREAD_API_KEY)
-    throw new AppError('WEREAD_KEY_MISSING', '请在部署环境设置微信读书读取授权。', 409)
+  const key = configuredKey(c.env)
   const body = await c.req.json<{
     range: unknown
     requestId: string
@@ -114,7 +138,9 @@ app.post('/api/reports', async (c) => {
     throw new AppError('INVALID_INPUT', '请求标识无效。', 400)
   const row = await read<Current>(c.env.DB, 'current')
   const active = row && Date.parse(row.value.expiresAt) > Date.now() ? row.value : undefined
-  if (active?.requestId === body.requestId) return c.json(dto(active))
+  const tag = await credentialTag(key)
+  if (active?.requestId === body.requestId && active.credentialTag === tag)
+    return c.json(dto(active))
   if (body.expected?.id !== target(active).id || (active && !body.replace))
     throw new AppError(
       'REPORT_CONFLICT',
@@ -124,13 +150,15 @@ app.post('/api/reports', async (c) => {
       undefined,
       target(active),
     )
+  const state = newCollector(range)
+  await hydrateHistory(c.env.DB, tag, state)
   const value: Current = {
     id: crypto.randomUUID(),
-    credentialTag: await credentialTag(c.env.WEREAD_API_KEY),
+    credentialTag: tag,
     version: 1,
     requestId: body.requestId,
     status: 'queued',
-    state: newCollector(range),
+    state,
     expiresAt: new Date(Date.now() + 2 * 3600000).toISOString(),
   }
   await save(
@@ -144,10 +172,10 @@ app.post('/api/reports', async (c) => {
   return c.json(dto(value))
 })
 app.get('/api/reports/:id', async (c) =>
-  c.json(dto((await current(c.env.DB, c.req.param('id'))).value)),
+  c.json(dto((await current(c.env, c.req.param('id'))).value)),
 )
 app.get('/api/reports/:id/notes', async (c) => {
-  const { value } = await current(c.env.DB, c.req.param('id'))
+  const { value } = await current(c.env, c.req.param('id'))
   const cursor = Number(c.req.query('cursor') ?? 0)
   if (!Number.isSafeInteger(cursor) || cursor < 0)
     throw new AppError('INVALID_INPUT', '分页无效。', 400)
@@ -175,9 +203,10 @@ app.use('/api/reports/:id/:action', async (c, next) => {
   }
 })
 app.post('/api/reports/:id/:action', async (c) => {
-  const row = await current(c.env.DB, c.req.param('id')),
+  const row = await current(c.env, c.req.param('id')),
     value = row.value,
     action = c.req.param('action')
+  let acceptedWrites: ((token: string) => D1PreparedStatement[]) | undefined
   if (action === 'touch') return c.json(dto(value))
   if (action === 'cancel') value.status = 'cancelled'
   else if (action === 'retry') {
@@ -194,13 +223,16 @@ app.post('/api/reports/:id/:action', async (c) => {
     if (body.version !== value.version)
       throw new AppError('REPORT_CHANGED', '报告已更新，请重新读取。', 409)
     if (!['queued', 'running'].includes(value.status)) return c.json(dto(value))
-    if (!c.env.WEREAD_API_KEY)
-      throw new AppError('WEREAD_KEY_MISSING', '未配置微信读书读取授权。', 409)
-    if (value.credentialTag !== (await credentialTag(c.env.WEREAD_API_KEY)))
-      throw new AppError('KEY_CHANGED', '上游授权已变化，请重新生成报告以避免混合数据。', 409)
+    const operation = value.state.queue[0]
+    if (operation?.api === '/readdata/detail') {
+      // A request started before Shanghai midnight may still return that day's partial statistics.
+      const sampledAt = new Date()
+      acceptedWrites = (token) =>
+        historyWrites(c.env.DB, value.credentialTag, operation, value.state, token, sampledAt)
+    }
     // One bounded upstream operation per invocation; CAS rejects late writes.
     try {
-      value.state = await advanceCollector(value.state, c.env.WEREAD_API_KEY)
+      value.state = await advanceCollector(value.state, row.key)
       value.state.issueCode = undefined
       value.status =
         value.state.budgetReached || (value.state.failed.length && !value.state.queue.length)
@@ -220,11 +252,19 @@ app.post('/api/reports/:id/:action', async (c) => {
   value.version++
   if (Date.parse(value.expiresAt) <= Date.now())
     throw new AppError('REPORT_EXPIRED', '报告已到期。', 404)
-  await save(c.env.DB, 'current', row.version, value, { expiresAt: value.expiresAt }, row.token)
+  await save(
+    c.env.DB,
+    'current',
+    row.version,
+    value,
+    { expiresAt: value.expiresAt },
+    row.token,
+    acceptedWrites,
+  )
   return c.json(dto(value))
 })
 app.get('/api/books/:id', async (c) => {
-  const { value } = await current(c.env.DB)
+  const { value } = await current(c.env)
   const book = buildReport(value.state).books.find((x) => x.id === c.req.param('id'))
   if (!book) throw new AppError('NOT_FOUND', '书籍不在当前报告中。', 404)
   return c.json(book)
@@ -243,7 +283,7 @@ app.post('/api/archives', async (c) => {
   const body = await c.req.json<{ reportId: string; version: number; includeNotes: boolean }>()
   if (typeof body.includeNotes !== 'boolean')
     throw new AppError('INVALID_INPUT', '请选择正文保存选项。', 400)
-  const { value } = await current(c.env.DB, body.reportId)
+  const { value } = await current(c.env, body.reportId)
   if (body.version !== value.version || ['queued', 'running'].includes(value.status))
     throw new AppError('REPORT_CHANGED', '请停止或完成采集后重新保存。', 409)
   const report = buildReport(value.state)

@@ -26,6 +26,7 @@ export async function save(
   value: unknown,
   summary: unknown = {},
   expectedToken?: string,
+  acceptedWrites?: (token: string) => D1PreparedStatement[],
 ) {
   const text = JSON.stringify(value),
     token = crypto.randomUUID()
@@ -66,6 +67,7 @@ export async function save(
     )
     i = end
   }
+  if (acceptedWrites) statements.push(...acceptedWrites(token))
   const result = await db.batch(statements)
   if (!result[0].meta.changes)
     throw new AppError('REPORT_CHANGED', '数据已更新或存档已满，请刷新后重试。', 409)

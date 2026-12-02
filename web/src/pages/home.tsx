@@ -10,7 +10,7 @@ export default function Home() {
   useEffect(restorePrivateEntry, [])
   const [coverFailed, setCoverFailed] = useState(false)
   const preview = useMemo(() => {
-    const report = createDemo('2025', new Date('2025-12-31T12:00:00Z'))
+    const report = createDemo('2025')
     const calendar = report.modules.find((module) => module.kind === 'heatmap')?.data ?? []
     const firstWeekday = (new Date(report.range.start).getUTCDay() + 6) % 7
     const topBook = [...report.books].sort((a, b) => (b.seconds ?? 0) - (a.seconds ?? 0))[0]
@@ -52,7 +52,7 @@ export default function Home() {
       </div>
 
       <aside className="welcome-atlas" aria-label="模拟阅读档案示意">
-        <Link to="/demo" className="atlas-ledger">
+        <Link to={`/demo?range=${preview.year}`} className="atlas-ledger">
           <div className="atlas-head">
             <span className="atlas-label">
               <BookOpen size={15} aria-hidden="true" />
@@ -93,7 +93,10 @@ export default function Home() {
 
         <div className="atlas-pair">
           {preview.topBook && (
-            <Link to="/demo?view=shelf" className="atlas-card atlas-book-card">
+            <Link
+              to={`/demo?range=${preview.year}&view=shelf`}
+              className="atlas-card atlas-book-card"
+            >
               <div className="atlas-mini-cover" aria-hidden="true">
                 {preview.topBook.cover?.startsWith('https://') && !coverFailed ? (
                   <img
@@ -116,7 +119,10 @@ export default function Home() {
           )}
 
           {preview.quote && (
-            <Link to="/demo?view=notes" className="atlas-card atlas-quote-card">
+            <Link
+              to={`/demo?range=${preview.year}&view=notes&book=${preview.quote.bookId}`}
+              className="atlas-card atlas-quote-card"
+            >
               <blockquote>“{preview.quote.text}”</blockquote>
               <div className="atlas-quote-meta">
                 <span>《{preview.quote.title}》</span>

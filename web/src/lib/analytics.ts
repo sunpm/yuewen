@@ -1,6 +1,7 @@
 import { isRangeKey } from '@shared/report'
 import { z } from 'zod'
 import type { ViewSnapshot } from '@/lib/view-memory'
+import { isDemoPath } from '@/navigation'
 
 declare const __PC_ANALYTICS__: { origin: string; token: string } | null
 
@@ -29,7 +30,9 @@ const entrySchema = z.object({
 function publicPage(url: URL) {
   if (url.origin !== window.location.origin || url.hash) return false
   if (url.pathname === '/') return !url.search
-  if (!['/demo', '/demo/'].includes(url.pathname)) return false
+  const base = import.meta.env.BASE_URL.slice(0, -1)
+  if (url.pathname !== base && !url.pathname.startsWith(`${base}/`)) return false
+  if (!isDemoPath(url.pathname.slice(base.length))) return false
   for (const [key, value] of url.searchParams) {
     if (url.searchParams.getAll(key).length !== 1) return false
     if (key === 'range' && isRangeKey(value)) continue

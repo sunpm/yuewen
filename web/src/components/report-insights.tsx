@@ -75,7 +75,15 @@ export function NoteDensity({ insights }: { insights: Insights }) {
     </details>
   )
 }
-export function MonthDetail({ report, month }: { report: ReadingReport; month: string }) {
+export function MonthDetail({
+  report,
+  month,
+  canDownload,
+}: {
+  report: ReadingReport
+  month: string
+  canDownload: boolean
+}) {
   const detail = report.insights?.months?.find((item) => item.month === month)
   return (
     <section className="data-panel month-detail" aria-label={`${month} 月份明细`}>
@@ -108,7 +116,9 @@ export function MonthDetail({ report, month }: { report: ReadingReport; month: s
       ) : (
         <p>未取得该月独立统计与书榜；下方仅筛选创建日期属于该月的已采集笔记。</p>
       )}
-      <p className="scope-note">下载仍保留 {report.range.label} 的整份已采集报告。</p>
+      {canDownload && (
+        <p className="scope-note">下载仍保留 {report.range.label} 的整份已采集报告。</p>
+      )}
     </section>
   )
 }

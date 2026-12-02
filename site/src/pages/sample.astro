@@ -3,7 +3,7 @@ import { createDemo } from '../../../shared/demo'
 import { duration } from '../../../shared/report'
 import '../styles/sample.css'
 
-const report = createDemo('2025', new Date('2025-12-31T12:00:00Z'))
+const report = createDemo('2025')
 const months = report.modules.find((module) => module.id === 2)?.data ?? []
 const year = report.range.key
 const peak = months.reduce((best, item) => (item.value > best.value ? item : best), months[0])

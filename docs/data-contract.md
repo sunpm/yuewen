@@ -1,6 +1,6 @@
 # 阅读报告数据契约
 
-更新日期：2026-11-21。当前为无应用账号的单实例 Workers/D1 契约。旧用户、游客、后台及恢复接口已移除；历史上游观察和旧设计见 [归档契约](data-contract.legacy.md)，不是新实例的接口清单。
+更新日期：2026-12-01。适用于无应用账号的单实例 Workers/D1。
 
 ## 口径
 
@@ -8,14 +8,14 @@
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | 总时长     | 秒；使用不重叠自然周期的 `totalReadTime`，不用日明细之和替代官方总量                                                                      |
 | 最近 24 月 | 从最早月份 1 日到上海时区当天；本月是不完整月                                                                                             |
-| 采集策略   | 周、月、全部历史复用对应 `period` 回包的偏好，不额外请求年报；自然年与最近 24 月仍按月取得日明细，另请求一次所选年或结束年份的年度偏好    |
+| 采集策略   | 先读书架，再读缺少的统计，最后读取笔记本与正文。周、月、全部历史使用对应周期的偏好；自然年与最近 24 月按月取数，偏好取范围结束年份。      |
 | 阅读日     | 官方 `readDays`，每日满 60 秒；自然日均和阅读日均分母分别展示                                                                             |
 | 书架       | 电子书数组 + 有声数组 + 非空文章收藏入口；未知私密状态单列                                                                                |
 | 进度       | 0–100，1 就是 1%；不将专辑完结标记作为用户读完                                                                                            |
 | 累计笔记   | 划线 + 想法/点评 + 书签；不重复增加点评                                                                                                   |
 | 正文       | 只含个人划线及个人想法；书签无正文；不采集书籍全文                                                                                        |
 | 偏好       | 周、月、自然年与全部历史使用各自周期；仅最近 24 月用结束年份的年度补充并直接标明截至日，不参与 24 月总量；不合并 Top 榜，分类权重不是占比 |
-| 热力图     | 按自然年分行、按周排列的逐日日历；保留日记录原始分钟数，不推造缺失日                                                                      |
+| 热力图     | 周、月回包的 `readTimes` 按上海日期存秒；展示时换算为分钟，保留明确的零与缺日。全部历史的年桶仅用于年度视图。                             |
 | 词频       | 中文分词，去除单字及常见停用词，展示前 40 词；用于回顾，不代表心理或人格结论                                                              |
 | 未知/零    | 上游缺失字段为不可用，实际零保留为零；尚在采集与失败另行标注                                                                              |
 
@@ -45,30 +45,35 @@
 
 只有 `/api/health`、`/api/demo?range=...` 公开。其他 API 必须通过部署 Access 保护或本地独立开发入口；写入要求同源 Origin。应用不保存用户资料或身份会话。详见[安全边界](self-host-cloudflare.md#安全与数据边界)。
 
-| 接口                                      | 行为                                                                                                                 |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/connections`                    | 返回 `instance.status/context/expiresAt` 与 `serverTime`；状态只说明上游 Secret 是否配置，不回显 Key、不验证有效性。 |
-| `GET /api/session/reports`                | 恢复当前实例未到期报告。路径中的 session 仅为前端兼容命名，没有用户会话。                                            |
-| `DELETE /api/session/reports`             | 清除当前报告，保留历史存档。                                                                                         |
-| `GET /api/reports/target`                 | 返回当前目标 `id/keyVersion`，供替换确认。                                                                           |
-| `POST /api/reports`                       | `{range,requestId,expected:{id},replace}`；幂等创建。已有报告必须明确确认替换，目标变化返回 409。                    |
-| `GET /api/reports/:id`                    | 返回有期限的任务与前 200 条笔记。                                                                                    |
-| `GET /api/reports/:id/notes?cursor=0`     | 正文分页与版本；游标必须非负整数。                                                                                   |
-| `POST /api/reports/:id/advance`           | `{version}`，有界推进一次上游操作，D1 租约防止同时读取；保存游标、预算和错误退避。                                   |
-| `POST /api/reports/:id/cancel`            | 停止采集，保留已有结果。                                                                                             |
-| `POST /api/reports/:id/retry`、`continue` | 重试或在预算允许时开启下一段；不延长原期限。PC 提供续段入口。                                                        |
-| `POST /api/reports/:id/touch`             | 核验仍有效，不延长期限。                                                                                             |
-| `GET /api/books/:id`                      | 只返回当前报告中的书籍字段，不额外请求上游。                                                                         |
-| `POST /api/archives`                      | `{reportId,version,includeNotes}`；停止/完成后保存快照，重复同版本同正文选择返回同一 ID。                            |
-| `GET /api/archives`                       | `{items,limit,maxBytes}`；列表不带报告正文。                                                                         |
-| `GET /api/archives/:id`                   | 快照和摘要，复用报告渲染与下载。                                                                                     |
-| `DELETE /api/archives/:id`                | 删除指定快照，级联清除 JSON 分块。                                                                                   |
+| 接口                                      | 行为                                                                                                                                                                  |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/connections`                    | 返回 `instance.status/context/expiresAt` 与 `serverTime`；状态只说明上游 Secret 是否配置，不回显 Key、不验证有效性。                                                  |
+| `GET /api/session/reports`                | 返回当前授权来源下的有效任务，最多一份。PC 按服务端上海日期匹配范围和实际起止日。                                                                                     |
+| `GET /api/reading-stats?range=…`          | 返回 `{range: ReadingRange, report: ReadingReport \| null}`。只读当前来源的历史统计，没有可显示的数据时返回 `null`。                                                  |
+| `DELETE /api/session/reports`             | 清除当前报告，保留历史存档。                                                                                                                                          |
+| `GET /api/reports/target`                 | 返回当前目标 `id/keyVersion`，供替换确认。                                                                                                                            |
+| `POST /api/reports`                       | `{range,requestId,expected:{id},replace}` 幂等创建。首个 `ReportTask` 带入同范围历史，`requests=0`、书架和笔记数为 `null`。已有有效报告需确认替换，目标变化返回 409。 |
+| `GET /api/reports/:id`                    | 返回有期限的任务与前 200 条笔记。                                                                                                                                     |
+| `GET /api/reports/:id/notes?cursor=0`     | 正文分页与版本；游标必须非负整数。                                                                                                                                    |
+| `POST /api/reports/:id/advance`           | `{version}`，有界推进一次上游操作，D1 租约防止同时读取；保存游标、预算和错误退避。                                                                                    |
+| `POST /api/reports/:id/cancel`            | 停止采集，保留已有结果。                                                                                                                                              |
+| `POST /api/reports/:id/retry`、`continue` | 重试或在预算允许时开启下一段；不延长原期限。PC 提供续段入口。                                                                                                         |
+| `POST /api/reports/:id/touch`             | 核验仍有效，不延长期限。                                                                                                                                              |
+| `GET /api/books/:id`                      | 只返回当前报告中的书籍字段，不额外请求上游。                                                                                                                          |
+| `POST /api/archives`                      | `{reportId,version,includeNotes}`；停止/完成后保存快照，重复同版本同正文选择返回同一 ID。                                                                             |
+| `GET /api/archives`                       | `{items,limit,maxBytes}`；列表不带报告正文。                                                                                                                          |
+| `GET /api/archives/:id`                   | 快照和摘要，复用报告渲染与下载。                                                                                                                                      |
+| `DELETE /api/archives/:id`                | 删除指定快照，级联清除 JSON 分块。                                                                                                                                    |
 
 ## 存储与采集期限
 
 D1 `entity` 保存版本、内部并发 token、摘要，`chunk` 保存 Unicode 安全分块 JSON；`collection_lease` 为短期读取租约。没有 user/account/guest/session/credential 表。Key 只在 Worker Secret；当前报告内部只存授权哈希，变更 Secret 后拒绝旧任务继续采集，以免混合不同来源数据。API 不返回哈希。
 
 当前报告最长两小时；到期立即拒读，小时 Cron 清理。当前报告替换或清除不影响已保存快照。D1 batch 原子写入且比较版本与内部 token；晚到采集不能复活已删除/替换报告。
+
+历史统计按服务端授权指纹隔离。`reading_day` 按上海日期保存日终后取得的秒数，重叠的周、月回包可修正同一行。`reading_period` 按模式与自然周期起始日保存已结束月份和往年的统计字段。两表记录请求开始时间，随当前任务批次一并确认写入。
+
+月报同时取得官方时长、天数后可跨范围跳过该次请求；零散日记录仅用于日历等逐日统计。未齐的月份先显示已知字段，缺少必需周期时整段总量为 `null`。当周、当月、当年的偏好及全部历史汇总随适用范围刷新。PC 的历史预览沿用报告结构，创建或替换任务前即可查看。书架、进度和笔记须随任务采集，手动快照另存。
 
 <a id="segmented-collection"></a>
 

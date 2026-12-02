@@ -3,7 +3,7 @@ import { createDemo } from '../../../shared/demo'
 import { duration } from '../../../shared/report'
 import '../styles/home.css'
 
-const report = createDemo('2025', new Date('2025-12-31T12:00:00Z'))
+const report = createDemo('2025')
 const year = report.range.key
 const calendar = report.modules.find((module) => module.kind === 'heatmap')!.data
 const firstWeekday = (new Date(report.range.start).getUTCDay() + 6) % 7
@@ -144,7 +144,7 @@ const guides = [
             把微信读书里的阅读时间、书架和笔记，整理成一份可以回看的个人阅读档案。
           </p>
           <div class="actions">
-            <a class="button primary" href="#sample">翻开示例报告</a>
+            <a class="button primary" href="/me/">翻开示例报告</a>
             <a class="button" href="/docs/">阅读快速开始</a>
           </div>
           <p class="hero-note">示例不需要登录或微信读书授权。自己的报告在独立实例里生成。</p>
