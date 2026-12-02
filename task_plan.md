@@ -4,13 +4,13 @@
 
 ## 当前阶段
 
-公开站与私有实例发布 `in_progress`。公开站已发布合并提交 `a2bb6d8`，专用 D1 已应用 0001–0003。[发布进度](docs/plans/website.md#production-handoff)
+公开站与私有实例发布 `in_progress`。官网和 PC 示例从 `main` 发布，私有实例专用 D1 已应用 0001–0003。[发布进度](docs/plans/website.md#production-handoff)
 
 历史阅读统计复用与示例选书：本地实施与两项重点验收 `complete`。同一完整往年的月统计及年度偏好请求由 13 次降为 0；临时任务到期后，PC 在 943 ms 显示历史，上游请求 0 次。官网与 PC 的 2025 年鉴均可从《长安的荔枝》回到同一条原创划线。[质量记录](docs/quality-log.md#reading-history-local) · [历史统计](docs/plans/reading-history.md) · [示例书目](docs/plans/website.md#sample-book-selection)
 
 PC 布局与主题色优化：布局、主题与本地验收 `complete`。桌面和窄窗模拟报告、离线导出与打印已复验。[对照原型](docs/screenshots/pc-layout-review/index.html) · [代码落点与验收](docs/plans/report-experience.md#pc-layout-theme-review)
 
-公开示例布局复查本地验收 `complete`。官网顶栏和年鉴标题、窄窗概览指标、《小王子》封面已复验，发布待安排。[截图与实测](docs/quality-log.md#public-layout-followup)
+公开示例布局复查本地验收 `complete`。官网顶栏和年鉴标题、窄窗概览指标、《小王子》封面已复验。[截图与实测](docs/quality-log.md#public-layout-followup) · [PR #59 与发布验收](https://github.com/sunpm/yuewen/pull/59)
 
 笔记复盘：同书回看、分页空结果和年度数据核对均为 complete。两个完整年的可复算样本来自模拟报告，读者年度类别比较界面为 pending。[分期状态](docs/plans/note-review.md) · [验证与计数](docs/quality-log.md#pc-note-review-2026-12-01)
 

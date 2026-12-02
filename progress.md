@@ -3,7 +3,7 @@
 ## 会话：2026-12-02 · 官网与示例布局复查
 
 - 统一两页官网顶栏，调整年鉴标题换行、PC 指标布局和《小王子》示例封面。涉及 `site/src/`、`web/src/styles.css` 和 `shared/demo-books.json`。
-- Chrome 复验宽窄窗标题、品牌对齐、月份入口的位置与封面原图尺寸；现有模拟报告数据用例通过。官网以本地共享字体完成复验，本轮交付为本地修改。[截图、实测与预览环境](docs/quality-log.md#public-layout-followup)
+- Chrome 复验宽窄窗标题、品牌对齐、月份入口的位置与封面原图尺寸。发布前运行 `tests/data.test.ts`，10 项均通过。[本地验收](docs/quality-log.md#public-layout-followup) · [PR #59 与发布验收](https://github.com/sunpm/yuewen/pull/59)
 
 ## 会话：2026-12-02 · 公开站发布与私有实例迁移
 
