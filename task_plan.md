@@ -1,8 +1,10 @@
 # 任务计划：阅纹
 
-更新日期：2026-12-01。
+更新日期：2026-12-02。
 
 ## 当前阶段
+
+公开站与私有实例发布 `in_progress`。公开站已发布合并提交 `a2bb6d8`，专用 D1 已应用 0001–0003。[发布进度](docs/plans/website.md#production-handoff)
 
 历史阅读统计复用与示例选书：本地实施与两项重点验收 `complete`。同一完整往年的月统计及年度偏好请求由 13 次降为 0；临时任务到期后，PC 在 943 ms 显示历史，上游请求 0 次。官网与 PC 的 2025 年鉴均可从《长安的荔枝》回到同一条原创划线。[质量记录](docs/quality-log.md#reading-history-local) · [历史统计](docs/plans/reading-history.md) · [示例书目](docs/plans/website.md#sample-book-selection)
 
@@ -12,9 +14,9 @@ PC 布局与主题色优化：布局、主题与本地验收 `complete`。桌面
 
 PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull/55) 已合入主分支。概览从月度变化进入同一份报告的月份统计、书榜和笔记。桌面模拟示例已验收，真实实例和存档未联调。[分步方案](docs/plans/report-experience.md#overview-monthly-change) · [质量记录与截图](docs/quality-log.md#pc-monthly-review-2026-12-01)
 
-公开模拟年报：complete（本地构建及 Chrome 验收；未上线）。新增独立静态示例，从全年节奏进入书架，再回到同一本书的原创模拟划线；不动私有 API、数据或生产托管。见[官网与说明文档](docs/plans/website.md)。
+公开模拟年报：complete，已随 PR #58 发布。新增独立静态示例，从全年节奏进入书架，再回到同一本书的原创模拟划线。见[官网与说明文档](docs/plans/website.md)。
 
-官网完善与公开指南扩写：complete。公开首页优化，中文指南增至七页；静态构建、站内链接、窄宽和全文搜索通过本地验收，线上托管未变更。见[官网与说明文档](docs/plans/website.md)。
+官网完善与公开指南扩写：complete。公开首页优化，中文指南增至七页；静态构建、站内链接、窄宽和全文搜索通过本地验收，指南已发布到正式站。见[官网与说明文档](docs/plans/website.md)。
 
 官网与 PC 双端视觉美化：complete。同步美化 `site/` 官网文档与 `web/` PC 应用并收敛设计系统，已通过静态检查、双端构建与浏览器关键页面复验，见[质量记录](docs/quality-log.md#impeccable-refresh-2026-11-26)。
 
@@ -32,7 +34,7 @@ PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull
 
 ## 下一步
 
-公开官网、同域 PC 示例和个人实例的发布目标与操作顺序已确认；接续时先核对 PR 最新提交与远端资源。[发布方案](docs/plans/website.md#production-handoff)
+公开站正式域名已复验。私有站从 Zero Trust 订阅和本人邮箱准入接续，再远程构建、部署 Worker，核验匿名及本人访问。[发布方案](docs/plans/website.md#production-handoff)
 
 历史统计剩余专项为真实授权来源与上海跨日、跨月、跨年采样。有可用样本时复验月末白天的日记录、月报和年末偏好能在周期结束后补采。[本地覆盖与剩余项](docs/plans/reading-history.md#本地验收结果)
 

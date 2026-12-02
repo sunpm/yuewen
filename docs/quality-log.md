@@ -1,5 +1,13 @@
 # 开发验证记录
 
+<a id="production-release-58"></a>
+
+## 2026-12-02 · PR #58 生产发布
+
+- **公开预览。** Netlify 部署 `6b0eea15b9dd125657edb43d` 对应 PR 提交 `7f2f9cb`。桌面 Chromium 从首页「翻开示例报告」进入 `/me/`，统计范围为 2025 年。打开「我的书架」里马伯庸《长安的荔枝（同名影视原著）》的书籍详情，再点「翻看这本书的笔记」，显示 2025-12-13 的演示划线。刷新后 URL 仍含 `view=notes&book=demo-11`，作者、书名与划线相同。年鉴与快速开始页面标题正确，搜索脚本返回 200，错误路径返回 404。
+- **公开生产。** 北京时间 14:14 合并 [PR #58](https://github.com/sunpm/yuewen/pull/58)。Netlify 的 `published_deploy` 为 `ready`，`commit_ref` 为 `a2bb6d8418e354def6f6546de6ba8622734cd1a7`，与合并提交一致。正式域名的 `/`、`/me/`、`/sample/`、`/docs/` 和 `/pagefind/pagefind.js` 均为 200，`/demo?range=2025` 以 301 跳至 `/me/?range=2025`，不存在的路径为 404。桌面 Chromium 从首页「翻开示例报告」进入根路径下的 `/me/`，统计范围显示「2025 年」。在书架展开《长安的荔枝》后进入同书笔记；刷新前后 URL 均为 `/me/?view=notes&book=demo-11`，首条演示划线的日期仍为 2025-12-13，书籍作者显示为马伯庸。`/sample/` 和 `/docs/` 的页面标题分别为「2025 阅读年鉴」与「快速开始」。[生产部署](https://app.netlify.com/projects/sunpm-read/deploys/6b0fb72cf86914432d87d091)
+- **私有实例。** 操作前专用 D1 `my-read` 有三项待迁移。按已验收提交的 SQL 对该库的 `DB` 绑定应用 0001–0003，远端迁移账本逐条回读通过，待应用为 0。Worker 查询返回 10007（不存在），私有域名 DNS 返回 NXDOMAIN。当前团队的 Access 应用页提示需有效套餐；尚无可核验的生产 Worker 版本、匿名跳转或本人准入结果。未验证微信读书真实采集。
+
 <a id="reading-history-local"></a>
 
 ## 2026-12-01 · 历史统计与公开示例本地验收
