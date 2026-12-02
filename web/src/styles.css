@@ -316,7 +316,8 @@ main:focus {
   outline-offset: 2px;
 }
 
-.feedback-dialog {
+.feedback-dialog,
+.book-dialog {
   width: min(640px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
@@ -329,7 +330,8 @@ main:focus {
   box-shadow: var(--elevation);
 }
 
-.feedback-dialog::backdrop {
+.feedback-dialog::backdrop,
+.book-dialog::backdrop {
   background: var(--backdrop);
 }
 
@@ -1044,6 +1046,7 @@ summary {
 }
 
 .book-item {
+  position: relative;
   min-width: 0;
 }
 
@@ -1112,14 +1115,90 @@ summary {
   line-height: 1.7;
 }
 
-.book-details {
-  margin-top: 4px;
-  font-size: 13px;
-  line-height: 1.8;
+.book-trigger {
+  display: inline;
+  text-align: start;
+  overflow-wrap: anywhere;
 }
 
-.book-details p {
-  margin-bottom: 10px;
+.book-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-control);
+}
+
+.book-trigger:focus-visible {
+  outline: none;
+}
+
+.book-trigger:focus-visible::after {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+:root:has(.book-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.book-dialog {
+  width: min(560px, calc(100% - 32px));
+  overflow-wrap: anywhere;
+}
+
+.book-dialog-heading {
+  display: flex;
+  align-items: start;
+  gap: 16px;
+}
+
+.book-dialog-heading .book-cover {
+  flex: 0 0 72px;
+  width: 72px;
+  padding: 0;
+}
+
+.book-dialog-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-dialog-heading h2 {
+  font-size: 23px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.book-dialog-heading p,
+.book-reading-stats dt {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.book-dialog-heading p {
+  margin-top: 6px;
+}
+
+.book-description {
+  margin-top: 20px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.book-reading-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 24px 8px;
+  padding-block: 16px;
+  border-block: 1px solid var(--border);
+}
+
+.book-reading-stats dd {
+  margin-top: 4px;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* 划线回顾 */
@@ -1225,6 +1304,47 @@ summary {
 
 .filter-toolbar [role='combobox'] svg {
   flex-shrink: 0;
+}
+
+.shelf-view {
+  display: inline-flex;
+  flex: none;
+  padding: 2px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.shelf-view label {
+  position: relative;
+  cursor: pointer;
+}
+
+.shelf-view span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding-inline: 12px;
+  border-radius: calc(var(--radius-control) - 2px);
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.shelf-view label:hover span {
+  color: var(--primary);
+}
+
+.shelf-view input:checked + span {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.shelf-view input:focus-visible + span {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .search-field {
@@ -1472,12 +1592,15 @@ summary {
 .book-list .book-item {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
   gap: 24px;
-  padding-block: 20px;
+  padding: 20px 12px;
   border-top: 1px solid var(--border);
+  transition: background-color 150ms ease;
 }
 
 :where(.book-list) .book-copy h3 {
+  min-height: 0;
   margin-top: 0;
 }
 
@@ -1485,9 +1608,21 @@ summary {
   padding: 6px 6px 6px 10px;
 }
 
-.book-item:hover .book-cover {
-  transform: translateY(-3px);
-  border-color: var(--primary);
+@media (hover: hover) {
+  .book-item:hover .book-trigger {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .book-item:hover .book-cover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+  }
+
+  .book-list .book-item:hover {
+    background: var(--muted);
+  }
 }
 
 .book-list .book-cover small,
@@ -2090,6 +2225,7 @@ summary {
   .atlas-ledger,
   .atlas-card,
   .book-cover,
+  .book-list .book-item,
   .nav-link::after,
   .theme-choice {
     transition: none;
