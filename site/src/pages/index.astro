@@ -1,6 +1,7 @@
 ---
 import { createDemo } from '../../../shared/demo'
 import { duration } from '../../../shared/report'
+import SiteHeader from '../components/SiteHeader.astro'
 import '../styles/home.css'
 
 const report = createDemo('2025')
@@ -86,53 +87,42 @@ const guides = [
   </head>
   <body>
     <a class="skip" href="#main">跳到主要内容</a>
-    <header class="masthead">
-      <div class="wrap header-row">
-        <a class="brand" href="/" aria-label="阅纹首页">
-          <img class="logo-light" src="/favicon.svg" alt="" width="34" height="34" />
-          <img class="logo-dark" src="/favicon-dark.svg" alt="" width="34" height="34" />
-          <span class="brand-label">阅纹</span>
-        </a>
-        <div class="header-tools">
-          <nav aria-label="主导航">
-            <a href="#sample">示例报告</a>
-            <a href="/docs/">使用文档</a>
-            <a href="#deploy">自部署</a>
-            <a href="https://github.com/sunpm/yuewen" lang="en">GitHub</a>
-          </nav>
-          <fieldset class="theme-switcher">
-            <legend class="sr-only">主题</legend>
-            <label class="theme-option" title="自动（跟随系统）">
-              <input type="radio" name="site-theme" value="auto" aria-label="自动（跟随系统）" />
-              <span class="theme-choice" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="20" height="14" x="2" y="3" rx="2" />
-                  <line x1="8" x2="16" y1="21" y2="21" />
-                  <line x1="12" x2="12" y1="17" y2="21" />
-                </svg>
-              </span>
-            </label>
-            <label class="theme-option" title="浅色">
-              <input type="radio" name="site-theme" value="light" aria-label="浅色" />
-              <span class="theme-choice" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                </svg>
-              </span>
-            </label>
-            <label class="theme-option" title="深色">
-              <input type="radio" name="site-theme" value="dark" aria-label="深色" />
-              <span class="theme-choice" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                </svg>
-              </span>
-            </label>
-          </fieldset>
-        </div>
-      </div>
-    </header>
+    <SiteHeader>
+      <a href="#sample">示例报告</a>
+      <a href="/docs/">使用文档</a>
+      <a href="#deploy">自部署</a>
+      <a href="https://github.com/sunpm/yuewen" lang="en">GitHub</a>
+      <fieldset slot="tools" class="theme-switcher">
+        <legend class="sr-only">主题</legend>
+        <label class="theme-option" title="自动（跟随系统）">
+          <input type="radio" name="site-theme" value="auto" aria-label="自动（跟随系统）" />
+          <span class="theme-choice" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="14" x="2" y="3" rx="2" />
+              <line x1="8" x2="16" y1="21" y2="21" />
+              <line x1="12" x2="12" y1="17" y2="21" />
+            </svg>
+          </span>
+        </label>
+        <label class="theme-option" title="浅色">
+          <input type="radio" name="site-theme" value="light" aria-label="浅色" />
+          <span class="theme-choice" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </span>
+        </label>
+        <label class="theme-option" title="深色">
+          <input type="radio" name="site-theme" value="dark" aria-label="深色" />
+          <span class="theme-choice" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </span>
+        </label>
+      </fieldset>
+    </SiteHeader>
 
     <main id="main" tabindex="-1">
       <section class="wrap hero" aria-labelledby="hero-title">

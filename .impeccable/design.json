@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T14:31:21.996Z",
+  "generatedAt": "2026-12-02T10:03:20.995Z",
   "title": "Design System: 阅纹",
   "extensions": {
     "colorMeta": {
@@ -459,6 +459,10 @@
       {
         "name": "max-420px",
         "value": "420px"
+      },
+      {
+        "name": "max-360px",
+        "value": "360px"
       }
     ]
   },

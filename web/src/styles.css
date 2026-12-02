@@ -1900,6 +1900,9 @@ summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 0;
   }
+  .metric-strip > div {
+    align-content: start;
+  }
   .metric-strip > div:nth-child(3) {
     padding-left: 0;
     border-left: 0;
@@ -2060,16 +2063,24 @@ summary {
 }
 
 @media (max-width: 420px) {
-  .book-grid:not(.book-list),
+  .metric-strip strong {
+    font-size: 24px;
+  }
+  .book-grid:not(.book-list) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .book-cover {
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 360px) {
   .metric-strip {
     grid-template-columns: minmax(0, 1fr);
   }
   .metric-strip > div {
     padding-left: 0;
     border-left: 0;
-  }
-  .book-cover {
-    max-width: 150px;
   }
 }
 
