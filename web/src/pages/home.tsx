@@ -1,6 +1,5 @@
 import { createDemo } from '@shared/demo'
 import { duration } from '@shared/report'
-import { ArrowRight, BookOpen } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
@@ -38,27 +37,20 @@ export default function Home() {
         </p>
         <div className="welcome-actions">
           <Button asChild>
-            <Link to="/settings">
-              连接我的阅读 <ArrowRight aria-hidden="true" />
-            </Link>
+            <Link to="/settings">连接我的阅读</Link>
           </Button>
           <Button variant="outline" asChild>
-            <Link to="/demo">先翻翻示例</Link>
+            <Link to={`/demo?range=${preview.year}`}>先翻翻示例</Link>
           </Button>
         </div>
-        <p className="welcome-hint">
-          示例可直接体验。私有报告需通过实例访问保护，可保存或离线下载。
-        </p>
+        <p className="welcome-hint">查看个人报告需通过实例访问验证。</p>
       </div>
 
       <aside className="welcome-atlas" aria-label="模拟阅读档案示意">
         <Link to={`/demo?range=${preview.year}`} className="atlas-ledger">
           <div className="atlas-head">
-            <span className="atlas-label">
-              <BookOpen size={15} aria-hidden="true" />
-              年度阅读纹路 · {preview.year}
-            </span>
-            <span className="atlas-badge">模拟示例</span>
+            <span className="atlas-label">{preview.year} 阅读年鉴</span>
+            <span className="atlas-badge">模拟示例 · 划线为原创演示文本</span>
           </div>
           <svg
             className="atlas-heatmap"
@@ -81,7 +73,7 @@ export default function Home() {
           </svg>
           <dl className="atlas-metrics">
             <div>
-              <dt>模拟阅读时长</dt>
+              <dt>阅读与收听</dt>
               <dd>{duration(preview.seconds)}</dd>
             </div>
             <div>
@@ -113,7 +105,7 @@ export default function Home() {
               <div className="atlas-card-copy">
                 <strong>《{preview.topBook.title}》</strong>
                 <span>{preview.topBook.author}</span>
-                <small className="atlas-cue">翻看示例书架 →</small>
+                <small className="atlas-cue">查看书架</small>
               </div>
             </Link>
           )}
@@ -126,7 +118,7 @@ export default function Home() {
               <blockquote>“{preview.quote.text}”</blockquote>
               <div className="atlas-quote-meta">
                 <span>《{preview.quote.title}》</span>
-                <small className="atlas-cue">示例笔记 →</small>
+                <small className="atlas-cue">查看笔记</small>
               </div>
             </Link>
           )}

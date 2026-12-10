@@ -185,7 +185,6 @@ export default function App() {
               </Suspense>
             </ErrorBoundary>
           </main>
-          <footer className="page-footer">每一页，都留下你的纹理。</footer>
         </div>
       </div>
     </>

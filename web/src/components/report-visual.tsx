@@ -19,7 +19,15 @@ export function ReportChart({
   currentMonth?: string
   onSelect?: (label: string) => void
 }) {
-  const height = overviewRange ? 232 : 320
+  const height = overviewRange
+    ? 232
+    : [2, 3, 6, 8].includes(module.id)
+      ? 252
+      : module.kind === 'donut'
+        ? 256
+        : module.kind === 'bar'
+          ? Math.min(392, Math.max(240, module.data.length * 30 + 56))
+          : 320
   const viewport = useRef<HTMLElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const select = useRef(onSelect)
@@ -124,7 +132,7 @@ export function ReportChart({
           </Button>
         </p>
       ) : !ready ? (
-        <p role="status" className="scope-note">
+        <p role="status" className="chart-loading">
           正在绘制图表…
         </p>
       ) : null}

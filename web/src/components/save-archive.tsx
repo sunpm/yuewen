@@ -52,7 +52,7 @@ export function SaveArchive({
     }
   }
   return (
-    <details className="download-preview">
+    <details className="download-preview" name="report-actions">
       <summary>
         <Archive size={16} aria-hidden="true" />
         保存报告

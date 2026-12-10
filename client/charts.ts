@@ -61,7 +61,16 @@ export function chartOption(
   if (module.kind === 'donut')
     return {
       ...base,
-      legend: { bottom: 0, textStyle: { color: ink } },
+      legend: {
+        bottom: 0,
+        textStyle: { color: ink },
+        ...(theme === 'pine' && {
+          formatter: (name: string) => {
+            const row = values.find((item) => item.name === name)
+            return row ? `${name}  ${row.value} ${module.unit}` : name
+          },
+        }),
+      },
       series: [
         {
           type: 'pie',
@@ -248,7 +257,12 @@ export function chartOption(
   }
   const horizontal =
     !['line'].includes(module.kind) && data.length > 0 && !/^\d{4}/.test(data[0].label)
-  const singleYear = overview && /^\d{4}$/.test(overview.range) && !horizontal
+  const singleYear =
+    theme === 'pine' &&
+    data.length > 0 &&
+    data.every(
+      (row) => /^\d{4}-\d{2}$/.test(row.label) && row.label.startsWith(data[0].label.slice(0, 4)),
+    )
   const comparison =
     overview?.previousMonth &&
     overview.currentMonth &&
@@ -284,7 +298,8 @@ export function chartOption(
       color: ink,
       width: 112,
       overflow: 'truncate' as const,
-      fontSize: overview ? 13 : 11,
+      fontSize: theme === 'pine' ? 13 : 11,
+      ...(theme === 'pine' && !horizontal && { showMinLabel: true, showMaxLabel: true }),
       ...(singleYear && { formatter: (value: string) => `${Number(value.slice(5))} 月` }),
     },
   }
@@ -293,7 +308,7 @@ export function chartOption(
     name: module.unit,
     nameTextStyle: { color: ink },
     splitLine: { lineStyle: { color: line, type: 'dashed' as const } },
-    axisLabel: { color: ink, fontSize: overview ? 13 : 10 },
+    axisLabel: { color: ink, fontSize: theme === 'pine' ? 13 : 10 },
   }
   return {
     ...base,
@@ -306,10 +321,10 @@ export function chartOption(
         type: module.kind === 'line' ? 'line' : 'bar',
         data: seriesData,
         barMaxWidth: overview ? 38 : 28,
-        smooth: 0.25,
+        smooth: theme === 'pine' ? false : 0.25,
         symbol: 'none',
         areaStyle: module.kind === 'line' ? { opacity: 0.08 } : undefined,
-        itemStyle: { borderRadius: 3 },
+        itemStyle: { borderRadius: theme === 'pine' ? 1 : 3 },
       },
     ],
   }

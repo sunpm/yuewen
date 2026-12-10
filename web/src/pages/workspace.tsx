@@ -1,5 +1,6 @@
 import {
   type Book,
+  type Datum,
   duration,
   mergeBookDetail,
   preferenceScope,
@@ -10,7 +11,7 @@ import { Copy, Download, Grid2X2, List, Search, X } from 'lucide-react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { MonthDetail, NoteDensity, TimeInsights } from '@/components/report-insights'
-import { ReportHeading, ReportModule } from '@/components/report-module'
+import { number, ReportHeading, ReportModule } from '@/components/report-module'
 import { SaveArchive } from '@/components/save-archive'
 import { Button } from '@/components/ui/button'
 import {
@@ -31,9 +32,10 @@ import {
 } from '@/lib/analytics'
 import { flow, message, queries, useAction } from '@/lib/business'
 import { overviewMonthChange } from '@/lib/overview-month-change'
-import { saveView, selectViewOwner, views, viewVersion } from '@/lib/view-memory'
+import { lastMonthByRange, saveView, selectViewOwner, views, viewVersion } from '@/lib/view-memory'
 import { pageTitle, readingPath, reportView } from '@/navigation'
 
+const timeOrder = [2, 3, 1, 5, 4, 6, 7, 8, 15]
 const sections = ['时间', '偏好', '书架', '笔记'] as const
 
 function Choice({
@@ -65,6 +67,82 @@ function Choice({
   )
 }
 
+function ReadingRhythm({
+  days,
+  months,
+  selected,
+  onSelect,
+  recent,
+}: {
+  days: Datum[]
+  months: Datum[]
+  selected?: string
+  onSelect: (month: string) => void
+  recent: boolean
+}) {
+  const ceiling = Math.max(60, Math.ceil(Math.max(...days.map((day) => day.value)) / 60) * 60)
+  const bars = (items: Datum[]) => (
+    <span className="day-bars">
+      {items.map((day) => (
+        <span key={day.label} title={`${day.label} · ${number(day.value)} 分钟`}>
+          <i style={{ height: `${(day.value / ceiling) * 100}%` }} />
+        </span>
+      ))}
+    </span>
+  )
+  return (
+    <>
+      <p className="rhythm-key">
+        每日 0–{ceiling} 分钟{months.length > 0 && ' · 数字为月合计（小时）'}
+      </p>
+      {months.length ? (
+        <div className="month-strip">
+          {months.map((month) => {
+            const label = recent ? month.label : `${Number(month.label.slice(5))} 月`
+            return (
+              <button
+                type="button"
+                key={month.label}
+                aria-pressed={month.label === selected}
+                aria-label={`${label}，${number(month.value)} 小时`}
+                onClick={() => onSelect(month.label)}
+              >
+                <strong>{number(month.value)}</strong>
+                {bars(days.filter((day) => day.label.startsWith(month.label)))}
+                <span>{label}</span>
+              </button>
+            )
+          })}
+        </div>
+      ) : (
+        <div className="short-period">
+          {bars(days)}
+          <div>
+            {days.map((day) => (
+              <span key={day.label}>{Number(day.label.slice(-2))} 日</span>
+            ))}
+          </div>
+        </div>
+      )}
+      {months.length > 0 && (
+        <details className="method-details daily-values">
+          <summary>{selected} 每日明细</summary>
+          <dl className="hour-grid">
+            {days
+              .filter((day) => day.label.startsWith(selected ?? ''))
+              .map((day) => (
+                <div key={day.label}>
+                  <dt>{day.label}</dt>
+                  <dd>{number(day.value)} 分钟</dd>
+                </div>
+              ))}
+          </dl>
+        </details>
+      )}
+    </>
+  )
+}
+
 function BookCover({ book, imageOnly = false }: { book: Book; imageOnly?: boolean }) {
   const [failed, setFailed] = useState(false)
   const showImage = book.cover?.startsWith('https://') && !failed
@@ -81,8 +159,7 @@ function BookCover({ book, imageOnly = false }: { book: Book; imageOnly?: boolea
         />
       ) : (
         <>
-          <small>阅纹 · 阅读藏书</small>
-          <strong>{book.title}</strong>
+          <strong>{book.title.split('：')[0]}</strong>
           <span>{book.author}</span>
         </>
       )}
@@ -183,10 +260,6 @@ export default function Workspace() {
     <>
       <div className="collection-status">
         <p role="status" className="collection-status-line">
-          <span
-            className={`status-dot${reading.busy ? ' is-busy' : reading.sample ? ' is-sample' : reading.task?.status === 'failed' ? ' is-error' : reading.task?.status === 'completed' ? ' is-ready' : ''}`}
-            aria-hidden="true"
-          />
           <span>
             {source}
             {!reading.sample && ` · ${status}`}
@@ -393,6 +466,9 @@ export function WorkspaceContent({
   const [noteType, setNoteType] = useState(saved?.noteType ?? '全部')
   const [noteLimit, setNoteLimit] = useState(saved?.noteLimit ?? 24)
   const [includeNotes, setIncludeNotes] = useState(saved?.includeNotes ?? false)
+  const [selectedMonth, setSelectedMonth] = useState(
+    saved?.selectedMonth ?? lastMonthByRange.get(range),
+  )
   const [expandedModules, setExpandedModules] = useState(saved?.expandedModules ?? [])
   function expandModule(id: number, expanded: boolean) {
     setExpandedModules((current) =>
@@ -456,6 +532,7 @@ export function WorkspaceContent({
     noteLimit,
     includeNotes,
     expandedModules,
+    selectedMonth,
     scroll: 0,
   })
   useEffect(() => {
@@ -469,10 +546,22 @@ export function WorkspaceContent({
       noteLimit,
       includeNotes,
       expandedModules,
+      selectedMonth,
       scroll: window.scrollY,
     }
     rememberPublicView(snapshot.current)
-  }, [section, search, category, sort, list, noteType, noteLimit, includeNotes, expandedModules])
+  }, [
+    section,
+    search,
+    category,
+    sort,
+    list,
+    noteType,
+    noteLimit,
+    includeNotes,
+    expandedModules,
+    selectedMonth,
+  ])
   useEffect(() => {
     let frame = 0
     let restoring = !!saved || !!location.hash || privateEntryPending()
@@ -526,10 +615,40 @@ export function WorkspaceContent({
       saveView(viewKey, snapshot.current, memoryVersion)
     }
   }, [viewKey, saved, location.hash, memoryVersion])
+  const shortRange = range === 'weekly' || range === 'monthly'
+  const calendar = report.modules.find((module) => module.kind === 'heatmap')
+  const daily =
+    view === 'overview' &&
+    calendar?.status === 'ready' &&
+    calendar.data.length &&
+    range !== 'overall'
+      ? calendar
+      : undefined
+  const yearly = report.modules.find((module) => module.id === 8)
   const monthlyModule = report.modules.find((module) => module.id === 2)
+  const trend =
+    shortRange && daily
+      ? daily
+      : range === 'overall' && yearly?.data.length
+        ? yearly
+        : monthlyModule
+  const months = !shortRange && daily && monthlyModule?.status === 'ready' ? monthlyModule.data : []
+  const activeMonth = months.find((item) => item.label === selectedMonth) ?? months.at(-1)
+  const detail = report.insights?.months?.find((item) => item.month === activeMonth?.label)
+  const quote = activeMonth
+    ? report.notes.find(
+        (note) => note.type === 'highlight' && note.date?.startsWith(activeMonth.label),
+      )
+    : report.portrait.quote
+  const annual = /^\d{4}$/.test(range)
+  const overview = view === 'overview'
   const monthChange = view === 'overview' ? overviewMonthChange(report.insights?.comparison) : null
   const month = params.get('month') ?? ''
   const bookId = params.get('book') ?? '全部'
+  const selectedBook =
+    view === 'notes' && bookId !== '全部'
+      ? report.books.find((book) => book.id === bookId)
+      : undefined
   const pathFor = (target: string) => readingPath(location.pathname, location.search, target)
   const monthPath = (month: string) => {
     const target = pathFor('notes')
@@ -538,15 +657,17 @@ export function WorkspaceContent({
     next.delete('book')
     return { ...target, search: `?${next}` }
   }
-  const notesFor = (id: string) => {
+  const notesFor = (id: string, withinMonth?: string) => {
     const target = pathFor('notes')
     const next = new URLSearchParams(target.search)
     next.set('book', id)
-    next.delete('month')
+    if (withinMonth) next.set('month', withinMonth)
+    else next.delete('month')
     return { ...target, search: `?${next}` }
   }
   function updateParam(key: string, value: string) {
     const next = new URLSearchParams(params)
+    if (key === 'month' && value) lastMonthByRange.set(range, value)
     if (value) next.set(key, value)
     else next.delete(key)
     setParams(next)
@@ -600,26 +721,47 @@ export function WorkspaceContent({
           : `${report.range.start} — ${report.range.end}`
 
   function bookCard(book: Book) {
-    return <ShelfBook key={book.id} book={book} reading={reading} notesPath={notesFor(book.id)} />
+    return (
+      <ShelfBook
+        key={book.id}
+        heading={overview ? 'h3' : 'h2'}
+        book={book}
+        reading={reading}
+        notesPath={notesFor(book.id)}
+      />
+    )
   }
 
   return (
     <section
       ref={content}
       aria-label="报告内容"
+      className={overview ? 'overview' : undefined}
       onPointerDown={() => void reading.touch()}
-      onKeyDown={() => void reading.touch()}
+      onKeyDown={(event) => {
+        void reading.touch()
+        if (event.key === 'Escape') {
+          const popover =
+            event.currentTarget.querySelector<HTMLDetailsElement>('.download-preview[open]')
+          if (popover) {
+            popover.open = false
+            popover.querySelector('summary')?.focus()
+          }
+        }
+      }}
     >
       <div className="report-toolbar">
-        <h1 className="page-title">{title}</h1>
+        <h1 className="page-title">
+          {overview && annual && !reading.archive ? `${range} 阅读年鉴` : title}
+        </h1>
         <div className="range-group">
           {reading.archive ? <span>{report.range.label}</span> : <ReportRange range={range} />}
           <span className="date-range">
-            {report.range.start} — {report.range.end}
+            {report.range.start || '起始日期未知'} — {report.range.end}
           </span>
         </div>
         {!historyOnly && (
-          <details className="download-preview">
+          <details className="download-preview" name="report-actions">
             <summary>
               <Download size={16} aria-hidden="true" />
               下载报告
@@ -663,31 +805,26 @@ export function WorkspaceContent({
         )}
         <div className="report-status">{status}</div>
       </div>
-      {view === 'overview' && (
+      {overview && (
         <>
-          <section className="metric-strip" aria-label="阅读核心指标">
-            {[
-              ['阅读与收听', duration(report.summary.seconds), '所选统计范围'],
-              ['阅读天数', `${report.summary.readDays ?? '—'} 天`, '每日阅读满 1 分钟'],
-              [
-                '书架',
-                `${report.summary.shelfCount ?? '—'} 项`,
-                `${reading.archive ? '存档快照' : '当前快照'} · 含有声内容`,
-              ],
-              ['笔记', `${report.summary.noteCount ?? '—'} 条`, '累计 · 含划线、想法、书签'],
-            ].map(([label, value, detail]) => (
-              <div key={label}>
-                <span>{label}</span>
-                <strong>{value}</strong>
-                <small>{detail}</small>
-              </div>
-            ))}
+          <section className="reading-totals" aria-label="阅读核心指标">
+            <span>
+              阅读与收听{' '}
+              <strong>
+                {report.summary.seconds == null ? '—' : number(report.summary.seconds / 3600)}
+              </strong>{' '}
+              小时
+            </span>
+            <span>
+              有效阅读 <strong>{report.summary.readDays ?? '—'}</strong> 天
+            </span>
+            <small>每日满 1 分钟计 1 天</small>
           </section>
-          {monthlyModule ? (
+          {trend ? (
             <ReportModule
-              module={monthlyModule}
-              expanded={expandedModules.includes(monthlyModule.id)}
-              onExpanded={(expanded) => expandModule(monthlyModule.id, expanded)}
+              module={trend}
+              expanded={expandedModules.includes(trend.id)}
+              onExpanded={(expanded) => expandModule(trend.id, expanded)}
               scope={`${report.range.start} — ${report.range.end}`}
               generatedAt={report.meta.generatedAt}
               monthPath={monthPath}
@@ -696,53 +833,98 @@ export function WorkspaceContent({
                 range: report.range.key,
                 reportPath: pathFor('report'),
               }}
-            />
+            >
+              {shortRange && !daily && trend.data.length === 1 ? (
+                <p className="scope-note">尚未取得完整的每日记录。</p>
+              ) : (
+                daily &&
+                (shortRange || activeMonth) && (
+                  <ReadingRhythm
+                    days={daily.data}
+                    months={months}
+                    selected={activeMonth?.label}
+                    onSelect={(month) => {
+                      lastMonthByRange.set(range, month)
+                      setSelectedMonth(month)
+                    }}
+                    recent={range === 'recent'}
+                  />
+                )
+              )}
+            </ReportModule>
           ) : (
-            <>
-              {monthChange && (
-                <section className="data-panel overview-trend">
-                  <ReportHeading title="月度比较" change={monthChange} monthPath={monthPath} />
+            <ReportHeading title="月度比较" change={monthChange} monthPath={monthPath} />
+          )}
+          {(activeMonth || quote) && (
+            <div className="reading-spread">
+              {activeMonth && (
+                <section>
+                  <div className="section-heading">
+                    <h2>{activeMonth.label.replace('-', ' 年 ')} 月阅读排行</h2>
+                    <Link className="text-link" to={monthPath(activeMonth.label)}>
+                      查看当月明细与笔记
+                    </Link>
+                  </div>
+                  {detail?.books?.length ? (
+                    <ol className="monthly-books" aria-label="当月阅读时长排行">
+                      {detail.books.slice(0, 4).map((entry, index) => {
+                        // 月榜只提供书名，重名时保留原始排行，避免关联到另一本书。
+                        const matches = report.books.filter((book) => book.title === entry.title)
+                        const book = matches.length === 1 ? matches[0] : undefined
+                        return (
+                          // biome-ignore lint/suspicious/noArrayIndexKey: The upstream ranking can contain duplicate titles.
+                          <li key={`${activeMonth.label}:${index}:${entry.title}`}>
+                            {book ? bookCard(book) : <div>{entry.title}</div>}
+                            <span>{duration(entry.seconds)}</span>
+                          </li>
+                        )
+                      })}
+                    </ol>
+                  ) : (
+                    <p className="scope-note">
+                      {detail?.books ? '当月没有上榜书籍。' : '尚未取得当月书榜。'}
+                    </p>
+                  )}
                 </section>
               )}
-              <Link className="text-link" to={pathFor('report')}>
-                查看深度报告 →
-              </Link>
-            </>
+              {quote && (
+                <section className="quote-panel">
+                  <div className="section-heading">
+                    <h2>划线回顾{quote.demoText && ' · 演示文本'}</h2>
+                    <time>{quote.date}</time>
+                  </div>
+                  <blockquote>{quote.text}</blockquote>
+                  <p>
+                    {[`《${quote.title}》`, quote.author, quote.chapter]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                  <Link className="text-link" to={notesFor(quote.bookId, activeMonth?.label)}>
+                    {activeMonth ? '查看这本书当月的笔记' : '翻看这本书的笔记'}
+                  </Link>
+                </section>
+              )}
+            </div>
           )}
           {shelfLoaded && (
             <>
               <div className="section-heading">
                 <h2>最近阅读</h2>
                 <Link className="text-link" to={pathFor('shelf')}>
-                  整个书架 →
+                  {reading.archive ? '存档书架' : '当前书架'} · {report.summary.shelfCount}{' '}
+                  项（含有声内容）
                 </Link>
               </div>
               <div className="book-grid">{books.slice(0, 4).map(bookCard)}</div>
             </>
           )}
-          {report.portrait.quote && (
-            <section className="quote-panel">
-              <div className="quote-panel-head">
-                <h3>划线回顾{report.portrait.quote.demoText && ' · 演示文本'}</h3>
-                <span className="portrait-seal" aria-hidden="true">
-                  书摘
-                </span>
-              </div>
-              <blockquote>{report.portrait.quote.text}</blockquote>
-              <p>
-                {[
-                  `《${report.portrait.quote.title}》`,
-                  report.portrait.quote.author,
-                  report.portrait.quote.chapter,
-                  report.portrait.quote.date,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </p>
-              <Link className="text-link" to={notesFor(report.portrait.quote.bookId)}>
-                翻看这本书的笔记 →
-              </Link>
-            </section>
+          {report.summary.noteCount != null && !historyOnly && (
+            <Link className="text-link note-total" to={pathFor('notes')}>
+              {reading.archive?.includeNotes === false
+                ? '未存笔记正文'
+                : `本期已读取 ${report.notes.length} 条笔记`}
+              　累计 {report.summary.noteCount} 条（含划线、想法和书签）
+            </Link>
           )}
         </>
       )}
@@ -753,7 +935,7 @@ export function WorkspaceContent({
             {sections.map((item) => (
               <Button
                 key={item}
-                variant={section === item ? 'default' : 'ghost'}
+                variant="ghost"
                 aria-pressed={section === item}
                 onClick={() => setSection(item)}
               >
@@ -766,6 +948,10 @@ export function WorkspaceContent({
           <div className="module-grid">
             {report.modules
               .filter((module) => module.section === section)
+              .sort((a, b) => {
+                if (section !== '时间') return 0
+                return timeOrder.indexOf(a.id) - timeOrder.indexOf(b.id)
+              })
               .map((module) => (
                 <ReportModule
                   key={module.id}
@@ -783,7 +969,7 @@ export function WorkspaceContent({
               {report.insights && <NoteDensity insights={report.insights} />}
               <section className="selection-section" aria-label="划线精选">
                 <h2>划线精选</h2>
-                <p className="scope-note">最多 20 条，保留正文、出处和日期。</p>
+
                 {report.portrait.selections.slice(0, 20).map((note) => (
                   <article className="note-item" key={note.id}>
                     <p className="note-meta">
@@ -805,7 +991,7 @@ export function WorkspaceContent({
                         .join(' · ')}
                     </p>
                     <Link className="text-link" to={notesFor(note.bookId)}>
-                      查看这本书的笔记 →
+                      查看这本书的笔记
                     </Link>
                   </article>
                 ))}
@@ -816,6 +1002,9 @@ export function WorkspaceContent({
             </>
           )}
         </>
+      )}
+      {view === 'notes' && month && (
+        <MonthDetail report={report} month={month} canDownload={!historyOnly} />
       )}
       {((view === 'shelf' && shelfLoaded) || (view === 'notes' && !historyOnly)) && (
         <div className="filter-toolbar">
@@ -898,10 +1087,29 @@ export function WorkspaceContent({
                   { value: 'thought', label: '想法' },
                 ]}
               />
-              {month && (
-                <Button variant="outline" onClick={() => updateParam('month', '')}>
-                  {month} ×
-                </Button>
+              {month && report.insights?.months?.some((item) => item.month === month) ? (
+                <Choice
+                  label="笔记月份"
+                  value={month}
+                  options={[
+                    { value: '全部', label: '全部月份' },
+                    ...report.insights.months.map((item) => ({
+                      value: item.month,
+                      label: item.month,
+                    })),
+                  ]}
+                  onChange={(value) => updateParam('month', value === '全部' ? '' : value)}
+                />
+              ) : (
+                month && (
+                  <Button
+                    variant="outline"
+                    aria-label={`移除 ${month} 月份筛选`}
+                    onClick={() => updateParam('month', '')}
+                  >
+                    {month} ×
+                  </Button>
+                )
               )}
             </>
           )}
@@ -923,9 +1131,6 @@ export function WorkspaceContent({
           )}
         </>
       )}
-      {view === 'notes' && month && (
-        <MonthDetail report={report} month={month} canDownload={!historyOnly} />
-      )}
       {view === 'notes' && !historyOnly && (
         <>
           <p
@@ -944,41 +1149,56 @@ export function WorkspaceContent({
               补齐已采集笔记
             </Button>
           )}
-          <div className="note-list">
-            {notes.slice(0, noteLimit).map((note) => (
-              <article key={note.id} className="note-item">
-                <div className="note-meta">
-                  <span>
-                    {note.type === 'thought' ? '想法' : '划线'}
-                    {note.demoText && ' · 演示文本'}
-                  </span>
-                  <time>{note.date}</time>
-                  {bookId !== '全部' && note.date && (
-                    <Link className="text-link" to={monthPath(note.date.slice(0, 7))}>
-                      查看 {Number(note.date.slice(5, 7))} 月明细
-                    </Link>
-                  )}
+          <div className="note-reading">
+            {selectedBook && notes.length > 0 && (
+              <aside className="note-book">
+                <BookCover key={selectedBook.id} book={selectedBook} />
+                <div>
+                  <h2>{selectedBook.title}</h2>
+                  <p>{selectedBook.author}</p>
                 </div>
-                <blockquote className={note.type === 'highlight' ? 'highlight-text' : ''}>
-                  {note.text}
-                </blockquote>
-                {note.abstract && (
-                  <div className="note-abstract">
-                    <span>关联划线{note.demoText && ' · 演示文本'}</span>
-                    <p>{note.abstract}</p>
+              </aside>
+            )}
+            <div className="note-list">
+              {notes.slice(0, noteLimit).map((note) => (
+                <article key={note.id} className="note-item">
+                  <div className="note-meta">
+                    <span>
+                      {note.type === 'thought' ? '想法' : '划线'}
+                      {note.demoText && ' · 演示文本'}
+                    </span>
+                    <time>{note.date}</time>
+                    {bookId !== '全部' && !month && note.date && (
+                      <Link className="text-link" to={monthPath(note.date.slice(0, 7))}>
+                        查看 {Number(note.date.slice(5, 7))} 月明细
+                      </Link>
+                    )}
                   </div>
-                )}
-                <div className="note-footer">
-                  <p className="note-source">
-                    《{note.title}》 · {note.author} · {note.chapter}
-                  </p>
-                  <Button variant="ghost" onClick={() => void copyNote(note.text)}>
-                    <Copy size={14} aria-hidden="true" />
-                    复制笔记
-                  </Button>
-                </div>
-              </article>
-            ))}
+                  <blockquote className={note.type === 'highlight' ? 'highlight-text' : ''}>
+                    {note.text}
+                  </blockquote>
+                  {note.abstract && (
+                    <div className="note-abstract">
+                      <span>关联划线{note.demoText && ' · 演示文本'}</span>
+                      <p>{note.abstract}</p>
+                    </div>
+                  )}
+                  <div className="note-footer">
+                    <p className="note-source">
+                      {selectedBook
+                        ? note.chapter
+                        : [`《${note.title}》`, note.author, note.chapter]
+                            .filter(Boolean)
+                            .join(' · ')}
+                    </p>
+                    <Button variant="ghost" onClick={() => void copyNote(note.text)}>
+                      <Copy size={14} aria-hidden="true" />
+                      复制笔记
+                    </Button>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
           {notes.length > noteLimit && (
             <Button variant="outline" onClick={() => setNoteLimit(noteLimit + 24)}>
@@ -992,10 +1212,12 @@ export function WorkspaceContent({
 }
 
 function ShelfBook({
+  heading: Heading,
   book,
   reading,
   notesPath,
 }: {
+  heading: 'h2' | 'h3'
   book: Book
   reading: ContentReading
   notesPath: ReturnType<typeof readingPath>
@@ -1035,7 +1257,7 @@ function ShelfBook({
       <article className="book-item">
         <BookCover book={book} />
         <div className="book-copy">
-          <h3>
+          <Heading>
             <button
               type="button"
               className="book-trigger"
@@ -1047,7 +1269,7 @@ function ShelfBook({
             >
               {book.title}
             </button>
-          </h3>
+          </Heading>
           <p>{book.author}</p>
           <span>
             {book.imported ? '导入书籍' : book.category} ·{' '}

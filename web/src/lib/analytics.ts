@@ -17,6 +17,10 @@ const viewSchema = z.object({
   noteType: z.enum(['全部', 'highlight', 'thought', 'bookmark']),
   noteLimit: z.number().int().min(24).max(10000),
   includeNotes: z.boolean(),
+  selectedMonth: z
+    .string()
+    .regex(/^\d{4}-\d{2}$/)
+    .optional(),
   expandedModules: z.array(z.number().int().min(1).max(27)).max(27),
   scroll: z.number().min(0).max(10_000_000),
 })

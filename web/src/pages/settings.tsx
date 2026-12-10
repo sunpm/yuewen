@@ -1,5 +1,5 @@
 import { api } from '@client/api'
-import { ArrowRight, ExternalLink, RefreshCw, Trash2 } from 'lucide-react'
+import { ExternalLink, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
@@ -41,15 +41,13 @@ export default function Settings() {
               连接检查失败
             </span>
           ) : (
-            <span className={`settings-badge ${valid ? 'is-ready' : 'is-warn'}`}>
+            <span className={`settings-badge ${valid ? '' : 'is-warn'}`}>
               {valid ? '已配置（尚未验证有效性）' : '尚未配置'}
             </span>
           )}
         </div>
 
-        <p className="muted-copy">
-          此实例不设阅纹账号。微信读书读取授权由实例部署者管理，报告只向通过部署访问保护的访问者开放。
-        </p>
+        <p className="muted-copy">微信读书授权由实例部署者管理。通过访问验证后可查看报告。</p>
 
         {connection.error && (
           <p role="alert" className="settings-inline-alert">
@@ -58,23 +56,18 @@ export default function Settings() {
         )}
 
         {!connection.isPending && !connection.error && !valid && (
-          <p className="settings-inline-note">
-            当前尚未配置上游授权，请联系实例部署者在环境密钥中添加读取授权。
-          </p>
+          <p className="settings-inline-note">请联系部署者添加微信读书读取授权。</p>
         )}
 
         <div className="settings-actions">
           <Button variant={valid ? 'default' : 'outline'} asChild>
-            <Link to="/overview?connection=instance">
-              查看报告 <ArrowRight aria-hidden="true" />
-            </Link>
+            <Link to="/overview?connection=instance">查看报告</Link>
           </Button>
           <Button
             variant="outline"
             disabled={connection.isFetching}
             onClick={() => void connection.refetch()}
           >
-            <RefreshCw size={15} aria-hidden="true" />
             {connection.isFetching ? '正在检查…' : '重新检查'}
           </Button>
           <a
@@ -93,11 +86,11 @@ export default function Settings() {
           <div>
             <h2>当前报告</h2>
             <p className="muted-copy">
-              采集结果保留两小时。阅读统计会自动保存在此实例；要保留整份报告，请保存或下载。
+              采集结果保留两小时，阅读统计自动保存。要保留整份报告，请保存或下载。
             </p>
           </div>
           <Link className="text-link" to="/archives">
-            查看历史报告 <ArrowRight size={14} aria-hidden="true" />
+            查看历史报告
           </Link>
         </div>
 

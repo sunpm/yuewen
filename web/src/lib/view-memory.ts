@@ -8,9 +8,11 @@ export interface ViewSnapshot {
   noteType: string
   noteLimit: number
   includeNotes: boolean
+  selectedMonth?: string
   expandedModules: number[]
   scroll: number
 }
+export const lastMonthByRange = new Map<string, string>()
 export const views = new Map<string, ViewSnapshot>()
 let currentOwner = ''
 let generation = 0
@@ -18,6 +20,7 @@ export const viewVersion = () => generation
 export function clearViews() {
   generation++
   views.clear()
+  lastMonthByRange.clear()
 }
 export function selectViewOwner(owner: string) {
   if (currentOwner !== owner) clearViews()

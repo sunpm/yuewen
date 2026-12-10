@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T10:03:20.995Z",
+  "generatedAt": "2026-12-10T06:45:53.350Z",
   "title": "Design System: 阅纹",
   "extensions": {
     "colorMeta": {
@@ -50,19 +50,19 @@
         "role": "neutral",
         "displayName": "纸白",
         "tonalRamp": [
-          "oklch(15% 0.0033 113.16)",
-          "oklch(25% 0.0056 113.16)",
-          "oklch(36% 0.0075 113.16)",
-          "oklch(47% 0.0093 113.16)",
-          "oklch(59% 0.0093 113.16)",
-          "oklch(71% 0.0075 113.16)",
-          "oklch(83% 0.0047 113.16)",
-          "oklch(95% 0.0019 113.16)"
+          "oklch(15% 0.0023 97.35)",
+          "oklch(25% 0.0040 97.35)",
+          "oklch(36% 0.0053 97.35)",
+          "oklch(47% 0.0067 97.35)",
+          "oklch(59% 0.0067 97.35)",
+          "oklch(71% 0.0053 97.35)",
+          "oklch(83% 0.0033 97.35)",
+          "oklch(95% 0.0013 97.35)"
         ]
       },
       "surface": {
         "role": "neutral",
-        "displayName": "卡片表面",
+        "displayName": "控件表面",
         "tonalRamp": [
           "oklch(15% 0.0023 97.35)",
           "oklch(25% 0.0040 97.35)",
@@ -230,7 +230,7 @@
       },
       "dark-surface": {
         "role": "neutral",
-        "displayName": "深色 · 卡片表面",
+        "displayName": "深色控件表面",
         "tonalRamp": [
           "oklch(15% 0.0069 157.04)",
           "oklch(25% 0.0118 157.04)",
@@ -404,11 +404,15 @@
       },
       "metric": {
         "displayName": "阅读指标",
-        "purpose": "指标使用 28 px 与等宽数字，不依靠粗重字重建立层级。"
+        "purpose": "概览时长与天数，等宽数字，36–56 px，窄窗 30 px。"
       },
       "month-comparison": {
         "displayName": "月度比较",
-        "purpose": "月图标题下的两月比较句，差值使用墨绿、500 字重。"
+        "purpose": "完整月份比较，差值采用暖金、500 字重。"
+      },
+      "year-title": {
+        "displayName": "年鉴标题",
+        "purpose": "按窗口宽度在 30–42 px 之间调整。"
       }
     },
     "shadows": [
@@ -416,6 +420,11 @@
         "name": "select-popover",
         "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
         "purpose": "现有 Radix Select 的 Tailwind shadow-md；不用于常规卡片。"
+      },
+      {
+        "name": "report-actions",
+        "value": "0 14px 32px -18px rgb(37 45 41 / 22%), 0 4px 10px -4px rgb(37 45 41 / 8%)",
+        "purpose": "下载与保存面板，深色随 --elevation 切换。"
       }
     ],
     "motion": [
@@ -449,20 +458,16 @@
         "value": "900px"
       },
       {
-        "name": "max-540px",
-        "value": "540px"
-      },
-      {
         "name": "max-760px",
         "value": "760px"
       },
       {
-        "name": "max-420px",
-        "value": "420px"
+        "name": "max-540px",
+        "value": "540px"
       },
       {
-        "name": "max-360px",
-        "value": "360px"
+        "name": "max-420px",
+        "value": "420px"
       }
     ]
   },
@@ -472,7 +477,7 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "沿用当前 Button 的形状、尺寸与交互状态。",
-      "html": "<button class=\"ds-button-primary\" type=\"button\">验证并生成</button>",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">查看报告</button>",
       "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:6px;font-family:var(--font-reading);font-size:14px;font-weight:500;line-height:20px;cursor:pointer;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1);background:var(--primary);color:var(--primary-foreground);border:0;}.ds-button-primary:hover{background:color-mix(in oklab,var(--primary) 90%,transparent);}.ds-button-primary:focus-visible{outline:2px solid var(--primary);outline-offset:4px;}.ds-button-primary:disabled{pointer-events:none;opacity:.5;}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none;}}"
     },
     {
@@ -480,7 +485,7 @@
       "kind": "button",
       "refersTo": "button-outline",
       "description": "沿用当前 Button 的形状、尺寸与交互状态。",
-      "html": "<button class=\"ds-button-outline\" type=\"button\">清除报告</button>",
+      "html": "<button class=\"ds-button-outline\" type=\"button\">重新检查</button>",
       "css": ".ds-button-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:6px;font-family:var(--font-reading);font-size:14px;font-weight:500;line-height:20px;cursor:pointer;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1);background:var(--background);color:var(--foreground);border:1px solid var(--control-border);}.ds-button-outline:hover{background:var(--muted);}.ds-button-outline:focus-visible{outline:2px solid var(--primary);outline-offset:4px;}.ds-button-outline:disabled{pointer-events:none;opacity:.5;}@media(prefers-reduced-motion:reduce){.ds-button-outline{transition:none;}}"
     },
     {
@@ -488,16 +493,16 @@
       "kind": "button",
       "refersTo": "button-ghost",
       "description": "沿用当前 Button 的形状、尺寸与交互状态。",
-      "html": "<button class=\"ds-button-ghost\" type=\"button\">显示</button>",
+      "html": "<button class=\"ds-button-ghost\" type=\"button\">清除筛选</button>",
       "css": ".ds-button-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:6px;font-family:var(--font-reading);font-size:14px;font-weight:500;line-height:20px;cursor:pointer;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1);background:transparent;color:var(--foreground);border:0;}.ds-button-ghost:hover{background:var(--muted);}.ds-button-ghost:focus-visible{outline:2px solid var(--primary);outline-offset:4px;}.ds-button-ghost:disabled{pointer-events:none;opacity:.5;}@media(prefers-reduced-motion:reduce){.ds-button-ghost{transition:none;}}"
     },
     {
-      "name": "API Key 输入",
+      "name": "书架搜索",
       "kind": "input",
-      "refersTo": "input-key",
-      "description": "设置页字段；普通登录输入仍使用其独立尺寸。",
-      "html": "<div class=\"ds-key-field\"><label for=\"ds-api-key\">API Key</label><input id=\"ds-api-key\" type=\"password\" autocomplete=\"off\" spellcheck=\"false\" /></div>",
-      "css": ".ds-key-field{display:grid;gap:14px;color:var(--foreground);font-family:var(--font-reading);}.ds-key-field label{font-size:15px;line-height:1.5;}.ds-key-field input{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--background);color:var(--foreground);font:inherit;}.ds-key-field input:focus-visible{outline:2px solid var(--primary);outline-offset:3px;}"
+      "refersTo": "search",
+      "description": "按书名或作者检索。",
+      "html": "<label class=\"ds-search\"><input type=\"search\" aria-label=\"搜索书名或作者\" placeholder=\"搜索书名或作者\"></label>",
+      "css": ".ds-search{box-sizing:border-box;font-family:var(--font-reading);flex: 1 1 230px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  height: 44px;\n  padding-inline: 12px;\n  border: 1px solid var(--control-border);\n  border-radius: var(--radius-control);\n  background: var(--surface);\n  min-width: 0;}.ds-search input{color:var(--foreground);font-family:inherit;border:0;outline: none;\n  min-width: 0;\n  width: 100%;\n  height: 100%;\n  line-height: 20px;\n  background: transparent;\n  font-size: 14px;}.ds-search:focus-within{outline: 2px solid var(--primary);\n  outline-offset: 2px;}.ds-search input::placeholder{color: var(--muted-foreground);\n  opacity: 1;}"
     },
     {
       "name": "顶部主导航",
@@ -508,32 +513,32 @@
       "css": ".ds-primary-nav{font-family:var(--font-reading);line-height:1.5}.ds-nav-link{text-decoration:none}\n:focus-visible{outline: 2px solid var(--primary);\n  outline-offset: 4px;}\n.ds-primary-nav{display: flex;\n  align-items: center;\n  gap: 8px;}\n.ds-nav-link{position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 44px;\n  padding: 10px 12px;\n  border-radius: 6px;\n  font-size: 15px;\n  white-space: nowrap;\n  color: var(--muted-foreground);\n  transition:\n    color 150ms,\n    background 150ms;}\n.ds-nav-link::after{content: \"\";\n  position: absolute;\n  inset: auto 12px 0;\n  height: 2px;\n  border-radius: 2px;\n  background: var(--primary);\n  opacity: 0;\n  transition: opacity 150ms;}\n.ds-nav-link.ds-active{color: var(--primary);}\n.ds-nav-link.ds-active{font-weight: 500;}\n.ds-nav-link.ds-active::after{opacity: 1;}\n.ds-nav-link:hover{color: var(--primary);\n  background: var(--muted);}\n@media(prefers-reduced-motion:reduce){.ds-nav-link,.ds-nav-link::after{transition:none}}"
     },
     {
-      "name": "数据面板",
+      "name": "报告章节",
       "kind": "card",
       "refersTo": "data-panel",
-      "description": "通用数据容器；占位文案不代表真实阅读结果。",
-      "html": "<section class=\"ds-data-panel\"><h3>阅读节律</h3><p>图表内容预览</p></section>",
-      "css": ".ds-data-panel{min-width:0;padding:24px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--foreground);font-family:var(--font-reading);}.ds-data-panel h3{margin:0;font-size:18px;font-weight:500;line-height:1.5;}.ds-data-panel p{margin:16px 0 0;color:var(--muted-foreground);font-size:13px;line-height:1.8;}"
+      "description": "细线分隔的统计章节。",
+      "html": "<section class=\"ds-panel\"><h2>月度阅读时长</h2><details><summary>完整数据与统计口径</summary>阅读与收听时长按月汇总。</details></section>",
+      "css": ".ds-panel{color:var(--foreground);font-family:var(--font-reading);min-width: 0;\n  padding-block: 20px;\n  border-top: 1px solid var(--border);}.ds-panel h2{font-size:18px;font-weight:500;margin:0}.ds-panel details{font-size: 14px;\n  color: var(--muted-foreground);\n  margin-top: 12px;}.ds-panel summary{cursor:pointer;padding-block:12px}.ds-panel summary:focus-visible{outline:2px solid var(--primary);outline-offset:4px}"
     },
     {
-      "name": "连接主卡片",
-      "kind": "card",
-      "refersTo": "connection-panel",
-      "description": "用户选定的设置页容器，不替代普通数据卡片。",
-      "html": "<section class=\"ds-connection-panel\"><div class=\"ds-connection-heading\"><h2>临时连接</h2><span>尚未连接</span></div><p>粘贴 API Key 即可查看和下载。</p></section>",
-      "css": ".ds-connection-panel{padding:32px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--foreground);font-family:var(--font-reading);}.ds-connection-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:10px;}.ds-connection-heading h2{margin:0;font-size:23px;font-weight:500;line-height:1.5;}.ds-connection-heading span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--muted-foreground);font-size:14px;}.ds-connection-heading span::before{content:\"\";width:6px;height:6px;border-radius:50%;background:currentColor;}.ds-connection-panel p{margin:0;color:var(--muted-foreground);font-size:14px;line-height:1.75;}"
+      "name": "月份选择",
+      "kind": "custom",
+      "refersTo": "month-selected",
+      "description": "月合计与逐日线共用选择状态。",
+      "html": "<button type=\"button\" class=\"ds-month\" aria-pressed=\"true\"><strong>24.3</strong><span class=\"ds-days\"><i style=\"height:50%\"></i><i style=\"height:30%\"></i><i style=\"height:10%\"></i><i style=\"height:62%\"></i><i style=\"height:70%\"></i><i style=\"height:0%\"></i><i style=\"height:45%\"></i><i style=\"height:28%\"></i><i style=\"height:59%\"></i><i style=\"height:10%\"></i><i style=\"height:35%\"></i><i style=\"height:20%\"></i><i style=\"height:51%\"></i><i style=\"height:64%\"></i><i style=\"height:72%\"></i><i style=\"height:0%\"></i><i style=\"height:40%\"></i><i style=\"height:52%\"></i><i style=\"height:83%\"></i><i style=\"height:11%\"></i><i style=\"height:45%\"></i><i style=\"height:57%\"></i><i style=\"height:60%\"></i><i style=\"height:0%\"></i><i style=\"height:90%\"></i><i style=\"height:67%\"></i><i style=\"height:31%\"></i><i style=\"height:80%\"></i><i style=\"height:60%\"></i><i style=\"height:80%\"></i></span><span>11 月</span></button>",
+      "css": ".ds-month{width:100px;background:var(--muted);font-family:var(--font-reading);cursor:pointer;border:0;padding: 6px 3px;\n  color: var(--muted-foreground);\n  font-size: 14px;\n  font-variant-numeric: tabular-nums;\n  transition: background-color 150ms;color:var(--primary)}.ds-month strong{font-weight: 500;\n  font-size: 18px;}.ds-days{align-items:end;gap:1px;height: 110px;\n  display: flex;\n  border-bottom: 1px solid var(--border);\n  margin: 8px 0;}.ds-days i{flex:1;background:var(--primary)}.ds-month span:last-child{text-decoration:underline;text-underline-offset:6px}.ds-month:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.ds-month:hover{color:var(--foreground)}"
     },
     {
       "name": "笔记正文",
       "kind": "custom",
       "description": "来源、段落与划线样式；内容明确为预览占位。",
       "html": "<article class=\"ds-note\"><div class=\"ds-note-source\">书名 · 章节 · 日期</div><blockquote class=\"ds-note-text\">笔记正文预览，非书籍引文。</blockquote></article>",
-      "css": ".ds-note{color:var(--foreground);font-family:var(--font-reading)}\n.ds-note{border-top: 1px solid var(--border);\n  padding-block: 16px;}\n.ds-note-source{color: var(--muted-foreground);\n  font-size: 13px;\n  line-height: 1.8;}\n.ds-note-text{font-size: 19px;\n  line-height: 1.9;\n  white-space: pre-wrap;\n  margin-block: 12px;}\n.ds-note-text{text-decoration: underline;\n  text-decoration-color: var(--brass);\n  text-underline-offset: 5px;\n  text-decoration-thickness: 1px;}"
+      "css": ".ds-note{font-family:var(--font-reading);color:var(--foreground);border-top: 1px solid var(--border);\n  padding-block: 24px;}.ds-note-source{color: var(--muted-foreground);\n  font-size: 14px;\n  line-height: 1.8;}.ds-note-text{margin-inline:0;font-size: 19px;\n  line-height: 1.9;\n  white-space: pre-wrap;\n  margin-block: 14px;\n  overflow-wrap: anywhere;text-decoration: underline;\n  text-decoration-color: var(--brass);\n  text-underline-offset: 5px;\n  text-decoration-thickness: 1px;}"
     }
   ],
   "narrative": {
     "northStar": "阅读留下的纹理",
-    "overview": "阅纹以纸白、墨色正文与墨绿强调承托阅读记录；深色界面用墨黑绿表面与浅墨绿强调延续同一身份。霞鹜文楷轻便版和「层页」标志保留阅读的质感，界面本身保持安静、清楚，让书籍、图表和笔记承担内容。\n\n密度随任务变化：报告用稳定的分组和细分隔线方便比较，笔记保留段落与来源，设置页突出当前任务，将维护操作后置。控件精细克制，通过布局、字号与状态区分主次，减少无信息量的辅助说明。",
+    "overview": "阅纹以纸白、墨色正文与墨绿强调承托阅读记录；深色界面用墨黑绿表面与浅墨绿强调延续同一身份。霞鹜文楷轻便版和「层页」标志保留阅读的质感，界面本身保持安静、清楚，让书籍、图表和笔记承担内容。\n\n年鉴用逐日长短不同的细线呈现阅读节律，月度书榜和划线把数字带回具体内容。深报并排呈现可比较的数据，书架以封面和书名为主，单书笔记将出处留在正文旁。",
     "keyCharacteristics": [
       "纸白墨绿，正文与强调色分离。",
       "同一阅读字体贯穿界面、图表与报告。",
@@ -543,33 +548,24 @@
     "rules": [
       {
         "name": "正文与强调分离",
-        "body": "正文使用 `foreground`，主色留给操作与数据强调；不要把整段正文染成品牌绿。",
+        "body": "正文使用 `foreground`，主色留给操作、选中状态和关键数据。",
         "section": "colors"
       },
       {
-        "name": "真实字重",
-        "body": "使用已提供的字重，以字号、留白和颜色区分层级，不依靠不存在的 600/700 字重。",
+        "name": "作品与出处",
+        "body": "书名按内容换行，正文保留段落和标点，作者、章节与日期靠近原文。",
         "section": "typography"
-      },
-      {
-        "name": "内容表面",
-        "body": "数据区域通过表面和细线分层；不要把浮层的阴影扩散到所有卡片。",
-        "section": "elevation"
       }
     ],
     "dos": [
-      "沿用已确认的纸白墨绿、阅读字体和层页标志。",
-      "使用现有语义变量及组件接口，让明暗主题、图表和导出保持一致。",
-      "保留表单标签、数据范围、来源和必要的错误恢复入口。",
-      "根据任务分组，以字号、留白和状态建立主次。",
-      "按现有证据记录状态，把实现、设计要求与验收结果分开。"
+      "让时长、天数与统计范围一起出现。",
+      "将选中月份、对应书目和原句联系起来。",
+      "保留数据来源、覆盖情况、操作结果与恢复路径。"
     ],
     "donts": [
-      "不把 H5、旧 Vue PC 或后台尺寸当作当前 React PC 的规范。",
-      "不添加重复解释布局的辅助文案或把数据缺失包装成真实零值。",
-      "不用新色值、未提供字重或额外阴影绕开现有设计体系。",
-      "不为文档统一而批量修改页面、图表或生成的品牌副本。",
-      "不把本次源码提取写成全尺寸、全状态或无障碍验收通过。"
+      "避免将累计笔记或当前书架解释为某次统计范围内的新增量。",
+      "避免将缺失的日记录、书榜和笔记当作真实零值。",
+      "避免让重复容器、装饰和长说明抢占正文空间。"
     ]
   }
 }

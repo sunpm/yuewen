@@ -1,8 +1,10 @@
 # 任务计划：阅纹
 
-更新日期：2026-12-02。
+更新日期：2026-12-10。
 
 ## 当前阶段
+
+PC 阅读复盘重构本地实施与示例验收 `complete`。年鉴、单书阅读和月度对照已接入 PC。[改后实测](docs/quality-log.md#pc-reading-edition) · [对照原型](docs/screenshots/pc-overview-review/index.html) · [计划和完成判据](docs/plans/design.md#pc-reading-review)
 
 PC 示例选书、书架视图与详情弹窗实施和本地验收 `complete`。整行悬停、点击打开详情及同书笔记跳转均已复验。[示例选书](docs/plans/website.md#sample-book-selection) · [实测与截图](docs/quality-log.md#shelf-book-dialog)
 
@@ -37,6 +39,8 @@ PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull
 - 保留核心采集、报告、下载与 PC 历史功能；执行受影响检查及本地 D1 冒烟。
 
 ## 下一步
+
+PC 实例专项 `pending`。有可用的私有实例和已保存报告后，核对真实采集、部分覆盖及历史详情。[本地覆盖范围](docs/quality-log.md#pc-reading-edition)
 
 公开站正式域名已复验。私有站从 Zero Trust 订阅和本人邮箱准入接续，再远程构建、部署 Worker，核验匿名及本人访问。[发布方案](docs/plans/website.md#production-handoff)
 

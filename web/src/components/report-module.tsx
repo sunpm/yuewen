@@ -4,6 +4,7 @@ import {
   periodCells,
   type RangeKey,
 } from '@shared/report'
+import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { ReportChart, WordCloud } from '@/components/report-visual'
@@ -114,19 +115,17 @@ export function ReportHeading({
   return (
     <div className="panel-heading">
       <div>
-        <h3>{title}</h3>
+        <h2>{title}</h2>
         {change && (
           <p className="month-comparison">
-            {change.context}
-            <strong>{change.result}</strong>。
+            最近两个完整月 ·{' '}
+            <Link className="month-detail-link" to={monthPath(change.month)}>
+              {change.context}
+              <strong>{change.result}</strong>
+            </Link>
           </p>
         )}
       </div>
-      {change && (
-        <Link className="month-detail-link" to={monthPath(change.month)}>
-          查看 {change.monthLabel}明细
-        </Link>
-      )}
     </div>
   )
 }
@@ -139,7 +138,9 @@ export function ReportModule({
   expanded,
   onExpanded,
   overview,
+  children,
 }: {
+  children?: ReactNode
   module: Module
   scope: string
   generatedAt: string
@@ -159,10 +160,14 @@ export function ReportModule({
   return (
     <article
       id={`module-${module.id}`}
-      className={`data-panel report-module${overview ? ' overview-trend' : ''}${module.kind === 'heatmap' || module.periods?.length ? ' module-wide' : ''}`}
+      className={`data-panel report-module${overview ? ' overview-trend' : ''}${module.id === 1 || module.kind === 'heatmap' || module.periods?.length ? ' module-wide' : ''}`}
       data-module={module.id}
     >
-      <ReportHeading title={module.title} change={change} monthPath={monthPath} />
+      <ReportHeading
+        title={children ? '每日阅读时长' : module.title}
+        change={change}
+        monthPath={monthPath}
+      />
       {module.scope !== scope && <p className="scope-note">{module.scope}</p>}
       {module.status === 'partial' && (
         <p className="scope-note">
@@ -180,6 +185,8 @@ export function ReportModule({
           {module.status === 'unavailable' ? '当前数据暂不可用。' : '当前没有可展示的记录。'}
           {module.coverage.reason || module.description}
         </p>
+      ) : children ? (
+        children
       ) : module.periods?.length ? (
         <PeriodTable periods={module.periods.slice(0, 4)} monthPath={monthPath} />
       ) : module.kind === 'authors' ? (
@@ -257,7 +264,11 @@ export function ReportModule({
           <summary>完整数据与统计口径</summary>
           {expanded && (
             <>
-              <p>{module.description}</p>
+              <p>
+                {children && module.kind === 'heatmap'
+                  ? '按日期列出阅读与收听时长，单位为分钟。'
+                  : module.description}
+              </p>
               <p>实际范围：{module.scope}</p>
               <p>
                 采集覆盖：{module.coverage.loaded} / {module.coverage.expected ?? '未知'} ·{' '}
@@ -292,7 +303,7 @@ export function ReportModule({
         </details>
         {overview && (
           <Link className="text-link deep-report-link" to={overview.reportPath}>
-            查看深度报告 →
+            查看深度报告
           </Link>
         )}
       </div>

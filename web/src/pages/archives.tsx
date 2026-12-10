@@ -2,7 +2,7 @@ import { api } from '@client/api'
 import { ARCHIVE_LIMIT, type ArchivedReport, type ArchiveSummary } from '@shared/archive'
 import { duration } from '@shared/report'
 import { useQuery } from '@tanstack/react-query'
-import { Archive, ArrowLeft, ArrowRight, Trash2 } from 'lucide-react'
+import { ArrowLeft, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { Button } from '@/components/ui/button'
@@ -213,7 +213,6 @@ export default function Archives() {
 
   const count = list.data?.items.length ?? 0
   const limit = list.data?.limit ?? ARCHIVE_LIMIT
-  const ratio = Math.min(100, Math.round((count / Math.max(1, limit)) * 100))
 
   return (
     <>
@@ -224,13 +223,12 @@ export default function Archives() {
             <h2>
               已保存 {count} / {limit} 份
             </h2>
-            <div className="quota-track" aria-hidden="true">
-              <span style={{ width: `${ratio}%` }} />
-            </div>
           </div>
-          <Link className="text-link" to="/overview">
-            查看当前报告 <ArrowRight size={14} aria-hidden="true" />
-          </Link>
+          {count > 0 && (
+            <Link className="text-link" to="/overview">
+              查看当前报告
+            </Link>
+          )}
         </div>
         {error && (
           <p role="alert" className="notice">
@@ -238,9 +236,8 @@ export default function Archives() {
           </p>
         )}
         {!count && (
-          <div className="empty-state archive-empty">
-            <Archive size={28} strokeWidth={1.6} aria-hidden="true" />
-            <p>还没有存档。在报告页面中展开「保存报告」，即可保留一份独立快照。</p>
+          <div className="empty-state">
+            <p>还没有历史报告。可在当前报告中选择「保存报告」。</p>
             <div className="welcome-actions">
               <Button variant="outline" asChild>
                 <Link to="/overview">前往当前报告</Link>
@@ -253,7 +250,7 @@ export default function Archives() {
         )}
         <div className="archive-list">
           {list.data?.items.map((saved) => (
-            <article key={saved.id} className="data-panel archive-row">
+            <article key={saved.id} className="archive-row">
               <div className="archive-row-main">
                 <div className="archive-row-title">
                   <span className="archive-tag">{saved.range.label}</span>
@@ -297,19 +294,14 @@ export default function Archives() {
                     </Button>
                   </>
                 ) : (
-                  <>
-                    <Button variant="outline" asChild>
-                      <Link to={`/archives/${saved.id}`}>打开</Link>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      disabled={action.isPending}
-                      onClick={() => setConfirmation(saved.id)}
-                    >
-                      <Trash2 size={15} aria-hidden="true" />
-                      删除
-                    </Button>
-                  </>
+                  <Button
+                    variant="ghost"
+                    disabled={action.isPending}
+                    onClick={() => setConfirmation(saved.id)}
+                  >
+                    <Trash2 size={15} aria-hidden="true" />
+                    删除
+                  </Button>
                 )}
               </div>
             </article>

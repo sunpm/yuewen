@@ -1,33 +1,46 @@
 import type { Insights, Metric } from '@shared/insights'
 import { duration, type ReadingReport } from '@shared/report'
 import { number, PeriodTable } from '@/components/report-module'
+import { overviewMonthChange } from '@/lib/overview-month-change'
 
 function Metrics({ metrics }: { metrics: Metric[] }) {
   return (
-    <div className="insight-grid">
-      {metrics.map((metric) => (
-        <article key={metric.label}>
-          <h3>{metric.label}</h3>
-          <strong>
-            {number(metric.value)} <small>{metric.unit}</small>
-          </strong>
-          <p>{metric.reason}</p>
-          {metric.numerator != null && metric.denominator != null && (
-            <small>
-              {number(metric.numerator)} ÷ {number(metric.denominator)}
-              {metric.unit === '%' && ' × 100%'}
-            </small>
-          )}
-        </article>
-      ))}
-    </div>
+    <>
+      <div className="insight-grid">
+        {metrics.map((metric) => (
+          <article key={metric.label}>
+            <h3>{metric.label}</h3>
+            <strong>
+              {number(metric.value)} <small>{metric.unit}</small>
+            </strong>
+          </article>
+        ))}
+      </div>
+      {metrics.length > 0 && (
+        <details className="method-details">
+          <summary>计算口径</summary>
+          {metrics.map((metric) => (
+            <div key={metric.label}>
+              <strong>{metric.label}</strong>
+              <p>{metric.reason}</p>
+              {metric.numerator != null && metric.denominator != null && (
+                <small>
+                  {number(metric.numerator)} ÷ {number(metric.denominator)}
+                  {metric.unit === '%' && ' × 100%'}
+                </small>
+              )}
+            </div>
+          ))}
+        </details>
+      )}
+    </>
   )
 }
 export function TimeInsights({ insights }: { insights: Insights }) {
   return (
     <section className="data-panel report-insights" aria-label="阅读节律与变化">
-      <h2>阅读节律与变化</h2>
-      <p className="scope-note">{insights.scope}</p>
+      <h2 className="sr-only">阅读节律与变化</h2>
+
       <Metrics metrics={insights.metrics} />
       <details className="method-details">
         <summary>日内阅读时段</summary>
@@ -84,17 +97,25 @@ export function MonthDetail({
   month: string
   canDownload: boolean
 }) {
+  const change = overviewMonthChange(report.insights?.comparison)
   const detail = report.insights?.months?.find((item) => item.month === month)
   return (
     <section className="data-panel month-detail" aria-label={`${month} 月份明细`}>
       <h2>{month} · 阅读与笔记</h2>
+      {change?.month === month && (
+        <p className="month-comparison">
+          {change.context}
+          <strong>{change.result}</strong>。
+        </p>
+      )}
       {detail ? (
         <>
           <PeriodTable periods={[detail.period]} />
           {detail.period.stats.length > 0 && (
-            <p className="scope-note">
-              统计原文：{detail.period.stats.map((stat) => `${stat.name} ${stat.text}`).join('；')}
-            </p>
+            <details className="method-details">
+              <summary>统计原文</summary>
+              <p>{detail.period.stats.map((stat) => `${stat.name} ${stat.text}`).join('；')}</p>
+            </details>
           )}
           {detail.books?.length ? (
             <details className="method-details">
@@ -110,7 +131,7 @@ export function MonthDetail({
               <p>仅含该月上游已返回的排行，可能有截断与展示阈值。</p>
             </details>
           ) : (
-            <p>该月单书排行榜未取得，不使用年度榜单替代。</p>
+            <p>{detail.books ? '当月没有上榜书籍。' : '尚未取得当月书榜。'}</p>
           )}
         </>
       ) : (

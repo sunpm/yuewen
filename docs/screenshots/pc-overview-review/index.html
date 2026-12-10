@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>阅纹 · 阅读概览方案对照</title>
+    <link rel="stylesheet" href="review.css" />
+    <script src="sample.js" defer></script>
+    <script src="review.js" defer></script>
+  </head>
+  <body>
+    <nav class="compare" aria-label="概览方案">
+      <button data-mode="A">A　编辑式阅读年鉴</button>
+      <button data-mode="B">B　私人阅读档案</button>
+      <button data-mode="C">C　现代阅读工具</button>
+    </nav>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="https://read.sunpm.me/" target="_blank">
+          <img width="30" height="30" src="../../../web/public/brand/logo-mark-light.svg" alt="" />
+          阅纹
+        </a>
+        <nav aria-label="主导航">
+          <a href="#overview" aria-current="page">阅读概览</a>
+          <a data-view="report">深度报告</a>
+          <a data-view="shelf">我的书架</a>
+          <a data-view="notes">阅读笔记</a>
+        </nav>
+        <div class="controls">
+          <select aria-label="统计范围" id="year">
+            <option value="2025">2025 年</option>
+            <option value="2024">2024 年</option>
+          </select>
+          <select aria-label="主题" id="theme">
+            <option value="auto">跟随系统</option>
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+          </select>
+          <a data-view="overview">完整报告与下载</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="overview"></main>
+    <dialog aria-labelledby="book-name">
+      <form method="dialog"><button>关闭</button></form>
+      <article></article>
+    </dialog>
+  </body>
+</html>
