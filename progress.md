@@ -1,5 +1,9 @@
 # 进度日志
 
+## 会话：2026-12-30 · 公开示例发布
+
+- 提交 `9cb8b2a` 推送到 `main`，Netlify 自动发布。部署详情页等待状态更新超时，刷新后确认 Published 和提交一致。官网首页、年鉴及 PC 同书笔记通过线上复验。同步任务计划、官网专题及[质量记录](docs/quality-log.md#sample-diary)。
+
 ## 会话：2026-12-30 · 公开示例阅读记录
 
 - 在 `shared/demo-diary.ts` 编排三年阅读与原创笔记，调整 `shared/demo-books.json` 和 `shared/demo.ts`，用项目脚本更新 PC 字体子集和样式。同步官网专题、任务计划和发现。

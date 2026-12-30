@@ -4,7 +4,7 @@
 
 ## 当前阶段
 
-公开示例阅读记录整理 `complete`。沿用[现有书目与报告](docs/plans/website.md#sample-book-selection)，按书编排阅读、停读与笔记，从同一份记录汇总时长、进度和书榜。2025 年鉴、月榜、同书笔记与本周范围已[本地复验](docs/quality-log.md#sample-diary)。
+公开示例阅读记录整理与发布 `complete`。沿用[现有书目与报告](docs/plans/website.md#sample-book-selection)，按书编排阅读、停读与笔记，从同一份记录汇总时长、进度和书榜。2025 年鉴、月榜、同书笔记与本周范围已本地复验，官网及 PC 示例已[发布并复验](docs/quality-log.md#sample-diary)。
 
 PC 阅读复盘重构本地实施与示例验收 `complete`。年鉴、单书阅读和月度对照已接入 PC。[改后实测](docs/quality-log.md#pc-reading-edition) · [对照原型](docs/screenshots/pc-overview-review/index.html) · [计划和完成判据](docs/plans/design.md#pc-reading-review)
 
@@ -41,8 +41,6 @@ PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull
 - 保留核心采集、报告、下载与 PC 历史功能；执行受影响检查及本地 D1 冒烟。
 
 ## 下一步
-
-公开示例随下一次官网与 PC 发布复核[年鉴和同书笔记](docs/quality-log.md#sample-diary)。
 
 PC 实例专项 `pending`。有可用的私有实例和已保存报告后，核对真实采集、部分覆盖及历史详情。[本地覆盖范围](docs/quality-log.md#pc-reading-edition)
 

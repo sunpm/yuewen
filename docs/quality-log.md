@@ -8,7 +8,9 @@
 
 - PC 12 月读过 3 本、首次读完 1 本，共 13.3 小时、18 天、10 条笔记。鼠标进入《三体》当月笔记后保留书籍与月份，显示 8 条。首次走查发现同一划线同时作为想法引用和独立记录，调整样本后复验，首条为读完后翻回开头的想法，次条为独立划线。
 - 深度报告最长连续阅读 12 天，22 时累计 18.8 小时，0 至 5 时均为零。本周范围为 2026 年 12 月 28 至 30 日，按天分别为 23、48、0 分钟，共 2 个有效阅读日。
-- `pnpm typecheck`、ESLint、示例源码与数据的 Prettier、字体 CSS 的 Biome 检查及 `git diff --check` 通过。官网专题和本文件的整文件 Prettier 检查仍提示历史表格格式差异，核对格式化差异未涉及本次新增段落。`tests/data.test.ts` 与 `tests/security.test.ts` 共 22 项通过。未走查 H5、真实采集或线上环境。
+- `pnpm typecheck`、ESLint、示例源码与数据的 Prettier、字体 CSS 的 Biome 检查及 `git diff --check` 通过。官网专题和本文件的整文件 Prettier 检查仍提示历史表格格式差异，核对格式化差异未涉及本次新增段落。`tests/data.test.ts` 与 `tests/security.test.ts` 共 22 项通过。未走查 H5、真实采集。
+
+**生产发布。** [Netlify 生产部署](https://app.netlify.com/projects/sunpm-read/deploys/6b34d975ca310a4e0e8db61c)显示 `main@9cb8b2a` 已发布。正式域名首页、[年鉴](https://read.sunpm.me/sample/)和 [PC 示例](https://read.sunpm.me/me/)均显示 88.1 小时、118 天。桌面 Chromium 通过 12 月划线进入[《三体》当月笔记](https://read.sunpm.me/me/?view=notes&book=demo-7&month=2025-12)，全月 10 条，筛选后 8 条，12 月 28 日的想法和划线与本地一致。
 
 <a id="pc-edition-release"></a>
 
