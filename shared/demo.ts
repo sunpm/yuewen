@@ -14,33 +14,19 @@ import {
 import type { Book, Datum, Note, RangeKey, ReadingReport } from './report'
 
 import publicBooks from './demo-books.json'
-
-const excerpts = [
-  '走进山野的时候，时间有了另一种刻度。风吹过树梢，便是一页翻过。',
-  '我们记得的从来不只是一本书，还有读它时窗外的光，和那时的自己。',
-  '散步是重新认识一座城市的方法。走慢一点，日常也会露出陌生而明亮的一面。',
-  '生长并不总是向上。有时候，它是向下扎根，是学会安静地等待。',
-  '夜晚让声音变得清楚。远处的灯，桌上的书，都是可以停靠的地方。',
-  '四季没有催促过一棵树。春天发芽，秋天落叶，每一步都有自己的节奏。',
-  '生活中的诗意，常常藏在我们愿意再看一眼的地方。',
-  '远方不是地图上的一个点，而是一种保持好奇的心情。',
-  '微小的改变，也会留下清晰的纹路。一天读几页，日子便多了一点回声。',
-  '关于明天，我们可以做的，是认真收好今天的一点光。',
-  '给生活留一点空白，让未曾计划的美好有地方落脚。',
-  '风经过书页，文字仍然留在那里。阅读留下的，是我们看世界的新方式。',
-]
+import { readingYears } from './demo-diary'
 
 export function createDemo(
   key: RangeKey = 'recent',
   now = key === '2025' ? new Date('2025-12-31T12:00:00Z') : new Date(),
 ): ReadingReport {
   const range = getRange(key, now)
-  const history = {
-    ...getRange('recent', now),
-    start: `${Number(shanghaiDate(now).slice(0, 4)) - 2}-01-01`,
-  }
-  if (key === 'overall') range.start = history.start
-  const books: Book[] = publicBooks.map((book, i) => ({
+  const today = shanghaiDate(now)
+  const currentYear = Number(today.slice(0, 4))
+  // 公开年鉴停在阅读记录的第二年，滚动报告还包含下一年的续读。
+  const firstYear = currentYear === 2025 ? 2024 : currentYear - readingYears.length + 1
+  if (key === 'overall') range.start = `${firstYear}-01-01`
+  const books: Book[] = publicBooks.map((book) => ({
     id: book.id,
     title: book.title,
     author: book.author,
@@ -48,65 +34,81 @@ export function createDemo(
     ...bookCategory(book.category),
     publisher: book.publisher,
     description: book.description,
+    archive: book.archive,
     kind: 'book',
-    progress: [100, 68, 100, 42, 100, 13, 100, 100, 28, 0, 81, 35][i],
-    finished: [0, 2, 4, 6, 7].includes(i),
-    secret: i % 4 === 0,
-    archive: i % 3 === 0 ? '值得重读' : '慢慢读',
+    progress: 0,
+    finished: false,
+    secret: book.secret ?? false,
   }))
   books.push({
     id: 'demo-imported',
-    title: '山间阅读手记：写给未来的自己，关于日常、远方与慢慢生长的长篇记录',
-    author: '阅纹原创示例',
+    title: '山间手记',
+    author: '小林',
     ...bookCategory(),
     kind: 'book',
     progress: 0,
     finished: false,
+    secret: true,
   })
-  const allDays: Datum[] = []
-  const start = Date.parse(`${history.start}T00:00:00Z`)
-  const end = Date.parse(`${history.end}T00:00:00Z`)
+  const booksById = new Map(books.map((book) => [book.id, book]))
   const notes: Note[] = []
+  const daily = new Map<string, number>()
+  const hourly = Array<number>(24).fill(0)
   const bookTimes = new Map<string, number>()
   const monthlyTimes = new Map<string, Map<string, number>>()
   const preferenceTimes = new Map<string, number>()
-  for (let stamp = start, i = 0; stamp <= end; stamp += 86400000, i++) {
-    const date = new Date(stamp).toISOString().slice(0, 10)
-    const seconds = i % 9 === 0 || i % 17 === 0 ? 0 : 900 + ((i * 7919) % 5200)
-    const book = books[i % books.length]
-    allDays.push({ label: date, value: seconds })
-    if (!monthlyTimes.has(date.slice(0, 7))) monthlyTimes.set(date.slice(0, 7), new Map())
-    const monthTimes = monthlyTimes.get(date.slice(0, 7))!
-    monthTimes.set(book.id, (monthTimes.get(book.id) ?? 0) + seconds)
-    if (seconds) book.updatedAt = date
-    if (date >= range.start && date <= range.end)
-      bookTimes.set(book.id, (bookTimes.get(book.id) ?? 0) + seconds)
-    if (
-      key === 'recent'
-        ? date.startsWith(range.end.slice(0, 4))
-        : date >= range.start && date <= range.end
-    )
-      preferenceTimes.set(book.id, (preferenceTimes.get(book.id) ?? 0) + seconds)
-    if (seconds && i % 3 === 0) {
-      const type = i % 12 === 0 ? 'thought' : 'highlight'
-      notes.push({
-        id: `note-${i}`,
-        bookId: book.id,
-        title: book.title,
-        author: book.author,
-        chapter: '演示章节',
-        date,
-        type,
-        demoText: true,
-        text:
-          type === 'highlight'
-            ? excerpts[i % 12]
-            : `读到这里，想给自己留一点${['时间', '好奇', '安静', '空间'][i % 4]}。${excerpts[(i + 1) % 12]}`,
-        abstract: type === 'thought' ? excerpts[i % 12] : undefined,
-      })
+  const finishedOn: string[] = []
+  const preferenceStart = key === 'recent' ? `${currentYear}-01-01` : range.start
+  for (const [offset, sessions] of readingYears.entries()) {
+    for (const [day, id, start, minutes, progress, highlight, thought] of sessions) {
+      const date = `${firstYear + offset}-${day}`
+      if (date > today) break
+      const book = booksById.get(id)!
+      book.updatedAt = date
+      book.progress = progress
+      if (progress === 100 && !book.finished) {
+        book.finished = true
+        finishedOn.push(date)
+      }
+      const text = thought ?? highlight
+      if (text) {
+        notes.push({
+          id: `${id}-${date}-${start}`,
+          bookId: id,
+          title: book.title,
+          author: book.author,
+          date,
+          type: thought ? 'thought' : 'highlight',
+          text,
+          abstract: thought ? highlight : undefined,
+          demoText: true,
+        })
+      }
+
+      const seconds = minutes * 60
+      if (date >= preferenceStart && date <= range.end)
+        preferenceTimes.set(id, (preferenceTimes.get(id) ?? 0) + seconds)
+      if (date < range.start || date > range.end) continue
+      daily.set(date, (daily.get(date) ?? 0) + seconds)
+      bookTimes.set(id, (bookTimes.get(id) ?? 0) + seconds)
+      const month = date.slice(0, 7)
+      if (!monthlyTimes.has(month)) monthlyTimes.set(month, new Map())
+      const monthTimes = monthlyTimes.get(month)!
+      monthTimes.set(id, (monthTimes.get(id) ?? 0) + seconds)
+
+      // 时段图从早上 6 点开始，跨整点的阅读分到各自的小时。
+      const [hour, minute] = start.split(':').map(Number)
+      for (let elapsed = 0; elapsed < minutes; elapsed++) {
+        hourly[(hour + 18 + Math.floor((minute + elapsed) / 60)) % 24] += 60
+      }
     }
   }
-  const scoped = allDays.filter((d) => d.label >= range.start && d.label <= range.end)
+  const scoped: Datum[] = []
+  const end = Date.parse(range.end)
+  for (let stamp = Date.parse(range.start); stamp <= end; stamp += 86400000) {
+    const label = new Date(stamp).toISOString().slice(0, 10)
+    scoped.push({ label, value: daily.get(label) ?? 0 })
+  }
   const inRangeNotes = notes.filter((n) => n.date! >= range.start && n.date! <= range.end)
   books.forEach((book) => {
     book.seconds = bookTimes.get(book.id) ?? 0
@@ -114,17 +116,19 @@ export function createDemo(
   })
   const seconds = scoped.reduce((a, d) => a + d.value, 0)
   const readDays = scoped.filter((d) => d.value >= 60).length
-  const bucket = (date: string) =>
-    ['weekly', 'monthly', 'overall'].includes(key) ? range.label : date.slice(0, 7)
+  const singlePeriod = ['weekly', 'monthly', 'overall'].includes(key)
+  const bucket = (date: string) => (singlePeriod ? range.label : date.slice(0, 7))
   const monthly = group(scoped.map((d) => ({ label: bucket(d.label), value: d.value / 3600 })))
   const monthlyDays = group(
     scoped.map((d) => ({ label: bucket(d.label), value: d.value >= 60 ? 1 : 0 })),
   )
   const prefScope = preferenceScope(range)
-  const preferenceBooks = books.map((b) => ({
-    ...b,
-    seconds: preferenceTimes.get(b.id) ?? 0,
-  }))
+  const preferenceBooks = books
+    .filter((b) => preferenceTimes.has(b.id))
+    .map((b) => ({
+      ...b,
+      seconds: preferenceTimes.get(b.id) ?? 0,
+    }))
   const categoryHours = group(
     preferenceBooks.map((b) => ({ label: b.category, value: b.seconds / 3600 })),
   )
@@ -184,7 +188,7 @@ export function createDemo(
     monthly.map((d) => ({ label: d.label, value: (cumulative += d.value) })),
     '从所选周期的第一天开始累积。',
   )
-  set(7, [], '模拟阅读记录按完整周期汇总；读过、读完未提供，笔记仅指模拟文本条数。')
+  set(7, [], '读过按书去重，读完按首次读完日期统计。')
   modules[6].periods = monthly
     .map((month) => {
       const days = scoped.filter((day) => bucket(day.label) === month.label)
@@ -197,6 +201,14 @@ export function createDemo(
         seconds: days.reduce((sum, day) => sum + day.value, 0),
         readDays: days.filter((day) => day.value >= 60).length,
         stats: [
+          {
+            name: '读过',
+            text: `${singlePeriod ? bookTimes.size : (monthlyTimes.get(month.label)?.size ?? 0)} 本`,
+          },
+          {
+            name: '读完',
+            text: `${finishedOn.filter((date) => date >= start && date <= end).length} 本`,
+          },
           {
             name: '笔记',
             text: `${inRangeNotes.filter((note) => note.date! >= start && note.date! <= end).length} 条`,
@@ -373,8 +385,8 @@ export function createDemo(
     books,
     notes: inRangeNotes.reverse(),
     portrait: {
-      title: '把日常，读成自己的风景。',
-      text: `在这段时间里，你有 ${readDays} 天与书相伴。最长连续阅读 ${longestStreak(scoped)} 天，零散的片刻，渐渐成为生活里的习惯。`,
+      title: `${range.label}阅读记录`,
+      text: `读过 ${bookTimes.size} 本书，留下 ${inRangeNotes.length} 条笔记，最长连续阅读 ${longestStreak(scoped)} 天。`,
       evidence: [
         `${range.start} 至 ${range.end}`,
         `有效阅读 ${readDays} 天`,
@@ -386,12 +398,12 @@ export function createDemo(
     },
     coverage: { expected: notes.length, loaded: notes.length, failed: 0, complete: true },
     issues: [
-      `出版书目来自微信读书。阅读记录为模拟数据，笔记为原创演示文本。书架快照日期：${shanghaiDate(now)}。`,
+      `出版书目来自微信读书。阅读记录为模拟数据，笔记为原创演示文本。书架快照日期：${today}。`,
     ],
   }
   output.insights = buildInsights(output, {
     daily: scoped,
-    hourly: Array.from({ length: 24 }, (_, i) => (seconds * (i + 1)) / 300),
+    hourly,
     hourlyScope: `${range.start} — ${range.end} · 模拟时段`,
     bookTimes,
     monthlyBooks: Object.fromEntries(
@@ -401,7 +413,7 @@ export function createDemo(
           .filter(([, seconds]) => seconds >= 300)
           .sort((a, b) => b[1] - a[1])
           .slice(0, 10)
-          .map(([id, seconds]) => ({ title: books.find((b) => b.id === id)!.title, seconds })),
+          .map(([id, seconds]) => ({ title: booksById.get(id)!.title, seconds })),
       ]),
     ),
     loadedBooks: new Set(books.map((b) => b.id)),
