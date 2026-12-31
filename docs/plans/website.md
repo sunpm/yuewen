@@ -2,7 +2,7 @@
 
 ## 首次使用入口
 
-2026-12-31 · 个人自部署教程本地修订 `complete`。目标是让读者从空账户走到第一份已保存报告。依赖 Cloudflare 和 GitHub，另提供只用本机的方案。以[快速开始](../../site/src/content/docs/docs/index.md)选择入口，[部署指南](../../site/src/content/docs/docs/deploy.md)依次说明套餐、创建应用、保护正式地址、配置参数和登录验证，再进入[连接](../../site/src/content/docs/docs/connection.md)与[排错](../../site/src/content/docs/docs/troubleshooting.md)。已对照脚本和官方文档核对配置，在本地预览检查关键路径。待发布后使用独立环境核对按钮建库、Access 登录和首次采集。[本地记录](../../progress.md#个人自部署教程)
+2026-12-31 · 个人自部署教程修订与发布 `complete`。目标是让读者从空账户走到第一份已保存报告。依赖 Cloudflare 和 GitHub，另提供只用本机的方案。以[快速开始](../../site/src/content/docs/docs/index.md)选择入口，[部署指南](../../site/src/content/docs/docs/deploy.md)依次说明套餐、创建应用、保护正式地址、配置参数和登录验证，再进入[连接](../../site/src/content/docs/docs/connection.md)与[排错](../../site/src/content/docs/docs/troubleshooting.md)。已对照脚本和官方文档核对配置，在本地预览检查关键路径。正式域名已核对部署、连接、排错与更新入口。待使用独立环境核对按钮建库、Access 登录和首次采集。[本地记录](../../progress.md#个人自部署教程) · [线上验收](../../progress.md#guide-release)
 
 本地修订 `complete`。交互示例 /me/ 与静态年鉴 /sample/ 分开介绍。快速开始按试用、翻阅、已有实例、新部署分流，侧栏先部署再连接。更新时须构建 Astro 和 /me/ 两部分，详见[开发说明](../development.md)与[验收记录](../quality-log.md#guide-review)。
 

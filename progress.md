@@ -1,5 +1,13 @@
 # 进度日志
 
+<a id="guide-release"></a>
+
+## 会话：2026-12-31 · 个人自部署教程公开发布
+
+- 推送[教程提交](https://github.com/sunpm/yuewen/commit/047fcd7d796d647a906e3b329ddcf08b131f2242)，11 份文档通过格式与暂存差异检查。[Netlify 生产部署](https://app.netlify.com/projects/sunpm-read/deploys/6b360afaf5b653481b9d1188)显示 `main@047fcd7` 已上线。
+- 从[快速开始](https://read.sunpm.me/docs/)打开[部署教程](https://read.sunpm.me/docs/deploy/)和[连接指南](https://read.sunpm.me/docs/connection/)，核对默认网址、仓库配置示例和密钥名称。等待页面定位完成后，确认登录检查、部署按钮报错、更新已有实例及本机运行均跳至对应章节。同步官网专题与总计划。
+- 本次仅发布使用指南。未开通套餐、创建云资源、提交真实密钥或执行首次采集。
+
 <a id="个人自部署教程"></a>
 
 ## 会话：2026-12-31 · 个人自部署教程
