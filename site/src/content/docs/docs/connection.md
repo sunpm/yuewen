@@ -3,23 +3,37 @@ title: 连接微信读书
 description: 区分访问保护与读取授权，获取微信读书 API Key，确认首次采集并管理授权。
 ---
 
-Cloudflare Access 决定**谁能打开私有报告**。微信读书 API Key 决定**这个实例读取哪个账号**。无需创建阅纹账号，也没有让每位访问者各自填写 Key 的设置页。
+在自己的云端实例上，Access 决定谁能进入，微信读书 API Key 决定读取哪个账号。请只使用本人的授权，并先阅读[微信读书 API 使用许可及服务协议](https://weread.qq.com/policy?type=api_agreement)。只在电脑上运行的读者可以直接看[本机连接](#在本机连接)。
 
 ## 在 Cloudflare 实例配置
 
-先按[部署指南](/docs/deploy/#为自定义域名加访问保护)验证准入。无痕访问实例应先被 Access 拦截，通过后应能查看连接状态。若未登录便能读取私人报告，请停止配置并检查访问策略。
+先完成[登录前后的三项检查](/docs/deploy/#5-验证成功后再填-key)。如果未登录就能查看连接状态，先检查 Access，不要添加 Key。
 
-1. 用你想回顾的微信读书账号打开[微信读书官方授权页面](https://weread.qq.com/r/weread-skills)，按提示取得 API Key。如果你管理多个实例或微信读书账号，先确认当前选择的是哪一个。
-2. 在 Cloudflare 控制台打开对应 Worker，在 **Settings → Variables and Secrets** 中添加变量：类型选 **Secret**，名称填 `WEREAD_API_KEY`，值填刚取得的 Key。按控制台提示应用更改。如果在本机通过已绑定该实例的部署仓库操作，也可以运行下方命令，按交互提示输入 Key。
-3. 在通过 Access 验证的浏览器打开实例「连接设置」，点「重新检查」。建议在桌面端点「查看报告」，用「本月」或「本周」跑一次采集，确认确实读到了属于你的数据。
+1. 在自己的实例点「连接设置 → 获取微信读书读取授权」，或打开[微信读书官方授权页面](https://weread.qq.com/r/weread-skills)。登录要查看的微信读书账号，核对授权范围后复制 API Key。无需安装 Skill。
+2. 打开 [Cloudflare 控制台](https://dash.cloudflare.com/)，进入 **Workers 和 Pages → 你的 Worker → 设置（Settings）→ 变量和密钥（Variables and Secrets）**。点 **添加（Add）**。
+3. 按下表填写，点 **部署（Deploy）**。等待新版本生效。若已存在同名密钥，更新它即可。[Cloudflare 密钥说明](https://developers.cloudflare.com/workers/configuration/secrets/)
+
+| 字段                  | 填写内容                                          |
+| --------------------- | ------------------------------------------------- |
+| 类型（Type）          | `Secret`                                          |
+| 名称（Variable name） | `WEREAD_API_KEY`，全大写                          |
+| 值（Value）           | 只粘贴 Key 本身，不加引号、变量名或 `Bearer` 前缀 |
+
+:::caution[Key 放在哪里]
+云端实例的 Worker 会用这个 Key 向微信读书请求数据。不要把它写进 GitHub、`wrangler.jsonc`、构建变量或 `VITE_*`，也不要出现在截图、聊天或问题反馈中。
+:::
+
+若使用 Wrangler，在绑定了正确 Worker 和 D1 的仓库根目录运行下列命令，等终端提示后再粘贴 Key。控制台和命令行任选一种。
 
 ```sh
 pnpm exec wrangler secret put WEREAD_API_KEY
 ```
 
-:::caution[Key 只留在运行实例的服务端]
-不要把 Key 写进 Wrangler 的 `vars`、`VITE_*` 环境变量、Git、问题反馈、聊天或截图。排查连接只需报告页面状态和错误文字，不需要发送 Key。
-:::
+## 生成并保存第一份报告
+
+1. 用电脑打开自己的实例，进入「连接设置」，点「重新检查」。看到「已配置（尚未验证有效性）」后点「查看报告」。
+2. 选择近期读过书的「本月」或「本周」，点「开始采集」。等页面显示结果，再核对日期和阅读时长。成功读取你的记录才能确认授权有效。
+3. 想保留这次结果，在「阅读概览」展开「保存报告」。如需笔记正文，勾选「保存全部已采集的划线与想法正文」。点「确认保存 → 查看存档」，核对保存时间。以后从[历史报告](/docs/export/#回看历史报告)打开。
 
 ## 怎么看连接状态
 
@@ -30,10 +44,15 @@ pnpm exec wrangler secret put WEREAD_API_KEY
 | 连接检查失败             | 连实例 API 的检查没有成功。不是 Key 无效的直接证据。 | 确认使用受保护域名，重新通过 Access，再看[排查指南](/docs/troubleshooting/)。 |
 | 已配置，但采集时上游拒绝 | Key 可能失效、被撤销或不是目标账号的授权。           | 先在微信读书官方入口核对，再按需换 Key。                                      |
 
-## 更换、撤销与本机使用
+## 更换或撤销授权
 
 - **换 Key**：用同名 Secret 覆盖，再发起新采集。旧 Key 产生的当前报告不能再用新 Key 接着采；换 Key 不会自动删除历史快照。切换到另一个读者时，最好为其创建独立实例。
-- **撤销授权**：到微信读书端处理。只在 Worker 删除或替换 Secret，不等于撤销此前签发的授权，也不会撤回别人已经下载的文件。
-- **本机真实采集**：复制仓库根目录的 `.dev.vars.example` 为 `.dev.vars`，在这个被 Git 忽略的文件中设置 `WEREAD_API_KEY`，重启本地 Worker。先用 `/demo` 确认可打开示例，再从本机设置页采集。不要将本地开发服务暴露到公网。
+- **撤销授权**：在微信读书 App 的「设置 → 微信读书 Skill」重置 Key。只在 Worker 删除或替换 Secret，不等于撤销此前签发的授权，也不会撤回别人已经下载的文件。
 
-连接就绪：[生成和阅读报告](/docs/report/)。
+## 在本机连接
+
+先按[本机运行步骤](/docs/#只在本机运行完整示例)确认示例能打开，按 `Ctrl+C` 停止服务。
+
+1. 在仓库根目录复制 `.dev.vars.example`，将副本命名为 `.dev.vars`。确认文件名没有多出 `.txt`。
+2. 从[微信读书官方授权页面](https://weread.qq.com/r/weread-skills)获取 Key，把它填进副本中 `WEREAD_API_KEY=""` 的两枚引号之间。这个文件在本地以明文保存，只放在自己信任的电脑上，不要上传。
+3. 保存后运行 `pnpm dev:api`，打开[本机连接设置](http://127.0.0.1:8787/settings)，继续[生成第一份报告](#生成并保存第一份报告)。本地服务仅供本机使用，不要转发到公网。

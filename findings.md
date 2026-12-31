@@ -4,6 +4,8 @@
 
 ## 需求
 
+- 2026-12-31，个人报告保留每位读者独立部署。Cloudflare 支持[直接保护正式 workers.dev 地址](https://developers.cloudflare.com/changelog/post/2025-10-03-one-click-access-for-workers/)，自定义域名为可选项。Zero Trust [免费版开通](https://developers.cloudflare.com/cloudflare-one/setup/)仍需付款信息。网页教程与项目个人域名的部署目标分别维护。[指南专题](docs/plans/website.md#首次使用入口)
+
 - 2026-12-31，历史报告默认 H53，支持 H52 年鉴藏架，连接设置采用 S53。列表摘要可独立展示封面和容量，趋势与书目只取选中快照。按保存时的起止日期标记周、月，避免旧记录被误读为本周或本月。连接检查仅能确认授权配置存在。[体验专题](docs/plans/report-experience.md#archive-library)
 
 - 2026-12-31，深度报告用 R43 目录承载 R41 默认节律和 R42 双月对照，笔记用 N41 与 N43。分类时长以小时传入，直接相加会让示例的 88.05 落在舍入线下，已改为逐项还原整秒再合计。月榜、分类时长、当前书架及已读取笔记分别沿用各自范围。[体验专题](docs/plans/report-experience.md#deep-notebook)

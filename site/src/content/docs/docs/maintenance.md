@@ -16,7 +16,11 @@ description: 在保留原 Worker 和 D1 的前提下更新实例，检查访问�
 ## 更新已有实例
 
 1. **更新前留一份副本。** 重要报告先下载；需要保留实例数据，再单独备份 D1。核对部署仓库的 Worker 名、数据库 ID、`DB` 绑定和 Access 参数，不要让上游的示例值覆盖它们。
-2. 将要部署的版本同步到你自己的部署仓库。先检查变更中有没有新的 D1 迁移。用终端部署时，在仓库根目录运行：
+2. 把新版本同步到自己的部署仓库，先检查是否有新的 D1 迁移。保留原来的 `wrangler.jsonc` 实例参数，尤其是 `database_id`、`vars` 和域名设置。用默认网址时确保 `workers_dev` 没有被关闭。
+
+   **用按钮创建的实例**，在 Worker 的「设置 → 构建」确认连接的是自己的仓库，部署命令为 `pnpm run deploy`。将更新提交到生产分支，在「部署」里核对提交和迁移日志，成功后直接做第 3 步。
+
+   **用终端部署的实例**，在仓库根目录运行：
 
    ```sh
    pnpm install --frozen-lockfile
@@ -26,7 +30,7 @@ description: 在保留原 Worker 和 D1 的前提下更新实例，检查访问�
    pnpm run deploy
    ```
 
-   `pnpm run deploy` 先构建，再迁移远端 `DB`，成功后才部署 Worker；已有实例不要用首次部署的 `deploy:init`。使用 Workers Builds 时，也要确认部署命令是仓库的 `pnpm run deploy`，而不是跳过迁移的裸 `wrangler deploy`。
+   `pnpm run deploy` 先构建，再迁移远端 `DB`，成功后才部署 Worker；已有实例不要用首次部署的 `deploy:init`。
 
 3. 重新跑一遍本页的部署后检查。迁移失败时先确认目标数据库及报错，保存原库，不要清库重来。已成功的旧迁移不重写；代码版本回滚也不会自动撤销 D1 结构改动。
 

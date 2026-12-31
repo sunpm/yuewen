@@ -4,7 +4,9 @@
 
 ## 当前阶段
 
-PC 历史报告与连接设置本地实施 `complete`。用存档摘要和选中详情接入 H53 预览与 H52 年鉴藏架，S53 使用现有配置检查与清除接口。已用隔离本地 D1 验收视图切换、只读报告、删除确认和连接维护。[体验专题](docs/plans/report-experience.md#archive-library) · [本地验收](docs/quality-log.md#archive-library)。公开站指南发布 `complete`，私有实例部署 `in_progress`。下一步登录 Cloudflare 核实 Access 准入及私有域名，再部署 Worker。[发布核查](docs/quality-log.md#archive-library-release)
+个人自部署教程本地修订 `complete`。对照 Worker 和 D1 配置、Access 校验和 Cloudflare 文档，完成按钮部署、登录验证、密钥与首次报告路径，保留本机选项。[指南专题](docs/plans/website.md#首次使用入口) · [本地验收](progress.md#个人自部署教程)
+
+PC 历史报告与连接设置本地实施 `complete`。用存档摘要和选中详情接入 H53 预览与 H52 年鉴藏架，S53 使用现有配置检查与清除接口。已用隔离本地 D1 验收视图切换、只读报告、删除确认和连接维护。[体验专题](docs/plans/report-experience.md#archive-library) · [本地验收](docs/quality-log.md#archive-library)。公开站指南发布 `complete`，私有实例部署 `pending`。已核实 Zero Trust 需激活，尚未确认付款条款。[发布核查](docs/quality-log.md#archive-library-release)
 
 深度报告与阅读笔记本地实施 `complete`。已有模块接入章节索引、全年节律与双月对照，笔记支持按书翻阅和摘录墙。[体验专题](docs/plans/report-experience.md#deep-notebook) · [本地验收](docs/quality-log.md#deep-notebook)。公开站发布 `complete`。正式域名已复验全年节律、双月切换、同书链接和摘录墙筛选。[生产验收](docs/quality-log.md#deep-notebook-release) 之后的私有实例验证仍待可用环境。
 
@@ -30,7 +32,7 @@ PC 阅读复盘重构本地实施与示例验收 `complete`。年鉴、单书阅
 
 PC 示例选书、书架视图与详情弹窗实施和本地验收 `complete`。整行悬停、点击打开详情及同书笔记跳转均已复验。[示例选书](docs/plans/website.md#sample-book-selection) · [实测与截图](docs/quality-log.md#shelf-book-dialog)
 
-公开站与私有实例发布 `in_progress`。官网和 PC 示例从 `main` 发布，私有实例专用 D1 已应用 0001–0003。[发布进度](docs/plans/website.md#production-handoff)
+公开站发布 `complete`，私有实例发布 `pending`。官网和 PC 示例从 `main` 发布，私有实例专用 D1 已应用 0001–0003。[发布进度](docs/plans/website.md#production-handoff)
 
 历史阅读统计复用与示例选书：本地实施与两项重点验收 `complete`。同一完整往年的月统计及年度偏好请求由 13 次降为 0；临时任务到期后，PC 在 943 ms 显示历史，上游请求 0 次。官网与 PC 的 2025 年鉴均可从《长安的荔枝》回到同一条原创划线。[质量记录](docs/quality-log.md#reading-history-local) · [历史统计](docs/plans/reading-history.md) · [示例书目](docs/plans/website.md#sample-book-selection)
 
@@ -64,7 +66,7 @@ PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull
 
 PC 实例专项 `pending`。有可用的私有实例和已保存报告后，核对真实采集、部分覆盖、日历分钟数、同范围单书时长和历史详情。历史报告与设置尚需在私有实例验证真实授权、缺项存档和无正文快照。[本地覆盖范围](docs/quality-log.md#study)
 
-公开站正式域名已复验。私有站从 Zero Trust 订阅和本人邮箱准入接续，再远程构建、部署 Worker，核验匿名及本人访问。[发布方案](docs/plans/website.md#production-handoff)
+自部署指南待发布和独立账户验证。个人站待本人决定是否激活 Zero Trust，再接续邮箱准入、远程构建、部署与验收。[发布方案](docs/plans/website.md#production-handoff)
 
 历史统计剩余专项为真实授权来源与上海跨日、跨月、跨年采样。有可用样本时复验月末白天的日记录、月报和年末偏好能在周期结束后补采。[本地覆盖与剩余项](docs/plans/reading-history.md#本地验收结果)
 

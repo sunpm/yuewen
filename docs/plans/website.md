@@ -2,6 +2,8 @@
 
 ## 首次使用入口
 
+2026-12-31 · 个人自部署教程本地修订 `complete`。目标是让读者从空账户走到第一份已保存报告。依赖 Cloudflare 和 GitHub，另提供只用本机的方案。以[快速开始](../../site/src/content/docs/docs/index.md)选择入口，[部署指南](../../site/src/content/docs/docs/deploy.md)依次说明套餐、创建应用、保护正式地址、配置参数和登录验证，再进入[连接](../../site/src/content/docs/docs/connection.md)与[排错](../../site/src/content/docs/docs/troubleshooting.md)。已对照脚本和官方文档核对配置，在本地预览检查关键路径。待发布后使用独立环境核对按钮建库、Access 登录和首次采集。[本地记录](../../progress.md#个人自部署教程)
+
 本地修订 `complete`。交互示例 /me/ 与静态年鉴 /sample/ 分开介绍。快速开始按试用、翻阅、已有实例、新部署分流，侧栏先部署再连接。更新时须构建 Astro 和 /me/ 两部分，详见[开发说明](../development.md)与[验收记录](../quality-log.md#guide-review)。
 
 <a id="public-study"></a>
@@ -16,18 +18,18 @@
 
 ## 公开站与私有实例发布方案
 
-2026-12-31 · 公开站发布与验收 `complete`，私有实例 `in_progress`。[历史报告指南与私有部署核查](../quality-log.md#archive-library-release) · [深度报告与笔记发布](../quality-log.md#deep-notebook-release) · [书猫与书房发布](../quality-log.md#book-cat-release) · [首次发布](../quality-log.md#production-release-58)
+2026-12-31 · 公开站发布与验收 `complete`，私有实例 `pending`。[历史报告指南与私有部署核查](../quality-log.md#archive-library-release) · [深度报告与笔记发布](../quality-log.md#deep-notebook-release) · [书猫与书房发布](../quality-log.md#book-cat-release) · [首次发布](../quality-log.md#production-release-58)
 
-| 地址 | 用途 | 发布目标 |
-| --- | --- | --- |
-| `read.sunpm.me/` | 官网、`/docs/` 指南、`/sample/` 年鉴 | 现有 Netlify 项目，使用仓库根 `netlify.toml` |
-| `read.sunpm.me/me/` | 2025 年可交互 PC 示例 | 同一 Netlify 产物的 `me/`，旧 `/demo` 链接保留查询并跳转 |
-| `my-read.sunpm.me` | 个人 PC/H5、采集与存档 | 独立 Cloudflare Worker 和专用 D1；Access 仅允许当前 Cloudflare 账户的完整邮箱 |
+| 地址                | 用途                                 | 发布目标                                                                      |
+| ------------------- | ------------------------------------ | ----------------------------------------------------------------------------- |
+| `read.sunpm.me/`    | 官网、`/docs/` 指南、`/sample/` 年鉴 | 现有 Netlify 项目，使用仓库根 `netlify.toml`                                  |
+| `read.sunpm.me/me/` | 2025 年可交互 PC 示例                | 同一 Netlify 产物的 `me/`，旧 `/demo` 链接保留查询并跳转                      |
+| `my-read.sunpm.me`  | 个人 PC/H5、采集与存档               | 独立 Cloudflare Worker 和专用 D1；Access 仅允许当前 Cloudflare 账户的完整邮箱 |
 
 1. [PR #58](https://github.com/sunpm/yuewen/pull/58) 的预览提交为 `7f2f9cb`。首页进入 2025 PC 示例、书架打开同书划线及刷新保留选书均已验收。
 2. Netlify 已发布合并提交 `a2bb6d8`。正式域名已复验首页进入 2025 示例、书架打开《长安的荔枝》划线、刷新保留筛选、年鉴与指南。搜索索引、旧链接和 404 的 HTTP 响应也已核对。
 3. 已复用专用 D1 `my-read`，迁移 0001–0003 已全部入账。后续通过 `pnpm exec wrangler d1 info my-read` 取得实际绑定 ID。
-4. Zero Trust 的 Access 应用页要求有效套餐。先核实当前团队的订阅，再为整个 `my-read.sunpm.me` 创建自托管应用。Allow 只匹配本人完整邮箱。将团队 issuer 与该应用 AUD 填入生产 Worker 配置，关闭 workers.dev 和预览地址。个人配置留在部署环境。
+4. 已登录控制台，当前团队的 Access 应用页要求激活套餐。免费版结账页需要接受条款和超额扣费授权，尚未提交。待本人完成激活，再为整个 `my-read.sunpm.me` 创建自托管应用。Allow 只匹配本人完整邮箱。将团队 issuer 与该应用 AUD 填入生产 Worker 配置，关闭 workers.dev 和预览地址。个人配置留在部署环境。
 5. 私有部署使用根路径 PC/H5 产物 `dist/`、`server/worker.ts` 与专用 D1。优先在 Cloudflare 远程构建；若获准为发布本地构建，再运行仓库的 `pnpm build`。用生产配置部署 Worker，将自定义域绑定到该 Worker。微信读书授权通过 Worker Secret 设置。
 6. 匿名访问私有域名应进入 Access 验证。本人通过后检查 `/api/health`、PC 与 H5，再用本月范围确认读取、重开历史和保存。生产真实采集只在有可用授权后验收。
 

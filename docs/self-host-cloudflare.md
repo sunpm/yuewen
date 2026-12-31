@@ -8,23 +8,19 @@
 
 生产 `server/worker.ts` 不存在本地绕过。私有 `/api/*`（除 `/api/health`、`/api/demo`）验证 Access JWT 的 RS256 签名、固定团队 issuer、应用 audience、期限与必要声明；不信任客户端提供的邮箱头或 Host。验证失败时不读取 D1，不使用上游 Secret。写请求要求同源 Origin。私有响应 `Cache-Control: no-store`，Worker 不记录正文或凭据。
 
-公开前端和模拟示例可公开；建议 Access 覆盖整个自定义域名，使边缘身份过期后重新打开页面即可恢复准入。浏览器已经下载的报告不能被远程撤回。Access 配置错误时应用会失败关闭。Workers 默认地址或预览地址也会经过 JWT 校验，不能用来绕过私有 API。
+公开前端和模拟示例可公开；建议 Access 覆盖实例正式地址的所有路径，使边缘身份过期后重新打开页面即可恢复准入。浏览器已经下载的报告不能被远程撤回。Access 配置错误时应用会失败关闭。Workers 默认地址或预览地址也会经过 JWT 校验，不能用来绕过私有 API。
 
 ## 按钮部署新实例
 
-1. 确认来源仓库已经包含本次代码，再点击 README 的 Deploy to Cloudflare。平台复制仓库到你的账户。
-2. 选择新的 Worker 和新的 D1 名称，不复用旧系统资源。平台按 `wrangler.jsonc` 自动提供 D1 绑定；接受构建命令 `pnpm build` 和部署命令 `pnpm run deploy`（含迁移）。自动迁移按绑定名 `DB` 执行。
-3. 首次可保持 `ACCESS_TEAM_DOMAIN`、`ACCESS_AUD` 和 `WEREAD_API_KEY` 为空。此时只有示例/健康检查可用，私有 API 拒绝。
-4. 在 Cloudflare Zero Trust 创建 Self-hosted Access 应用，覆盖此实例自定义域名；Allow 策略只允许自己或明确的可信人员。复制应用 AUD Tag 与团队地址。
-5. 将 `ACCESS_TEAM_DOMAIN` 设置为 `https://你的团队.cloudflareaccess.com`（无结尾斜杠），`ACCESS_AUD` 设置为该应用 AUD；在仓库 Wrangler 配置中维护，避免下次部署覆盖控制台值。它们不是上游 Key。
-6. 保存配置并重新部署。无痕窗口访问自定义域名应先被 Access 拦截。通过验证后，打开 `/api/connections` 确认能读取状态。确认准入范围后，通过 Worker Settings 的 Secret，或 `pnpm exec wrangler secret put WEREAD_API_KEY` 添加微信读书读取授权。不要写入 `vars`、Vite 环境变量、Git、Issue 或截图。
-7. 通过 Access 打开域名，在连接设置确认授权已配置，再进入阅读概览采集；状态“已配置”并不代表 Key 已向上游验证，实际错误由采集反馈。
+[浏览器部署教程](../site/src/content/docs/docs/deploy.md)列出套餐开通、仓库复制、D1 绑定、访问保护和登录验证步骤。开通 Zero Trust 免费版仍需付款信息。可让 Access 保护正式 `workers.dev` 地址，也可绑定自己的子域名。首次建议只允许自己的完整邮箱。
 
-平台按钮创建资源/真正部署与真实 Access 域名联调未在本次工作中执行。按钮部署依赖平台先自动提供资源，流程依据 [Cloudflare 官方按钮说明](https://developers.cloudflare.com/workers/platform/deploy-buttons/)。
+- [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/sunpm/yuewen) 从源仓库创建自己的部署仓库。保留绑定名 `DB`、根目录构建命令 `pnpm build` 和部署命令 `pnpm run deploy`。脚本通过绑定名迁移，核对生成的 `database_id` 与实际 D1 相符。[按钮配置文档](https://developers.cloudflare.com/workers/platform/deploy-buttons/)
+- 在自己的 `wrangler.jsonc` 填写 `ACCESS_TEAM_DOMAIN` 和 `ACCESS_AUD`。前者是带 `https://`、不带尾斜杠的团队域名，后者是保护正式地址的 Access 应用 AUD。保留默认签名算法 RS256。仅使用默认地址时不可关闭 `workers_dev`。不需要版本预览时设置 `preview_urls: false`。
+- 确认未登录请求被拦截，登录后 `/api/connections` 返回状态、`/archives` 可读取 D1，再按[连接指南](../site/src/content/docs/docs/connection.md)将 `WEREAD_API_KEY` 存为 Worker Secret。仅在本人授权范围内使用，并遵守[微信读书 API 协议](https://weread.qq.com/policy?type=api_agreement)。
 
 ## Wrangler 命令行首次部署
 
-以下命令会操作你选择的 Cloudflare 账户；本次实现未执行它们。先核对当前账户及新资源名称。
+命令行部署与按钮部署二选一。先在仓库根目录确认 Worker 和 D1 名称可用于新实例。登录后核对账户，再运行初始化命令。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -33,7 +29,7 @@ pnpm exec wrangler whoami
 pnpm run deploy:init
 ```
 
-`deploy:init` 先构建，运行 `wrangler deploy` 自动创建/绑定缺失 D1，再立即对 `DB` 应用迁移。首次初始化完成前私有 API 因 Access 未配置而拒绝；不要预先开放准入。保留 Wrangler 写回的数据库 ID，后续更新不得删除它。随后按上面第 4–7 步配置 Access、运行 `pnpm run deploy` 使变量生效，验证通过后再设置 Secret。
+`deploy:init` 先构建，运行 `wrangler deploy` 自动创建/绑定缺失 D1，再立即对 `DB` 应用迁移。首次初始化完成前私有 API 因 Access 未配置而拒绝；不要预先开放准入。保留 Wrangler 写回的数据库 ID，后续更新不得删除它。随后按[浏览器部署教程的访问保护步骤](../site/src/content/docs/docs/deploy.md#3-只允许自己访问)配置 Access、运行 `pnpm run deploy` 使变量生效，验证通过后再设置 Secret。
 
 首次初始化的网络失败可能已创建资源：先检查 Wrangler 配置与该实例 D1，不要反复创建新库。若代码已部署而迁移未完成，可运行 `pnpm run deploy:prepare` 补迁移；不要用清库重试。
 
