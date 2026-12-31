@@ -1,5 +1,13 @@
 # 开发验证记录
 
+<a id="archive-library-release"></a>
+
+## 2026-12-31 · 历史报告指南发布与私有部署核查
+
+- [应用提交](https://github.com/sunpm/yuewen/commit/4c1cca963dc630bf3dec81d0257f645ba5b06610)发布前通过 React 类型、PC Biome、数据测试 10 项、设计和指南格式及暂存区差异检查。推送后远端主分支与应用提交一致。[Netlify 生产部署](https://app.netlify.com/projects/sunpm-read/deploys/6b3604c211c79b869677afb0)显示已发布该版本。
+- [正式存档指南](https://read.sunpm.me/docs/export/)显示「回看历史报告」和「年鉴藏架」操作说明。[公开 PC 示例](https://read.sunpm.me/me/?range=2025)显示 2025 阅读年鉴、88.1 小时、118 天。公开示例不提供实例专用的历史与设置路由。
+- 私有域名 HTTPS 连接失败，DNS 查询返回 NXDOMAIN。Wrangler 确认专用 D1 存在，目标 Worker 查询返回 10007。当前令牌未列出 Access 应用，订阅和组织查询返回 10000，控制台要求登录。尚未确认套餐及准入，未部署私有 Worker，未修改域名、Secret 或数据库，无法在线验收历史和设置页。
+
 <a id="archive-library"></a>
 
 ## 2026-12-31 · 历史报告与连接设置

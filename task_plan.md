@@ -4,7 +4,7 @@
 
 ## 当前阶段
 
-PC 历史报告与连接设置本地实施 `complete`。用存档摘要和选中详情接入 H53 预览与 H52 年鉴藏架，S53 使用现有配置检查与清除接口。已用隔离本地 D1 验收视图切换、只读报告、删除确认和连接维护。[体验专题](docs/plans/report-experience.md#archive-library) · [本地验收](docs/quality-log.md#archive-library)
+PC 历史报告与连接设置本地实施 `complete`。用存档摘要和选中详情接入 H53 预览与 H52 年鉴藏架，S53 使用现有配置检查与清除接口。已用隔离本地 D1 验收视图切换、只读报告、删除确认和连接维护。[体验专题](docs/plans/report-experience.md#archive-library) · [本地验收](docs/quality-log.md#archive-library)。公开站指南发布 `complete`，私有实例部署 `in_progress`。下一步登录 Cloudflare 核实 Access 准入及私有域名，再部署 Worker。[发布核查](docs/quality-log.md#archive-library-release)
 
 深度报告与阅读笔记本地实施 `complete`。已有模块接入章节索引、全年节律与双月对照，笔记支持按书翻阅和摘录墙。[体验专题](docs/plans/report-experience.md#deep-notebook) · [本地验收](docs/quality-log.md#deep-notebook)。公开站发布 `complete`。正式域名已复验全年节律、双月切换、同书链接和摘录墙筛选。[生产验收](docs/quality-log.md#deep-notebook-release) 之后的私有实例验证仍待可用环境。
 
