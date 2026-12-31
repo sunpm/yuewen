@@ -6,7 +6,7 @@ const systemDark = matchMedia('(prefers-color-scheme: dark)')
 let mode = 'A'
 let selected = 11
 let metric = 'seconds'
-let report = samples[year.value]
+let report = window.overviewSamples[year.value]
 
 function paintTheme() {
   const dark = theme.value === 'auto' ? systemDark.matches : theme.value === 'dark'
@@ -41,19 +41,19 @@ function bookRow(entries) {
 function passage(note) {
   const book = report.books.find((item) => item.id === note.bookId)
   const linkLabel = mode === 'B' ? '查看这本书的笔记' : `《${book.title}》 · ${book.author}`
-  return `<figure><figcaption>${note.date}　${note.type === 'highlight' ? '划线' : '想法'}</figcaption>
+  return `<figure><figcaption>${note.date}\u3000${note.type === 'highlight' ? '划线' : '想法'}</figcaption>
     <blockquote>${note.text}</blockquote>
     <a target="_blank" href="${destination('notes')}&book=${note.bookId}">${linkLabel}</a></figure>`
 }
 function comparison() {
   const change = report.change
-  return `<button class="change" data-month="${Number(change.month.slice(-2)) - 1}">最近两个完整月　${change.context}<strong>${change.result}</strong></button>`
+  return `<button class="change" data-month="${Number(change.month.slice(-2)) - 1}">最近两个完整月\u3000${change.context}<strong>${change.result}</strong></button>`
 }
 function totals() {
   return `<div class="totals"><span>阅读与收听 <b>${hours(report.summary.seconds)}</b> 小时</span><span>有效阅读 <b>${report.summary.readDays}</b> 天</span></div>`
 }
 function source() {
-  return `<p class="source">${year.value}-01-01 — ${year.value}-12-31　模拟示例 · 笔记为原创演示文本，非书中原文</p>`
+  return `<p class="source">${year.value}-01-01 — ${year.value}-12-31\u3000模拟示例 · 笔记为原创演示文本，非书中原文</p>`
 }
 function recent() {
   const books = report.books
@@ -71,7 +71,7 @@ function details() {
 function yearbook(month, notes) {
   return `<div class="mast"><div><h1>${year.value} 阅读年鉴</h1>${source()}</div>${totals()}</div>
     <section class="rhythm">
-    <div class="line"><h2>每日阅读时长</h2><small>每条竖线代表一天（0–120 分钟）　数字为月合计（小时）</small></div>
+    <div class="line"><h2>每日阅读时长</h2><small>每条竖线代表一天（0–120 分钟）\u3000数字为月合计（小时）</small></div>
     <div class="plot">${report.months
       .map(
         (
@@ -101,7 +101,7 @@ function archive(month, notes) {
       .reverse()
       .join('')}</div>
     ${details()}</aside>
-    <article><div class="line"><h2>${monthLabel(selected)}</h2><span>${month.days} 个阅读日　${monthLink(month)}</span></div>
+    <article><div class="line"><h2>${monthLabel(selected)}</h2><span>${month.days} 个阅读日\u3000${monthLink(month)}</span></div>
     ${source()}
     <div class="folio"><button data-book="${index}" aria-label="${book.title}">${cover(book)}</button><div><h3>${book.title}</h3><p>${book.author}</p>${passage(note)}</div></div>
     <div class="line"><h2>当月阅读时长排行</h2></div>
@@ -124,7 +124,7 @@ function tool(month, notes) {
     ${passage(notes[0])}</article></div>`
 }
 function render() {
-  report = samples[year.value]
+  report = window.overviewSamples[year.value]
   const month = report.months[selected]
   main.className = 'wrap ' + mode
   main.innerHTML =

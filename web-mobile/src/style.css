@@ -1,31 +1,31 @@
 :root {
-  --paper: #f5efe3;
-  --ink: #4f5b2a;
-  --brand: #4f5b2a;
-  --accent: #b8892d;
-  --line: #d8c9a8;
-  --surface: #faf6ed;
-  --muted: #687048;
-  font-family: var(--font-reading);
+  --paper: #faf9f6;
+  --ink: #1b2334;
+  --brand: #274780;
+  --accent: #a34029;
+  --line: #d6d9df;
+  --surface: #ffffff;
+  --muted: #546076;
+  font-family: system-ui, 'PingFang SC', sans-serif;
   color: var(--ink);
   background: var(--paper);
   color-scheme: light;
   font-synthesis: none;
 }
 :root.dark {
-  --paper: #111213;
-  --ink: #e4e7da;
-  --brand: #b8c58a;
-  --accent: #c4aa73;
-  --line: #383b3d;
-  --surface: #1c1e20;
-  --muted: #a9adae;
-  --van-overlay-background: #111213cc;
+  --paper: #131923;
+  --ink: #eaf0fc;
+  --brand: #aecaff;
+  --accent: #ffa38a;
+  --line: #38455b;
+  --surface: #1e2737;
+  --muted: #b4c1d6;
+  --van-overlay-background: #131923cc;
   color-scheme: dark;
 }
 :root:root {
   --van-primary-color: var(--brand);
-  --van-base-font: var(--font-reading);
+  --van-base-font: system-ui, 'PingFang SC', sans-serif;
   --van-text-color: var(--ink);
   --van-text-color-2: var(--muted);
   --van-text-color-3: var(--muted);
@@ -104,7 +104,7 @@ p {
 h1,
 h2,
 blockquote {
-  font-family: var(--font-reading);
+  font-family: system-ui, 'PingFang SC', sans-serif;
 }
 h1 {
   font-size: 28px;
@@ -133,7 +133,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-reading);
+  font-family: system-ui, 'PingFang SC', sans-serif;
   font-size: 23px;
   font-weight: 500;
   line-height: 1;
@@ -159,6 +159,7 @@ h2 {
   width: 44px;
   height: 44px;
   padding: 0;
+  font-size: 20px;
 }
 .eyebrow {
   font-size: 12px;
@@ -203,7 +204,7 @@ h2 {
   border-radius: 2px 7px 7px 2px;
   box-shadow: 0 17px 30px #26301c24;
   padding: 23px 17px;
-  font-family: var(--font-reading);
+  font-family: system-ui, 'PingFang SC', sans-serif;
   border-left: 5px solid #ffffff25;
 }
 .art-book > span {
@@ -219,13 +220,13 @@ h2 {
   letter-spacing: 1px;
 }
 .art-book-back {
-  background: #b8892d;
-  color: #f5efe3;
+  background: #a34029;
+  color: #faf9f6;
   transform: rotate(-13deg);
 }
 .art-book-front {
-  background: #4f5b2a;
-  color: #f5efe3;
+  background: #274780;
+  color: #faf9f6;
   left: calc(50% - 10px);
   top: 14px;
   transform: rotate(8deg);
@@ -236,7 +237,7 @@ h2 {
   height: 90px;
   right: 3px;
   top: 44px;
-  border: 1px solid #d8c9a866;
+  border: 1px solid #d6d9df66;
   border-radius: 50%;
   transform: rotate(-25deg);
 }
@@ -338,21 +339,18 @@ h2 {
 }
 .mobile-stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 0 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--surface);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 20px;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
 }
 .mobile-stats > div {
-  padding: 18px;
+  padding: 14px 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-.mobile-stats > div:nth-child(odd) {
-  border-right: 1px solid var(--line);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  gap: 4px;
 }
 .mobile-stats > div:nth-child(-n + 2) {
   border-bottom: 1px solid var(--line);
@@ -362,14 +360,14 @@ h2 {
   color: var(--muted);
 }
 .mobile-stats strong {
-  font-family: var(--font-reading);
-  font-size: 31px;
-  font-weight: 400;
+  font-family: system-ui, 'PingFang SC', sans-serif;
+  font-size: clamp(23px, 7vw, 30px);
+  font-weight: 500;
   letter-spacing: -1px;
   color: var(--brand);
 }
 .mobile-stats small {
-  font-family: var(--font-reading);
+  font-family: system-ui, 'PingFang SC', sans-serif;
   font-size: 12px;
   margin-left: 7px;
 }
@@ -381,7 +379,7 @@ h2 {
   border-radius: 12px;
 }
 :root.dark .mobile-portrait {
-  background: #272a2d;
+  background: var(--surface);
   color: var(--ink);
 }
 :root.dark .mobile-portrait h2 {
@@ -412,11 +410,9 @@ h2 {
   font-size: 12px;
 }
 .mobile-module {
-  margin: 18px 16px;
-  padding: 21px 16px 8px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  margin: 24px 20px;
+  padding: 16px 0 8px;
+  border-top: 1px solid var(--line);
 }
 .mobile-module > header h3 {
   font-size: 20px;
@@ -550,7 +546,7 @@ h2 {
   margin: 10px 0 4px;
   font-weight: 500;
 }
-.mobile-book > span,
+.mobile-book > span:not(.imported-badge),
 .mobile-book > small {
   font-size: 12px;
   line-height: 1.8;
@@ -582,8 +578,8 @@ h2 {
 .mobile-cover {
   width: 100%;
   aspect-ratio: 2 / 3;
-  background: #4f5b2a;
-  color: #f5efe3;
+  background: #274780;
+  color: #faf9f6;
   border-radius: 2px 4px 4px 2px;
   border-left: 3px solid #ffffff30;
   padding: 12px 10px;
@@ -602,11 +598,11 @@ h2 {
 }
 .mobile-cover > small {
   font-size: 5px;
-  opacity: 0.8;
+  opacity: 0.95;
   letter-spacing: 1px;
 }
 .mobile-cover > strong {
-  font-family: var(--font-reading);
+  font-family: system-ui, 'PingFang SC', sans-serif;
   font-size: 17px;
   line-height: 1.5;
   margin-top: 13px;
@@ -618,11 +614,11 @@ h2 {
   position: relative;
 }
 .cover-tone-1 {
-  background: #b8892d;
+  background: #a34029;
 }
 .cover-tone-2 {
-  background: #d8c9a8;
-  color: #4f5b2a;
+  background: #d6d9df;
+  color: #274780;
 }
 .cover-tone-3 {
   background: #4b4038;
@@ -661,13 +657,14 @@ h2 {
   margin: -8px -7px 8px 0;
 }
 .mobile-note > p {
-  font-family: var(--font-reading);
+  font-family: system-ui, 'PingFang SC', sans-serif;
   font-size: 17px;
   line-height: 1.9;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 .mobile-note > footer {
+  overflow-wrap: anywhere;
   font-size: 12px;
   color: var(--muted);
   line-height: 1.9;
@@ -864,5 +861,26 @@ h2 {
 
 .dark .mobile-sheet,
 .dark .van-action-sheet {
-  background: #272a2d;
+  background: var(--surface);
+}
+
+.mobile-brand,
+.mobile-home h1,
+.mobile-reading :is(h1, h2, blockquote),
+.mobile-sheet h2,
+.mobile-module > header h3 {
+  font-family: var(--font-reading);
+}
+.mobile-sheet h2,
+.mobile-book,
+.mobile-reading blockquote {
+  overflow-wrap: anywhere;
+}
+.reading-actions .van-button {
+  min-height: 40px;
+}
+
+/* Keep editable text readable when the software keyboard opens. */
+#app .van-field__control {
+  font-size: max(16px, 1rem);
 }

@@ -45,8 +45,8 @@ const destination = (view: string) =>
         <img
           :src="`/brand/logo-mark-${dark ? 'dark' : 'light'}.svg`"
           alt=""
-          width="29"
-          height="24"
+          width="26"
+          height="26"
         />
         <span>阅纹</span>
       </RouterLink>
@@ -56,7 +56,19 @@ const destination = (view: string) =>
         :aria-label="`选择主题，当前${themes.find((t) => t.value === preference)?.name}`"
         @click="themeOpen = true"
       >
-        <span aria-hidden="true">{{ dark ? '☀' : '◐' }}</span>
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" />
+        </svg>
       </button>
     </header>
     <van-action-sheet

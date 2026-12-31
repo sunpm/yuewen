@@ -25,17 +25,17 @@
 
 :root {
   scroll-padding-top: 96px;
-  --background: #fffef9;
-  --day-line: #6d8977;
-  --foreground: #252d29;
-  --primary: #285c49;
+  --background: #faf9f6;
+  --day-line: #597ab1;
+  --foreground: #1b2334;
+  --primary: #274780;
   --primary-foreground: #ffffff;
-  --brass: #82622f;
-  --border: #cbd2c8;
-  --control-border: #7d897e;
-  --surface: #fffef9;
-  --muted: #e1ebe2;
-  --muted-foreground: #516158;
+  --brass: #a34029;
+  --border: #d6d9df;
+  --control-border: #788395;
+  --surface: #ffffff;
+  --muted: #e7edf8;
+  --muted-foreground: #546076;
   --destructive: #a53228;
   --backdrop: rgb(20 26 23 / 42%);
   --elevation: 0 14px 32px -18px rgb(37 45 41 / 22%), 0 4px 10px -4px rgb(37 45 41 / 8%);
@@ -46,7 +46,7 @@
   color: var(--foreground);
   background: var(--background);
   caret-color: var(--primary);
-  font-family: var(--font-reading);
+  font-family: system-ui, "PingFang SC", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   scrollbar-width: thin;
@@ -54,17 +54,17 @@
 }
 
 :root.dark {
-  --background: #141a17;
-  --day-line: #7f9e89;
-  --foreground: #e7ece8;
-  --primary: #99c9af;
-  --primary-foreground: #141a17;
-  --brass: #dec087;
-  --border: #46574b;
-  --control-border: #859a8a;
-  --surface: #242f28;
-  --muted: #304437;
-  --muted-foreground: #b7c6bb;
+  --background: #131923;
+  --day-line: #89abe1;
+  --foreground: #eaf0fc;
+  --primary: #aecaff;
+  --primary-foreground: #131923;
+  --brass: #ffa38a;
+  --border: #38455b;
+  --control-border: #8998b2;
+  --surface: #1e2737;
+  --muted: #263752;
+  --muted-foreground: #b4c1d6;
   --destructive: #f39a8e;
   --backdrop: rgb(0 0 0 / 56%);
   --elevation: 0 18px 36px -18px rgb(0 0 0 / 60%), 0 4px 12px -4px rgb(0 0 0 / 40%);
@@ -119,6 +119,25 @@ main:focus {
   background: var(--primary);
 }
 
+/* 标题与引文使用文楷，控件与数字沿用系统字体。 */
+.brand,
+.welcome h2,
+.page-title,
+.section-heading h2,
+.panel-heading h2,
+.book-copy :is(h2, h3),
+.book-dialog h2,
+blockquote,
+.empty-state h1 {
+  font-family: var(--font-reading);
+}
+.book-copy,
+.note-meta,
+.book-dialog-title,
+.page-title {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
 .skip-link {
   position: fixed;
   top: -100px;
@@ -437,7 +456,7 @@ main:focus {
 .welcome-atlas {
   display: grid;
   gap: 26px;
-  border-block: 1px solid var(--primary);
+  border-block: 1px solid var(--border);
   padding: 24px 0;
 }
 .atlas-ledger,
@@ -501,6 +520,15 @@ main:focus {
   grid-template-columns: 34% 1fr;
   align-items: center;
   gap: 14px;
+}
+.atlas-mini-cover span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 7 / 10;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font: 500 32px var(--font-reading);
+  box-shadow: inset 5px 0 0 rgb(0 0 0 / 14%);
 }
 .atlas-mini-cover img {
   width: 100%;
@@ -734,13 +762,29 @@ summary {
 .reading-totals {
   display: flex;
   align-items: baseline;
-  gap: 12px 36px;
+  gap: 12px 48px;
   flex-wrap: wrap;
-  padding: 4px 0 22px;
+  padding: 8px 0 28px;
   color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
 }
+.reading-totals > span {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 14px;
+}
+.reading-totals > :where(span) > span {
+  grid-column: 1 / -1;
+}
+
+.reading-totals small {
+  align-self: end;
+  padding-bottom: 5px;
+}
 .reading-totals strong {
+  letter-spacing: -0.045em;
   font-weight: 500;
   color: var(--primary);
   font-size: clamp(36px, 4vw, 56px);
@@ -770,22 +814,36 @@ summary {
 }
 .month-strip {
   display: grid;
+  font-variant-numeric: tabular-nums;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 6px;
+  gap: 14px 6px;
 }
 .month-strip button {
+  border-top: 2px solid transparent;
   padding: 6px 3px;
   color: var(--muted-foreground);
-  font-size: 14px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   transition: background-color 150ms;
+}
+/* Repeat the year at each row boundary, including rolling ranges. */
+.month-year {
+  @apply sr-only;
+}
+.month-year,
+.year-start {
+  font-weight: 600;
+  color: var(--primary);
+}
+.month-strip > button:nth-child(12n + 1) > span > .month-year {
+  @apply not-sr-only;
 }
 .month-strip strong {
   font-weight: 500;
   font-size: 18px;
 }
 .day-bars {
-  height: 110px;
+  height: 88px;
   display: flex;
   border-bottom: 1px solid var(--border);
   margin: 8px 0;
@@ -813,7 +871,13 @@ summary {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
-.month-strip :where([aria-pressed="true"]) i,
+.month-strip [aria-pressed="true"] {
+  border-color: var(--brass);
+}
+.month-strip :where([aria-pressed="true"]) i {
+  background: var(--brass);
+}
+
 .day-bars :where(span:hover) i {
   background: var(--primary);
 }
@@ -840,9 +904,9 @@ summary {
 .reading-spread {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 6%;
-  padding: 20px 0 12px;
-  border-block: 1px solid var(--primary);
+  gap: 5%;
+  padding: 28px 0 16px;
+  border-block: 1px solid var(--border);
   margin-top: 8px;
 }
 .reading-spread > :only-child {
@@ -1004,10 +1068,24 @@ summary {
   background: var(--muted);
   display: grid;
   place-content: center;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   overflow: hidden;
   overflow-wrap: anywhere;
   color: var(--primary);
+}
+.book-grid:not(.book-list) .book-cover:not(:has(img)) {
+  border-inline-start: 4px solid var(--primary);
+  text-align: center;
+  font-family: var(--font-reading);
+  padding-block: 10px;
+  align-content: center;
+  grid-template-rows: minmax(0, auto) auto;
+}
+.book-grid:not(.book-list) .book-item:nth-child(3n + 2) .book-cover:not(:has(img)) {
+  color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 10%, var(--background));
+  border-color: currentColor;
 }
 .book-cover:has(img) {
   display: block;
@@ -1020,11 +1098,19 @@ summary {
   object-position: left bottom;
 }
 .book-cover strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
   padding: 0 12px;
   font-weight: 500;
   line-height: 1.6;
 }
 .book-cover span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  min-width: 0;
   font-size: 14px;
   padding-inline: 12px;
 }
@@ -1589,7 +1675,7 @@ summary {
 .note-reading:has(.note-book) {
   display: grid;
   grid-template-columns: minmax(168px, 22%) minmax(0, 48rem);
-  gap: 6%;
+  gap: 5%;
   align-items: start;
 }
 .note-book {
@@ -1609,7 +1695,7 @@ summary {
   margin-top: 6px;
 }
 .note-list {
-  max-width: 48rem;
+  max-width: 46rem;
 }
 
 .note-item {
@@ -1657,8 +1743,8 @@ summary {
 }
 
 .note-item blockquote {
-  font-size: 19px;
-  line-height: 1.9;
+  font-size: 20px;
+  line-height: 1.85;
   white-space: pre-wrap;
   margin-block: 14px;
   overflow-wrap: anywhere;
@@ -1919,6 +2005,16 @@ summary {
 }
 
 /* 响应式断点 */
+@media (min-width: 961px) {
+  .note-list {
+    margin-inline: auto;
+  }
+  .reading-spread > :nth-child(2) {
+    border-inline-start: 1px solid var(--border);
+    padding-inline-start: 8%;
+  }
+}
+
 @media (max-width: 1100px) {
   .site-header-inner {
     gap: 24px;
@@ -1937,10 +2033,10 @@ summary {
     padding-block: 24px 40px;
   }
   .month-strip {
-    gap: 2px;
+    column-gap: 2px;
   }
   .month-strip button {
-    font-size: 14px;
+    font-size: 13px;
     padding-inline: 1px;
   }
   .reading-spread {
@@ -1952,6 +2048,9 @@ summary {
 }
 
 @media (max-width: 960px) {
+  .month-strip > button:nth-child(6n + 1) > span > .month-year {
+    @apply not-sr-only;
+  }
   .month-strip {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
@@ -1997,6 +2096,23 @@ summary {
 @media (max-width: 760px) {
   .note-reading:has(.note-book) {
     display: block;
+  }
+  .note-book .book-cover span {
+    display: none;
+  }
+  .note-book .book-cover :where(strong) {
+    padding-inline: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+  .insight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    overflow-wrap: anywhere;
   }
   .note-book {
     position: static;
@@ -2115,18 +2231,58 @@ summary {
   }
 }
 
+@media (min-width: 961px) and (max-width: 1040px) {
+  .month-strip button {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header-inner {
+    gap: 4px;
+    padding-block: 6px;
+  }
+  .nav-link {
+    padding-inline: 2px;
+    flex: 1;
+  }
+  .nav-link::after {
+    inset-inline: 4px;
+  }
+  .utility-link {
+    padding-inline: 2px;
+  }
+  .header-actions,
+  .utility-nav {
+    gap: 0;
+  }
+  .header-actions {
+    justify-content: space-between;
+  }
+  .theme-switcher {
+    padding-left: 0;
+  }
+}
+
 @media (max-width: 420px) {
   .book-grid:not(.book-list) {
-    grid-template-columns: minmax(0, 1fr);
+    gap: 20px 12px;
   }
-  .book-cover {
-    max-width: 150px;
+  .book-grid .book-copy :is(h2, h3) {
+    font-size: 16px;
   }
 }
 
 @media (max-width: 540px) {
+  .reading-totals small {
+    width: 100%;
+    padding-bottom: 0;
+  }
   .overview-trend:has(.daily-values) {
     display: block;
+  }
+  .month-strip > button:nth-child(3n + 1) > span > .month-year {
+    @apply not-sr-only;
   }
   .month-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));

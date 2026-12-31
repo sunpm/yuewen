@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#F1F2EB" />
+    <meta name="theme-color" content="#FAF9F6" />
     <meta
       name="description"
       content="阅纹，看见你的阅读轨迹。把微信读书的时间、书架与划线，整理成属于你的阅读档案。"
@@ -15,7 +15,8 @@
     <script>
       let preference = 'auto'
       try {
-        preference = localStorage.getItem('yuewen-theme') || 'auto'
+        const themeKey = '%BASE_URL%' === '/me/' ? 'starlight-theme' : 'yuewen-theme'
+        preference = localStorage.getItem(themeKey) || 'auto'
       } catch {}
       const dark =
         preference === 'dark' ||
@@ -26,7 +27,7 @@
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
       document
         .querySelector('meta[name="theme-color"]')
-        .setAttribute('content', dark ? '#141A17' : '#F1F2EB')
+        .setAttribute('content', dark ? '#131923' : '#FAF9F6')
     </script>
   </head>
   <body>

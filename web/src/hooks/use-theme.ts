@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react'
 
 export type Theme = 'auto' | 'light' | 'dark'
 
+// The public build shares its origin and theme with the landing page and docs.
+const themeKey = import.meta.env.BASE_URL === '/me/' ? 'starlight-theme' : 'yuewen-theme'
+
 function storedTheme(): Theme {
   try {
-    const value = localStorage.getItem('yuewen-theme')
+    const value = localStorage.getItem(themeKey)
     if (value === 'light' || value === 'dark') return value
   } catch {
     // Theme storage is optional.
@@ -23,10 +26,10 @@ export function useTheme() {
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
       document
         .querySelector('meta[name="theme-color"]')
-        ?.setAttribute('content', dark ? '#141A17' : '#F1F2EB')
+        ?.setAttribute('content', dark ? '#131923' : '#FAF9F6')
     }
     const sync = (event: StorageEvent) => {
-      if (event.key === 'yuewen-theme' || event.key === null) setPreference(storedTheme())
+      if (event.key === themeKey || event.key === null) setPreference(storedTheme())
     }
     apply()
     system.addEventListener('change', apply)
@@ -41,7 +44,8 @@ export function useTheme() {
     if (value !== 'auto' && value !== 'light' && value !== 'dark') return
     setPreference(value)
     try {
-      localStorage.setItem('yuewen-theme', value)
+      if (value === 'auto') localStorage.removeItem(themeKey)
+      else localStorage.setItem(themeKey, value)
     } catch {
       // The selection still applies to this page when storage is unavailable.
     }

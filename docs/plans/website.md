@@ -1,5 +1,13 @@
 # 官网与说明文档
 
+## 首次使用入口
+
+本地修订 `complete`。交互示例 /me/ 与静态年鉴 /sample/ 分开介绍。快速开始按试用、翻阅、已有实例、新部署分流，侧栏先部署再连接。更新时须构建 Astro 和 /me/ 两部分，详见[开发说明](../development.md)与[验收记录](../quality-log.md#guide-review)。
+
+## 公开入口版式
+
+2026-12-30 · 本地实现 `complete`。首页、模拟年鉴和文档沿用同一主题。保留原导航、示例路径和部署边界。页面样式位于 `site/src/styles/`，通过本地 Astro 与 `/me/` 生产构建检查。未发布。[验收记录](../quality-log.md#ink-journal)
+
 <a id="production-handoff"></a>
 
 ## 公开站与私有实例发布方案

@@ -98,18 +98,27 @@ function ReadingRhythm({
       {months.length ? (
         <div className="month-strip">
           {months.map((month) => {
-            const label = recent ? month.label : `${Number(month.label.slice(5))} 月`
+            const monthNumber = Number(month.label.slice(5))
             return (
               <button
                 type="button"
                 key={month.label}
                 aria-pressed={month.label === selected}
-                aria-label={`${label}，${number(month.value)} 小时`}
                 onClick={() => onSelect(month.label)}
               >
-                <strong>{number(month.value)}</strong>
+                <strong>
+                  {number(month.value)}
+                  <span className="sr-only"> 小时</span>
+                </strong>
                 {bars(days.filter((day) => day.label.startsWith(month.label)))}
-                <span>{label}</span>
+                <span>
+                  {recent && (
+                    <span className={monthNumber === 1 ? 'year-start' : 'month-year'}>
+                      {month.label.slice(0, 4)} ·{' '}
+                    </span>
+                  )}
+                  {monthNumber} 月
+                </span>
               </button>
             )
           })}
@@ -682,10 +691,11 @@ export function WorkspaceContent({
     next.delete('month')
     if (params.has('book') || params.has('month')) setParams(next, { replace: true })
   }
+  const keyword = search.trim()
   const books = report.books
     .filter(
       (book) =>
-        (!search || `${book.title}${book.author}`.includes(search)) &&
+        (!keyword || `${book.title}${book.author}`.includes(keyword)) &&
         (category === '全部' || book.category === category),
     )
     .sort((a, b) =>
@@ -697,7 +707,7 @@ export function WorkspaceContent({
     )
   const notes = report.notes.filter(
     (note) =>
-      (!search || `${note.text}${note.title}${note.abstract ?? ''}`.includes(search)) &&
+      (!keyword || `${note.text}${note.title}${note.abstract ?? ''}`.includes(keyword)) &&
       (bookId === '全部' || note.bookId === bookId) &&
       (noteType === '全部' || note.type === noteType) &&
       (!month || note.date?.startsWith(month)),
@@ -768,6 +778,7 @@ export function WorkspaceContent({
             </summary>
             <div>
               <p>下载当前范围的整份报告；月份、单书、分类和搜索不改变下载范围。</p>
+              <p>默认文件也可能包含书名和划线精选，请确认内容后再分享。</p>
               <label>
                 <input
                   type="checkbox"
@@ -809,14 +820,14 @@ export function WorkspaceContent({
         <>
           <section className="reading-totals" aria-label="阅读核心指标">
             <span>
-              阅读与收听{' '}
+              <span>阅读与收听</span>
               <strong>
                 {report.summary.seconds == null ? '—' : number(report.summary.seconds / 3600)}
               </strong>{' '}
               小时
             </span>
             <span>
-              有效阅读 <strong>{report.summary.readDays ?? '—'}</strong> 天
+              <span>有效阅读</span> <strong>{report.summary.readDays ?? '—'}</strong> 天
             </span>
             <small>每日满 1 分钟计 1 天</small>
           </section>

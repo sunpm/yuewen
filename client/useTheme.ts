@@ -18,7 +18,7 @@ function apply() {
   document.documentElement.style.colorScheme = dark.value ? 'dark' : 'light'
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', dark.value ? '#111213' : '#F5EFE3')
+    ?.setAttribute('content', dark.value ? '#131923' : '#FAF9F6')
 }
 system?.addEventListener('change', apply)
 window.addEventListener('storage', (event) => {

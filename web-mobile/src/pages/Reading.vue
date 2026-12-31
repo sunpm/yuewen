@@ -44,6 +44,7 @@ const ranges = computed(() => [
   ...years.value.map((y) => ({ name: `${y} 年`, key: String(y) })),
   { name: '全部历史', key: 'overall' },
 ])
+const rangeLabel = computed(() => ranges.value.find((item) => item.key === range.value)?.name)
 const rangeOpen = ref(false),
   exportOpen = ref(false),
   progressOpen = ref(false),
@@ -80,11 +81,18 @@ const destination = (name: string, filters: Record<string, string> = {}) => ({
     ...filters,
   },
 })
+const shelfFiltered = computed(() =>
+  Boolean(search.value || category.value !== '全部' || kind.value !== '全部'),
+)
+const notesFiltered = computed(() =>
+  Boolean(search.value || noteBook.value !== '全部' || noteType.value !== '全部' || month.value),
+)
+const keyword = computed(() => search.value.trim())
 const books = computed(() =>
   (report.value?.books ?? [])
     .filter(
       (b) =>
-        (!search.value || `${b.title}${b.author}`.includes(search.value)) &&
+        (!keyword.value || `${b.title}${b.author}`.includes(keyword.value)) &&
         (category.value === '全部' || b.category === category.value) &&
         (kind.value === '全部' || b.kind === kind.value),
     )
@@ -99,7 +107,7 @@ const books = computed(() =>
 const notes = computed(() =>
   (report.value?.notes ?? []).filter(
     (n) =>
-      (!search.value || `${n.text}${n.title}${n.abstract ?? ''}`.includes(search.value)) &&
+      (!keyword.value || `${n.text}${n.title}${n.abstract ?? ''}`.includes(keyword.value)) &&
       (noteBook.value === '全部' || n.bookId === noteBook.value) &&
       (noteType.value === '全部' || n.type === noteType.value) &&
       (!month.value || n.date?.startsWith(month.value)),
@@ -285,8 +293,14 @@ watch([source, range], () => {
         {{ isSample ? '使用开发数据' : '切换模拟示例' }}
       </van-button>
       <div class="reading-actions">
-        <van-button size="small" round plain aria-label="统计范围" @click="rangeOpen = true">
-          {{ ranges.find((item) => item.key === range)?.name }}
+        <van-button
+          size="small"
+          round
+          plain
+          :aria-label="`统计范围，${rangeLabel}`"
+          @click="rangeOpen = true"
+        >
+          {{ rangeLabel }}
           <van-icon name="arrow-down" />
         </van-button>
         <van-button
@@ -332,10 +346,6 @@ watch([source, range], () => {
       </van-button>
     </div>
     <template v-if="report">
-      <ReportInsights
-        v-if="report.insights && ['overview', 'report'].includes(view)"
-        :insights="report.insights"
-      />
       <template v-if="view === 'overview'">
         <section class="mobile-stats" aria-label="阅读核心指标">
           <div>
@@ -373,6 +383,12 @@ watch([source, range], () => {
             </strong>
           </div>
         </section>
+      </template>
+      <ReportInsights
+        v-if="report.insights && ['overview', 'report'].includes(view)"
+        :insights="report.insights"
+      />
+      <template v-if="view === 'overview'">
         <section class="mobile-portrait">
           <p class="eyebrow">每一页，都算数</p>
           <h2>{{ report.portrait.title }}</h2>
@@ -491,8 +507,13 @@ watch([source, range], () => {
             </small>
           </button>
         </div>
-        <van-empty v-if="!books.length" description="还没找到这本书">
-          <van-button round size="small" @click="clearFilters">清除筛选</van-button>
+        <van-empty
+          v-if="!books.length"
+          :description="shelfFiltered ? '没有匹配的书籍' : '当前书架暂无可展示的书籍'"
+        >
+          <van-button v-if="shelfFiltered" round size="small" @click="clearFilters">
+            清除筛选
+          </van-button>
         </van-empty>
       </template>
       <template v-else-if="view === 'notes'">
@@ -549,8 +570,13 @@ watch([source, range], () => {
             </footer>
           </article>
         </div>
-        <van-empty v-if="!notes.length" description="这里还没有留下文字">
-          <van-button round size="small" @click="clearFilters">清除筛选</van-button>
+        <van-empty
+          v-if="!notes.length"
+          :description="notesFiltered ? '已读取的笔记中没有匹配项' : '当前范围暂无可展示的笔记'"
+        >
+          <van-button v-if="notesFiltered" round size="small" @click="clearFilters">
+            清除筛选
+          </van-button>
         </van-empty>
         <div v-if="notes.length > noteLimit" class="form-actions">
           <van-button block round @click="noteLimit += 24">再读 24 条</van-button>

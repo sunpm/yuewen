@@ -61,10 +61,9 @@ const number = (value: number | null) =>
 </template>
 <style scoped>
 .report-insights {
-  margin: 28px 0;
-  padding: 20px;
-  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
-  border-radius: 16px;
+  margin: 24px 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
 .report-insights h2 {
@@ -72,21 +71,24 @@ const number = (value: number | null) =>
   margin: 0 0 8px;
 }
 .report-insights h3 {
-  font-size: 16px;
+  font-size: 15px;
   margin: 0 0 8px;
 }
 .report-insights p {
-  font-size: 14px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
   margin: 8px 0;
 }
 .insight-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 14px;
   margin: 20px 0;
 }
 .insight-grid strong {
-  font-size: 26px;
+  color: var(--brand);
+  font-size: 25px;
   font-weight: 500;
 }
 .insight-grid strong small {
