@@ -4,248 +4,434 @@ description: 看见你的阅读轨迹
 colors:
   primary: '#ad3624'
   primary-foreground: '#ffffff'
-  brass: '#863d28'
+  primary-hover: '#802314'
+  foreground: '#29211e'
   background: '#fcf9f2'
   surface: '#ffffff'
-  foreground: '#29211e'
+  hero: '#f6efe1'
+  rail: '#f8f4eb'
+  soft: '#faf8f4'
   muted: '#f8e5dc'
   muted-foreground: '#695c52'
   border: '#e5dcd1'
   control-border: '#968479'
-  month-bar: '#c75c45'
+  brass: '#863d28'
+  paper: '#f6e5d9'
+  quote-ink: '#4d2c20'
+  day-line: '#c75c45'
+  bar: '#db9681'
   destructive: '#9e1835'
   chart-blue: '#456c95'
+  chart-ochre: '#936020'
   chart-plum: '#785687'
+  quote-mark: '#bd5f40'
   dark-primary: '#ffaa90'
   dark-primary-foreground: '#1e1917'
-  dark-brass: '#f3bb8c'
+  dark-primary-hover: '#ffccb6'
+  dark-foreground: '#f7eee4'
   dark-background: '#1e1917'
   dark-surface: '#292321'
-  dark-foreground: '#f7eee4'
+  dark-hero: '#30241f'
+  dark-rail: '#211b19'
+  dark-soft: '#322a26'
   dark-muted: '#4b2e27'
   dark-muted-foreground: '#cfbfb2'
   dark-border: '#493c36'
   dark-control-border: '#aa9487'
-  dark-month-bar: '#ee957e'
+  dark-brass: '#f3bb8c'
+  dark-paper: '#402c24'
+  dark-day-line: '#ee957e'
+  dark-bar: '#bd7663'
   dark-destructive: '#ff91a4'
   dark-chart-blue: '#89b2e3'
   dark-chart-plum: '#c4aec4'
 typography:
   display:
+    fontFamily: "'Songti SC', 'STSong', '阅纹文楷', 'Kaiti SC', 'KaiTi', serif"
+    fontSize: 'clamp(3.2rem, 5.05vw, 4.65rem)'
+    fontWeight: 700
+    lineHeight: 1.19
+    letterSpacing: '0.012em'
+  site-body:
+    fontFamily: "'PingFang SC', system-ui, -apple-system, sans-serif"
+    fontSize: '1rem'
+    fontWeight: 400
+    lineHeight: 1.7
+  site-action:
+    fontFamily: "'PingFang SC', system-ui, -apple-system, sans-serif"
+    fontSize: '1rem'
+    fontWeight: 600
+    lineHeight: 1.7
+  welcome:
     fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
+    fontSize: 'clamp(36px, 4.5vw, 64px)'
     fontWeight: 400
     lineHeight: 1.24
     letterSpacing: '-0.02em'
-  page-title:
-    fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
-    fontSize: '28px'
-    fontWeight: 500
-  section-title:
-    fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
-    fontSize: '18px'
-    fontWeight: 500
   year-title:
-    fontFamily: "'Songti SC', 'STSong', 'LXGW WenKai Lite', 'Kaiti SC', sans-serif"
+    fontFamily: "'Songti SC', 'STSong', 'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
     fontSize: 'clamp(26px, 2.3vw, 34px)'
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: '0.025em'
-  settings-title:
+  page-title:
     fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
-    fontSize: '23px'
+    fontSize: '28px'
     fontWeight: 500
     lineHeight: 1.4
+  section-title:
+    fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
+    fontSize: '18px'
+    fontWeight: 500
+    lineHeight: 1.5
+  study-title:
+    fontFamily: "system-ui, 'PingFang SC', sans-serif"
+    fontSize: '18px'
+    fontWeight: 600
+    lineHeight: 1.5
   body:
     fontFamily: "system-ui, 'PingFang SC', sans-serif"
     fontSize: '16px'
     fontWeight: 400
     lineHeight: 1.5
-  label:
-    fontFamily: "system-ui, 'PingFang SC', sans-serif"
-    fontSize: '0.875rem'
-    fontWeight: 500
-    lineHeight: '1.25rem'
-  caption:
+  study-body:
     fontFamily: "system-ui, 'PingFang SC', sans-serif"
     fontSize: '14px'
     fontWeight: 400
-    lineHeight: 1.8
-  month-comparison:
+    lineHeight: 1.5
+  label:
     fontFamily: "system-ui, 'PingFang SC', sans-serif"
-    fontSize: '16px'
+    fontSize: '14px'
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: '20px'
+  compact-label:
+    fontFamily: "system-ui, 'PingFang SC', sans-serif"
+    fontSize: '13px'
+    fontWeight: 400
+    lineHeight: '20px'
+  badge:
+    fontFamily: "system-ui, 'PingFang SC', sans-serif"
+    fontSize: '12px'
+    fontWeight: 400
+    lineHeight: 1.5
+  rail-link:
+    fontFamily: "system-ui, 'PingFang SC', sans-serif"
+    fontSize: '15px'
+    fontWeight: 550
+    lineHeight: 1.5
+  metric:
+    fontFamily: "system-ui, 'PingFang SC', sans-serif"
+    fontSize: '28px'
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: '-0.03em'
+    fontFeature: "'tnum'"
+  clipping:
+    fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
+    fontSize: '19px'
+    fontWeight: 400
+    lineHeight: 1.8
   note:
     fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
     fontSize: '20px'
     fontWeight: 400
     lineHeight: 1.85
-  metric:
-    fontSize: '28px'
-    fontFamily: "system-ui, 'PingFang SC', sans-serif"
-    fontWeight: 700
-    lineHeight: 1.25
-    fontFeature: "'tnum'"
 rounded:
   control: '0.25rem'
+  calendar: '5px'
   panel: '8px'
   connection: '12px'
 spacing:
+  '4': '4px'
   '8': '8px'
   '12': '12px'
   '16': '16px'
+  '18': '18px'
   '20': '20px'
+  '22': '22px'
   '24': '24px'
   '28': '28px'
   '32': '32px'
+  '36': '36px'
   '48': '48px'
   '64': '64px'
 components:
+  site-action:
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.primary-foreground}'
+    typography: '{typography.site-action}'
+    rounded: '{rounded.control}'
+    padding: '0.65rem 1.4rem'
+  site-action-hover:
+    backgroundColor: '{colors.primary-hover}'
+    textColor: '{colors.primary-foreground}'
   button-primary:
     backgroundColor: '{colors.primary}'
     textColor: '{colors.primary-foreground}'
-    typography: '{typography.label}'
     rounded: '{rounded.control}'
     padding: '0.5rem 1rem'
   button-outline:
     backgroundColor: '{colors.background}'
     textColor: '{colors.foreground}'
-    typography: '{typography.label}'
     rounded: '{rounded.control}'
     padding: '0.5rem 1rem'
   button-ghost:
     backgroundColor: 'transparent'
     textColor: '{colors.foreground}'
-    typography: '{typography.label}'
+    rounded: '{rounded.control}'
+    padding: '0.5rem 1rem'
+  button-destructive:
+    backgroundColor: '{colors.destructive}'
+    textColor: '{colors.primary-foreground}'
     rounded: '{rounded.control}'
     padding: '0.5rem 1rem'
   search:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.foreground}'
-    typography: '{typography.caption}'
+    typography: '{typography.label}'
     rounded: '{rounded.control}'
     height: '44px'
-  navigation-item:
-    backgroundColor: 'transparent'
-    textColor: '{colors.muted-foreground}'
+    padding: '0 12px'
+  study-search:
+    backgroundColor: '{colors.soft}'
+    textColor: '{colors.foreground}'
+    typography: '{typography.label}'
     rounded: '{rounded.control}'
-    padding: '10px 12px'
+    height: '44px'
+    padding: '0 12px'
   navigation-item-active:
     backgroundColor: 'transparent'
     textColor: '{colors.primary}'
     rounded: '{rounded.control}'
     padding: '10px 12px'
+  rail-active:
+    backgroundColor: '{colors.muted}'
+    textColor: '{colors.primary}'
+    typography: '{typography.rail-link}'
+    rounded: '{rounded.control}'
+    padding: '10px 12px'
+  sample-badge:
+    backgroundColor: 'transparent'
+    textColor: '{colors.primary}'
+    typography: '{typography.badge}'
+    rounded: '{rounded.control}'
+    padding: '2px 8px'
+  study-panel:
+    backgroundColor: '{colors.surface}'
+    textColor: '{colors.foreground}'
+    typography: '{typography.study-body}'
+    rounded: '{rounded.control}'
+    padding: '16px 19px'
+  clipping:
+    backgroundColor: '{colors.paper}'
+    textColor: '{colors.quote-ink}'
+    typography: '{typography.clipping}'
+    rounded: '{rounded.control}'
+    padding: '16px 19px'
+  shelf-filter:
+    backgroundColor: '{colors.background}'
+    textColor: '{colors.muted-foreground}'
+    typography: '{typography.compact-label}'
+    rounded: '{rounded.control}'
+    width: '110px'
+    padding: '7px 10px'
+  shelf-view:
+    backgroundColor: '{colors.surface}'
+    textColor: '{colors.muted-foreground}'
+    typography: '{typography.compact-label}'
+    rounded: '{rounded.control}'
+    padding: '2px'
+  shelf-view-active:
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.primary-foreground}'
+    typography: '{typography.compact-label}'
+    padding: '0 8px'
+  navigation-item:
+    backgroundColor: 'transparent'
+    textColor: '{colors.muted-foreground}'
+    rounded: '{rounded.control}'
+    padding: '10px 12px'
   data-panel:
+    backgroundColor: 'transparent'
     textColor: '{colors.foreground}'
     padding: '20px 0'
   month-selected:
     backgroundColor: '{colors.muted}'
     textColor: '{colors.primary}'
     padding: '6px 3px'
+  dialog:
+    backgroundColor: '{colors.surface}'
+    textColor: '{colors.foreground}'
+    rounded: '{rounded.panel}'
+    padding: '{spacing.24}'
 ---
 
 # Design System: 阅纹
 
 ## Overview
 
-**Creative North Star: "阅读留下的纹理"**
+**Creative North Star: "一本私人的阅读年鉴"**
 
-阅纹用米纸、暖墨和朱砂呈现个人阅读记录。黑猫捧着一本有红书签的黄书，旁边是霞鹜文楷字标。概览保留书桌插画，书架汇总使用蜷睡的橘猫。
+翻开阅纹，读者先认出自己的书，再从日期、时长和划线想起那段阅读。点一个月份，就能找到当时花时间最多的几本书。再翻到其中一本，看看自己留下了什么。
 
-年鉴用月历与时长柱呈现阅读节律，月榜和划线把数字带回具体内容。深报并排呈现可比较的数据，书架以封面和书名为主，单书笔记将出处留在正文旁。
+这本年鉴轻松、亲切，像熟悉的书房。黑猫捧着夹有红书签的黄书，守在入口。概览的书桌旁放着茶杯和绿枝，书架上的橘猫在书堆边打盹。视线移到正文时，留给读者的是完整的段落和近在手边的出处。
 
 **Key Characteristics:**
 
-- 米纸底、暖墨正文，朱砂突出操作和选中项。
-- 标题、引文和正文按阅读场景排版，数字与控件使用系统字体。
-- 细线与表面分层，控件克制，内容优先。
-- 数据范围、来源和交互状态清楚可辨。
-
-2026-12-31 更新。React PC 的基础值见文首，概览和书架见[书房样式](web/src/study.css)。
-
-| 内容                      | 实现来源                                                                                                           |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| PC 语义色、布局和业务样式 | [styles.css](web/src/styles.css)                                                                                   |
-| PC 字体与加载策略         | [fonts.css](web/src/fonts.css)                                                                                     |
-| 官网与文档主题样式        | [brand.css](site/src/styles/brand.css)、[home.css](site/src/styles/home.css)、[docs.css](site/src/styles/docs.css) |
-| 图表与离线报告色板        | [theme.ts](client/theme.ts)、[charts.ts](client/charts.ts)                                                         |
-| 基础控件                  | [Button](web/src/components/ui/button.tsx)、[Select](web/src/components/ui/select.tsx)                             |
-| 单实例连接设置布局        | [settings.tsx](web/src/pages/settings.tsx)                                                                         |
-| Logo 与字标               | [symbol.svg](brand/symbol.svg)、[wordmark.svg](brand/wordmark.svg)                                                 |
-
-H5、跨端内容细则、历史约定与未完成的验收仍见[跨端设计细则](docs/design-system.md)。后台沿用其独立 antd 体系，本文不将 PC 数值套用到 H5 或后台。产品事实见 [PRODUCT.md](PRODUCT.md)，实现不等同于已完成所有状态验收。
+- 读者凭书猫认出阅纹，凭水彩插画找到汇总，凭书封辨认作品。
+- 宋体引出年鉴，文楷呈现摘录，系统字体承载操作与数字。
+- 主色标记操作和当前选择，阅读总量沿用正文色。
+- 日期、统计范围和笔记来源靠近所解释的内容。
 
 ## Colors
 
-官网首屏使用米纸色 `#F6EFE1`，PC 阅读区使用白色表面与米纸侧栏。朱砂色用于主操作、选中月份与书封选框，阅读总量用暖墨。深色采用暖墨底、浅色文字和浅朱砂强调。两种主题共用语义变量，首次访问跟随系统，也可选择浅色或深色。
+以页面上的用途命名颜色。文首的颜色取自 [PC 基础样式](web/src/styles.css)、[书房样式](web/src/study.css)、[官网色板](site/src/styles/brand.css) 和 [图表色板](client/theme.ts)。带 `dark-` 前缀的是深色主题值。两套主题保持相同的阅读顺序，默认跟随系统，也可手动选择。
 
-- 文首的 `background` 和 `surface` 分别用于页面和控件表面。两种主题均用明度区分页面和浮层。
-- `muted` 用于选中或悬停。`border` 用于分隔，`control-border` 用于输入、按钮和强调线。次要文字用 `muted-foreground`。
-- 日线取 `month-bar` 对应的 `--day-line`，选月同时用浅底、下划线和按下状态。棕色用于月差和划线。多系列图表使用[共享色板](client/theme.ts)中的灰蓝、灰紫等辅助色。
-- `destructive` 用于错误和确认清除。配置存在与授权有效性通过文字区分。
+### Primary
 
-**The 正文与强调分离 Rule.** 正文使用 `foreground`，主色留给操作、选中状态和关键数据。
+- **主色**（`primary`）用于官网标题的「阅读轨迹。」、主按钮、选中书封的外框和选中月份。实底控件配 `primary-foreground`，官网主按钮悬停改用 `primary-hover`。
+- **选中底**（`muted`）标记侧栏当前页、章节选择和当月摘要。顶栏当前页以短下划线定位。错误和确认清除使用独立的 `destructive`，同时写清对象和动作。
+
+### Secondary
+
+- **引文**（`paper`、`quote-ink`、`brass`）分别用于摘录底、原文和出处。深色摘录沿用正文色，引号与出处同色。正文中的划线用 1 px 下划线，距字面 5 px。
+- **普通柱**（`bar`）表示概览月度趋势，选中柱换成主色，月标与数值同步强调。**逐日线**（`day-line`）还用于进度条和书封悬停外框。跨年视图选中某月时，当月的逐日线改用 `brass`，并加顶边和月标下划线。
+
+### Tertiary
+
+深度报告用辅助系列色区分并列数据。系列顺序、热力图四级色阶和提示框由 [图表配置](client/charts.ts) 读取 `pine` 色板。保留单位、标签和明细表。离线报告取浅色版本。
+
+### Neutral
+
+| 用途           | 对应颜色                           | 使用位置                                                                 |
+| -------------- | ---------------------------------- | ------------------------------------------------------------------------ |
+| 纸底与表面     | `background`、`surface`            | 官网和常规 PC 页使用纸底。概览主区与书房面板使用表面色。                 |
+| 首屏与侧栏     | `hero`、`rail`                     | 官网首屏铺底，概览侧栏与文档目录分隔导航和正文。                         |
+| 正文与辅助文字 | `foreground`、`muted-foreground`   | 书名、正文、总量用正文色。作者、日期、单位和月榜时长用辅助色。           |
+| 输入与边界     | `soft`、`border`、`control-border` | 书房搜索框和日历底格用浅底。面板用细分隔线，常规输入框用较深的控件边线。 |
+
+**The 同名变量 Rule.** 官网的 `--paper` 是整页纸底，PC 书房的 `--paper` 是引文底。跨页面复用颜色时先看它承载的内容。
 
 ## Typography
 
-霞鹜文楷轻便版使用 400、500 两个字重。常用界面及公开书目使用 WOFF2 子集，其他字符按需回退完整字体和系统字体。修改界面文字后运行 [字体子集脚本](scripts/subset-pc-fonts.py)，再用 Biome 格式化生成的 CSS。
+官网和 PC 的标题层级分别取自 [官网首页](site/src/styles/home.css) 和 [PC 样式](web/src/styles.css)。字号按用途分组，阅读文字的行距比按钮宽松。
 
-| 用途       | 排版                                                                                 |
-| ---------- | ------------------------------------------------------------------------------------ |
-| 首页、年鉴 | 首页标题 `clamp(36px, 4.5vw, 64px)`，年鉴标题按 `year-title`，年鉴字距 0.025em。     |
-| 时长与天数 | 数字按 `metric` 使用等宽数字特性，单位与标签 13 px，书架数字 24 px，窄窗最小 19 px。 |
-| 导航与正文 | 正文和章节切换 16 px，导航、范围、来源与表格 14 px。普通页标题 28 px，窄窗 23 px。   |
-| 书籍与笔记 | 书名 18 px，紧凑书目 17 px，笔记 20 px、行高 1.85，概览划线 19 px、行高 1.8。        |
+| 文字       | 用法                                                                                                                                      |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 官网主标题 | `display` 优先宋体，固定在「看见你的」之后换行。标题下的介绍最多 21em，字号 `clamp(1rem, 1.25vw, 1.16rem)`，行高 1.95。                   |
+| 自部署首页 | `welcome` 使用文楷。常规页标题用 `page-title`，在 540 px 及以下收至 23 px。                                                               |
+| 阅读年鉴   | `year-title` 用于概览。书架汇总标题宽窗 27 px，单书回顾标题 20 px。                                                                       |
+| 面板与章节 | `study-title` 是系统字体 600，`section-title` 是文楷 500。宽窗两者同为 18 px，分别服务快速浏览和分章细读。                                |
+| 统计与单位 | `metric` 用等宽数字，数值在上、名称在下，单位贴着数值基线。书架汇总数字 24 px。概览和书架在 970、760、540 px 及以下依次为 23、21、19 px。 |
+| 原文与出处 | `clipping` 用于划线回顾，单书回顾摘录缩至 17 px。笔记页 `note` 保留原段落与标点，正文列最宽 46rem。                                       |
+| 操作与书名 | 搜索用 `label`，书架筛选用 `compact-label`。书封下书名用 14 px、字重 550，单行省略，详情展示全名。                                        |
 
-**The 作品与出处 Rule.** 书名按内容换行，正文保留段落和标点，作者、章节与日期靠近原文。
+霞鹜文楷轻便版提供 400、500 两档。官网用「阅纹文楷」子集，PC 的 [字体声明](web/src/fonts.css) 允许子集外字符回退完整字体。图表沿用 [阅读字体](client/fonts.ts)。新增界面文字后用 [字体子集脚本](scripts/subset-pc-fonts.py) 更新资源，再用 Biome 格式化生成的 CSS。
+
+**The 摘录与原文 Rule.** 概览摘录最多三行，最近笔记最多两行。进入阅读笔记后展开原文，书名、章节与日期跟随内容。
 
 ## Layout
 
-常规页顶栏与正文共用 1288 px 外宽和每侧 48 px 页边。书架外宽 1360 px，页边 36 px。概览使用独立侧栏，主区最宽 1510 px。宽窗顶栏最小高度 72 px，吸顶时使用实色背景。页面默认上边距 40 px，报告工具区上边距 28 px。
+### 官网
 
-- 首页将连接和示例入口放在阅读年历旁，书封与模拟划线各自链接到来源。
-- 概览侧栏提供导航、最近阅读和分类。书桌横幅汇总投入。最近在读、月榜、划线位于上排，日历、趋势和最近笔记位于下排。当前书架与累计笔记各自标明口径。
-- 深报默认双列，列间距 42 px，周期表、日历和核心统计跨列。时长与天数使用相同的月份轴和高度。统计说明放入可展开的明细。
-- 书架左侧 28% 显示橘猫插画、汇总和时长排行。右侧每页 10 项，默认五列，列表视图单列。下方单书回顾随选书更新。笔记正文宽度上限 46rem，单书视图书封与出处占左侧一列，随正文滚动保留在视野内。
-- 历史清单限宽 980 px，连接与报告维护限宽 760 px，操作与内容按行对齐。
+[官网首页](site/src/pages/index.astro) 给读者两条路径，打开公开示例或查看使用文档。宽窗版心为 `min(1260px, 89%)`。首屏左栏放标题与操作，右栏放可点击的 PC 概览实图。预览图保留 1420 × 960 比例，跟随明暗主题。下方五本书按时长排列，每本都通往同书笔记。
 
-| 窗口宽度 | 布局变化                                                               |
-| -------- | ---------------------------------------------------------------------- |
-| ≤1199 px | 概览内容两列，书架封面四列。                                           |
-| ≤1100 px | 历史与设置使用带名称的图标，首页单列。                                 |
-| ≤1049 px | 概览恢复顶栏导航。                                                     |
-| ≤970 px  | 书架封面三列，概览与书架页边 18 px。                                   |
-| ≤960 px  | 顶栏换行并随文滚动，跨年逐日线每行六个月。                             |
-| ≤760 px  | 概览和深报单列，书架汇总移到封面上方，封面四列，单书出处移到正文上方。 |
-| ≤540 px  | 概览和书架页边 12 px，逐日线每行三个月，书架封面两列。                 |
+[静态年鉴](site/src/styles/sample.css) 使用独立的 69rem 版心和文楷年份排版。[使用指南](site/src/styles/docs.css) 正文最宽 44rem，目录高亮与正文链接沿用主色。
+
+### PC 工作区
+
+| 场景     | 宽窗空间分配                                                                                   | 阅读顺序                                                                                                    |
+| -------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 常规页   | 顶栏与正文外宽最多 1288 px，两侧各 48 px。顶栏最小高 72 px。                                   | 自部署首页两栏按 0.8∶1.2 排列，左边连接与示例，右边年历、书目与划线。设置限宽 760 px，历史清单限宽 980 px。 |
+| 阅读概览 | 侧栏宽 `clamp(182px, 16vw, 232px)`。主区最多 1510 px，三列按 1.08∶1.07∶0.88 分配，间距 16 px。 | 工具栏、年鉴汇总、最近在读、月榜、摘录，再到日历、月度趋势和最近笔记。记录不足时按可用内容排布。            |
+| 我的书架 | 版心最多 1360 px，两侧各 36 px。左列 28%，列间距 22 px，列内间距 18 px。                       | 左侧汇总和排行，右侧书目与单书回顾。每页 10 项，封面五列或列表单列。                                        |
+| 深度报告 | 两列，行距 12 px、列距 42 px。                                                                 | 核心统计、周期表和年历跨列。其余模块按章节对齐，完整明细就地展开。                                          |
+| 阅读笔记 | 同书视图左列为 `minmax(168px, 22%)`，列间距 5%。                                               | 左侧书封、书名和作者距顶 96 px 吸附，右侧原文逐条排列。                                                     |
+
+宽窗概览横幅最小高 166 px，上下各留 22 px、左右各留 30 px。文字在左，书桌插画在右，占宽 37%。书架汇总将睡猫置于标题和两列指标之间。两处插画都等比完整显示。
+
+### 响应变化
+
+以下宽度从宽到窄依次生效。官网按 rem，PC 按 px。本规范覆盖官网与 React PC 的宽窄版式。独立 H5 沿用[跨端设计细则](docs/design-system.md)。
+
+| 断点        | 主要变化                                                                             |
+| ----------- | ------------------------------------------------------------------------------------ |
+| 官网 ≤68rem | 版心改为 93%，缩小书封和操作间距。                                                   |
+| 官网 ≤56rem | 首屏改为单列，文字居中，预览在下，书单三列。                                         |
+| 官网 ≤44rem | 导航另起一行，页头随文滚动，书单两列。                                               |
+| PC ≤1300    | 概览间距 12 px，常规书房面板内边距 14 px，标题 16 px。                               |
+| PC ≤1199    | 概览两列。书架左侧占 30%，封面四列，摘录移到书籍信息下方。                           |
+| PC ≤1100    | 自部署首页单列，历史与设置保留图标及可访问名称。                                     |
+| PC <1050    | 概览恢复顶部导航，收起侧栏书目和分类。                                               |
+| PC ≤970     | 概览、书架两侧各 18 px，书架封面三列。                                               |
+| PC ≤960     | 顶栏换行，取消吸顶，跨年逐日线每行六个月。                                           |
+| PC ≤900     | 常规页头与正文两侧各 24 px。                                                         |
+| PC ≤760     | 概览和深报单列，单书出处置于正文上方。书架撤去左栏，全宽书目恢复四列，排行移至末尾。 |
+| PC ≤540     | 仅保留书猫图形。概览和书架两侧各 12 px，封面两列，逐日线每行三个月。                 |
+| PC ≤380     | 概览收起书桌插画，四项指标排成两列。                                                 |
 
 ## Elevation & Depth
 
-阅读内容靠细线、留白与对齐分组。下载和保存使用 `--elevation`，书籍与范围选择采用现有 Select 阴影。反馈对话框使用 `--backdrop` 遮罩。
+把书封、摘录和纸面看作书桌上的物件，用纸色、边缘和投影拉开远近。统计和正文平铺在纸面上，摘录像一张暖色便笺。书封的装订边和下方阴影让它从纸面上浮起，打开的菜单与对话框再靠近读者一层。
+
+- 官网预览窗投影最宽，悬停时上移 3 px。主按钮的短阴影提示可点击。书架大封面的阴影比月榜缩略图更深，左缘明暗模拟装订处。
+- 概览、排行和书架容器靠 1 px 边线分组。摘录换纸色，深度报告章节只在上方分隔。书桌与橘猫横幅共用从左至右的纸色渐变。
+- 下载与保存浮层、书籍详情和反馈对话框共用 `--elevation`。模态遮罩在浅色下为 42% 暖墨，在深色下为 56% 黑。选择菜单使用中等阴影，与触发器相距 6 px。
+
+**The 选中与层次 Rule.** 用边框、下划线或底色表示选择，保留书封原有的阴影和位置。
 
 ## Shapes
 
-按钮、输入框、选择器与导航使用 `control` 圆角。下载与保存浮层、确认区用 `panel`，通知用 `connection`。书猫使用透明底，按 [品牌规范](docs/design-system.md#2-品牌与标志) 等比显示。书房书封采用约 7:10 比例，日历按格裁切，缺图时用书名替代，详情保留完整书名。
+- **控件与面板**　按钮、输入框、导航、概览横幅与书房卡片共用小圆角（4 px）。书架视图的选中底内收至 2 px，日期格用 5 px。下载浮层、对话框和清除确认区用 8 px，通知用 12 px。
+- **书封**　书房缩略图宽高比 7∶10，书脊侧圆角 2 px，翻页侧 4 px。书架封面宽度取所在网格单元的 80%，最多 116 px。日历封面裁切铺满日期格，上方压暗以衬托白色日号。
+- **书猫**　按 [图形源](brand/symbol.svg) 的 90∶80 透明画布等比放置。深色版在耳朵和尾巴外沿加浅色轮廓。官网和 PC 各自使用 32 px 和 29 px 文楷字标。图形尺寸、组合字标和生成方式见[品牌规范](docs/design-system.md#2-品牌与标志)。
 
 ## Components
 
-- 顶栏以朱砂下划线、侧栏以淡朱砂底标出当前位置。意见反馈保留文字，主题组由三个原生 radio 组成，图标 16 px、选中底 28 px、点击区 44 px。
-- Button 沿用主操作、描边、轻操作与危险确认四种变体。输入框与范围选择器高 44 px，书架紧凑筛选行高 36 px。焦点线宽 2 px，常规外偏 4 px，工具区与筛选行外偏 2 px。
-- 每个月份用原生按钮，完整逐日数据按同一纵轴绘制，顶部是月合计。未完成的月份可查看已取得记录。完整月比较独立于当前选择，差值按秒计算。周、月显示逐日记录，全部历史优先显示年度比较。
-- 图表按内容分配空间。月度对照 252 px，环图 256 px，其他条形图按条数在 240–392 px 间调整，日历按年份和宽度计算。图例提供分类及数值，数据表保留全部已取得记录，缺失显示破折号。
-- 下载、保存使用同组原生 details。Escape 收起并将焦点交回触发器。搜索无结果时保留筛选和清除操作。图表错误提供重试与数据明细。
-- 控件反馈约 150 ms，图表入场 250 ms。减少动态效果时停用对应过渡和图表动画。
+亲切但安静，按钮容易找到，控件把位置留给书和笔记。把操作放在它影响的内容旁边。读者能从按钮名称、选中状态和结果看懂下一步，就省去重复的说明。
+
+### 入口和按钮
+
+官网「查看示例报告」是带方向箭头的链接，最小高度 3.15rem，左右各留 1.4rem。「快速开始」用描边。两者在窄窗下同时收紧。PC 复用 [Button](web/src/components/ui/button.tsx)，常规最小高度 44 px，图标 16 px，图文间距 8 px。
+
+| 变体     | 场景               | 反馈                                           |
+| -------- | ------------------ | ---------------------------------------------- |
+| 主操作   | 开始采集、保存     | 实底配专用前景色，悬停时底色不透明度降至 90%。 |
+| 描边     | 重新检查、停止采集 | 纸底与控件边线，悬停时用选中底。               |
+| 轻操作   | 取消、清除筛选     | 默认透明，悬停时显示浅底。                     |
+| 危险确认 | 确认清除当前报告   | 先用描边按钮进入确认区，最终操作使用危险色。   |
+
+### 导航与筛选
+
+- 宽窗概览的四个入口左对齐，图标 17 px，图文间距 14 px。常规顶栏用文字，当前项底部有 2 px 短线。主题选择沿用三个原生单选项，16 px 图标、28 px 状态底、44 px 点击区。
+- 概览与书架搜索框高 44 px，宽窗最宽 370 px，左右各留 12 px。放大镜与文字间距 10 px。笔记页搜索用普通表面色。焦点轮廓包住图标和输入区。
+- [范围和分类选择器](web/src/components/ui/select.tsx) 与相邻控件按外框高度对齐。统计范围最小高 44 px，书架分类、排序和视图切换高 36 px。标签过长时单行省略，展开后可读全名。
+- 「模拟示例」是来源标识。紧贴年鉴标题，用 12 px 字和细描边，上下各留 2 px，左右各留 8 px。书架在书目数量旁标注来源。
+
+### 概览与书架
+
+[书房组件](web/src/components/study.tsx) 使用相同的标题行，标题在左，查看全部、换一条或翻页在右。宽窗概览面板上下各留 16 px、左右各留 19 px。书架主栏面板上、左右、下分别留 18、24、22 px。
+
+- 日历从周一开始排七列。示例按当天首本书显示封面，个人报告按可用日记录显示分钟数。月份箭头与时长柱联动当月摘要、日历和排行。最近笔记和划线回顾取报告范围内的记录。
+- 封面和排行切换单书回顾，书名或列表行打开详情。悬停书封显示 2 px 进度色外框，选中后保留主色书名与外框。键盘焦点显示 3 px 双线，外偏 4 px。缺图时用竖排书名替代大封面。
+
+### 报告与操作反馈
+
+- [深度报告](web/src/components/report-module.tsx) 在图表下用原生展开区容纳明细和统计口径。宽表在自身区域横向滚动，保留单位和日期。跨年逐日线在每行起点和一月标明年份。
+- [工作区](web/src/pages/workspace.tsx) 的下载面板支持 Escape 收起并把焦点还给触发器。书籍详情最大宽 560 px，反馈框最大宽 640 px，两者内边距 24 px，视口两侧至少留 16 px。
+- [连接设置](web/src/pages/settings.tsx) 用 28 px 间距区分连接和维护。把连接结果放在标题旁，恢复操作靠近错误信息。历史列表用时间、范围与统计摘要区分记录。
+- 官网焦点线宽 2 px，外偏 3 px。PC 外偏 4 px，工具栏内收至 2 px。Button 禁用时不透明度为 50%。导航与主题反馈约 150 ms，官网预览位移 220 ms，图表入场 250 ms。减少动态效果时取消预览位移、PC 相关过渡与图表入场。
 
 ## Do's and Don'ts
 
 ### Do
 
-- 让时长、天数与统计范围一起出现。
-- 将选中月份、对应书目和原句联系起来。
-- 保留数据来源、覆盖情况、操作结果与恢复路径。
+- **Do** 让读者从一个月份找到当月的书，从一本书回到当时的笔记。
+- **Do** 将统计周期、数值与单位摆在一起。当前书架和累计笔记各自标清范围。
+- **Do** 保留搜索条件、空结果和清除入口，让读者可以原地调整筛选。
 
 ### Don't
 
-- 避免将累计笔记或当前书架解释为某次统计范围内的新增量。
-- 避免将缺失的日记录、书榜和笔记当作真实零值。
-- 避免让重复容器、装饰和长说明抢占正文空间。
+- **Don't** 用月榜推测某天读了哪本书，或把缺失值补成零。
+- **Don't** 把摘录的行数限制套在笔记正文上。
+- **Don't** 给每段统计都加卡片和阴影，或用重复说明占用原文的位置。

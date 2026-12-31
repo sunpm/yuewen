@@ -1,571 +1,908 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T06:45:53.350Z",
+  "generatedAt": "2026-12-31T03:49:55.216Z",
   "title": "Design System: 阅纹",
   "extensions": {
     "colorMeta": {
       "primary": {
         "role": "primary",
-        "displayName": "墨绿",
+        "displayName": "主色",
         "tonalRamp": [
-          "oklch(15% 0.0226 166.91)",
-          "oklch(25% 0.0388 166.91)",
-          "oklch(36% 0.0518 166.91)",
-          "oklch(47% 0.0647 166.91)",
-          "oklch(59% 0.0647 166.91)",
-          "oklch(71% 0.0518 166.91)",
-          "oklch(83% 0.0323 166.91)",
-          "oklch(95% 0.0129 166.91)"
+          "oklch(15% 0.0435 31.44)",
+          "oklch(26% 0.0754 31.44)",
+          "oklch(38% 0.1102 31.44)",
+          "oklch(49% 0.1421 31.44)",
+          "oklch(61% 0.1488 31.44)",
+          "oklch(72% 0.1218 31.44)",
+          "oklch(84% 0.0720 31.44)",
+          "oklch(95% 0.0225 31.44)"
         ]
       },
       "primary-foreground": {
         "role": "neutral",
-        "displayName": "主按钮前景",
+        "displayName": "主按钮文字",
         "tonalRamp": [
           "oklch(15% 0.0000 0.00)",
-          "oklch(25% 0.0000 0.00)",
-          "oklch(36% 0.0000 0.00)",
-          "oklch(47% 0.0000 0.00)",
-          "oklch(59% 0.0000 0.00)",
-          "oklch(71% 0.0000 0.00)",
-          "oklch(83% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
           "oklch(95% 0.0000 0.00)"
         ]
       },
-      "brass": {
-        "role": "secondary",
-        "displayName": "暖金",
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "官网主按钮悬停",
         "tonalRamp": [
-          "oklch(15% 0.0279 77.06)",
-          "oklch(25% 0.0478 77.06)",
-          "oklch(36% 0.0637 77.06)",
-          "oklch(47% 0.0796 77.06)",
-          "oklch(59% 0.0796 77.06)",
-          "oklch(71% 0.0637 77.06)",
-          "oklch(83% 0.0398 77.06)",
-          "oklch(95% 0.0159 77.06)"
-        ]
-      },
-      "background": {
-        "role": "neutral",
-        "displayName": "纸白",
-        "tonalRamp": [
-          "oklch(15% 0.0023 97.35)",
-          "oklch(25% 0.0040 97.35)",
-          "oklch(36% 0.0053 97.35)",
-          "oklch(47% 0.0067 97.35)",
-          "oklch(59% 0.0067 97.35)",
-          "oklch(71% 0.0053 97.35)",
-          "oklch(83% 0.0033 97.35)",
-          "oklch(95% 0.0013 97.35)"
-        ]
-      },
-      "surface": {
-        "role": "neutral",
-        "displayName": "控件表面",
-        "tonalRamp": [
-          "oklch(15% 0.0023 97.35)",
-          "oklch(25% 0.0040 97.35)",
-          "oklch(36% 0.0053 97.35)",
-          "oklch(47% 0.0067 97.35)",
-          "oklch(59% 0.0067 97.35)",
-          "oklch(71% 0.0053 97.35)",
-          "oklch(83% 0.0033 97.35)",
-          "oklch(95% 0.0013 97.35)"
+          "oklch(15% 0.0435 31.87)",
+          "oklch(26% 0.0754 31.87)",
+          "oklch(38% 0.1102 31.87)",
+          "oklch(49% 0.1300 31.87)",
+          "oklch(61% 0.1224 31.87)",
+          "oklch(72% 0.1002 31.87)",
+          "oklch(84% 0.0627 31.87)",
+          "oklch(95% 0.0204 31.87)"
         ]
       },
       "foreground": {
         "role": "neutral",
-        "displayName": "墨色正文",
+        "displayName": "正文",
         "tonalRamp": [
-          "oklch(15% 0.0047 163.87)",
-          "oklch(25% 0.0080 163.87)",
-          "oklch(36% 0.0106 163.87)",
-          "oklch(47% 0.0133 163.87)",
-          "oklch(59% 0.0133 163.87)",
-          "oklch(71% 0.0106 163.87)",
-          "oklch(83% 0.0066 163.87)",
-          "oklch(95% 0.0027 163.87)"
+          "oklch(15% 0.0062 41.63)",
+          "oklch(26% 0.0099 41.63)",
+          "oklch(38% 0.0126 41.63)",
+          "oklch(49% 0.0135 41.63)",
+          "oklch(61% 0.0128 41.63)",
+          "oklch(72% 0.0104 41.63)",
+          "oklch(84% 0.0065 41.63)",
+          "oklch(95% 0.0021 41.63)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "纸底",
+        "tonalRamp": [
+          "oklch(15% 0.0044 87.47)",
+          "oklch(26% 0.0071 87.47)",
+          "oklch(38% 0.0091 87.47)",
+          "oklch(49% 0.0098 87.47)",
+          "oklch(61% 0.0092 87.47)",
+          "oklch(72% 0.0075 87.47)",
+          "oklch(84% 0.0047 87.47)",
+          "oklch(95% 0.0015 87.47)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "面板",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "hero": {
+        "role": "neutral",
+        "displayName": "官网首屏",
+        "tonalRamp": [
+          "oklch(15% 0.0091 84.59)",
+          "oklch(26% 0.0146 84.59)",
+          "oklch(38% 0.0186 84.59)",
+          "oklch(49% 0.0200 84.59)",
+          "oklch(61% 0.0188 84.59)",
+          "oklch(72% 0.0154 84.59)",
+          "oklch(84% 0.0096 84.59)",
+          "oklch(95% 0.0031 84.59)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "侧栏",
+        "tonalRamp": [
+          "oklch(15% 0.0058 86.83)",
+          "oklch(26% 0.0092 86.83)",
+          "oklch(38% 0.0118 86.83)",
+          "oklch(49% 0.0127 86.83)",
+          "oklch(61% 0.0119 86.83)",
+          "oklch(72% 0.0098 86.83)",
+          "oklch(84% 0.0061 86.83)",
+          "oklch(95% 0.0020 86.83)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "搜索与日历底格",
+        "tonalRamp": [
+          "oklch(15% 0.0026 84.56)",
+          "oklch(26% 0.0042 84.56)",
+          "oklch(38% 0.0053 84.56)",
+          "oklch(49% 0.0057 84.56)",
+          "oklch(61% 0.0054 84.56)",
+          "oklch(72% 0.0044 84.56)",
+          "oklch(84% 0.0028 84.56)",
+          "oklch(95% 0.0009 84.56)"
         ]
       },
       "muted": {
-        "role": "neutral",
-        "displayName": "轻填充",
+        "role": "primary",
+        "displayName": "选中底",
         "tonalRamp": [
-          "oklch(15% 0.0056 148.40)",
-          "oklch(25% 0.0096 148.40)",
-          "oklch(36% 0.0128 148.40)",
-          "oklch(47% 0.0160 148.40)",
-          "oklch(59% 0.0160 148.40)",
-          "oklch(71% 0.0128 148.40)",
-          "oklch(83% 0.0080 148.40)",
-          "oklch(95% 0.0032 148.40)"
+          "oklch(15% 0.0110 47.11)",
+          "oklch(26% 0.0176 47.11)",
+          "oklch(38% 0.0225 47.11)",
+          "oklch(49% 0.0241 47.11)",
+          "oklch(61% 0.0227 47.11)",
+          "oklch(72% 0.0186 47.11)",
+          "oklch(84% 0.0116 47.11)",
+          "oklch(95% 0.0038 47.11)"
         ]
       },
       "muted-foreground": {
         "role": "neutral",
-        "displayName": "次级文字",
+        "displayName": "辅助文字",
         "tonalRamp": [
-          "oklch(15% 0.0085 160.71)",
-          "oklch(25% 0.0146 160.71)",
-          "oklch(36% 0.0194 160.71)",
-          "oklch(47% 0.0243 160.71)",
-          "oklch(59% 0.0243 160.71)",
-          "oklch(71% 0.0194 160.71)",
-          "oklch(83% 0.0122 160.71)",
-          "oklch(95% 0.0049 160.71)"
+          "oklch(15% 0.0105 59.78)",
+          "oklch(26% 0.0168 59.78)",
+          "oklch(38% 0.0214 59.78)",
+          "oklch(49% 0.0230 59.78)",
+          "oklch(61% 0.0217 59.78)",
+          "oklch(72% 0.0178 59.78)",
+          "oklch(84% 0.0111 59.78)",
+          "oklch(95% 0.0036 59.78)"
         ]
       },
       "border": {
         "role": "neutral",
         "displayName": "分隔线",
         "tonalRamp": [
-          "oklch(15% 0.0055 136.09)",
-          "oklch(25% 0.0094 136.09)",
-          "oklch(36% 0.0125 136.09)",
-          "oklch(47% 0.0156 136.09)",
-          "oklch(59% 0.0156 136.09)",
-          "oklch(71% 0.0125 136.09)",
-          "oklch(83% 0.0078 136.09)",
-          "oklch(95% 0.0031 136.09)"
+          "oklch(15% 0.0081 73.06)",
+          "oklch(26% 0.0130 73.06)",
+          "oklch(38% 0.0166 73.06)",
+          "oklch(49% 0.0178 73.06)",
+          "oklch(61% 0.0168 73.06)",
+          "oklch(72% 0.0137 73.06)",
+          "oklch(84% 0.0086 73.06)",
+          "oklch(95% 0.0028 73.06)"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "输入边线",
+        "tonalRamp": [
+          "oklch(15% 0.0124 53.46)",
+          "oklch(26% 0.0199 53.46)",
+          "oklch(38% 0.0254 53.46)",
+          "oklch(49% 0.0273 53.46)",
+          "oklch(61% 0.0257 53.46)",
+          "oklch(72% 0.0211 53.46)",
+          "oklch(84% 0.0132 53.46)",
+          "oklch(95% 0.0043 53.46)"
+        ]
+      },
+      "brass": {
+        "role": "secondary",
+        "displayName": "引文出处与划线",
+        "tonalRamp": [
+          "oklch(15% 0.0435 36.87)",
+          "oklch(26% 0.0754 36.87)",
+          "oklch(38% 0.0984 36.87)",
+          "oklch(49% 0.1058 36.87)",
+          "oklch(61% 0.0996 36.87)",
+          "oklch(72% 0.0816 36.87)",
+          "oklch(84% 0.0510 36.87)",
+          "oklch(95% 0.0166 36.87)"
+        ]
+      },
+      "paper": {
+        "role": "secondary",
+        "displayName": "引文底",
+        "tonalRamp": [
+          "oklch(15% 0.0112 57.66)",
+          "oklch(26% 0.0180 57.66)",
+          "oklch(38% 0.0229 57.66)",
+          "oklch(49% 0.0246 57.66)",
+          "oklch(61% 0.0232 57.66)",
+          "oklch(72% 0.0190 57.66)",
+          "oklch(84% 0.0119 57.66)",
+          "oklch(95% 0.0039 57.66)"
+        ]
+      },
+      "quote-ink": {
+        "role": "secondary",
+        "displayName": "引文正文",
+        "tonalRamp": [
+          "oklch(15% 0.0242 40.66)",
+          "oklch(26% 0.0388 40.66)",
+          "oklch(38% 0.0495 40.66)",
+          "oklch(49% 0.0532 40.66)",
+          "oklch(61% 0.0501 40.66)",
+          "oklch(72% 0.0410 40.66)",
+          "oklch(84% 0.0257 40.66)",
+          "oklch(95% 0.0083 40.66)"
+        ]
+      },
+      "day-line": {
+        "role": "secondary",
+        "displayName": "逐日线与进度",
+        "tonalRamp": [
+          "oklch(15% 0.0435 33.58)",
+          "oklch(26% 0.0754 33.58)",
+          "oklch(38% 0.1102 33.58)",
+          "oklch(49% 0.1419 33.58)",
+          "oklch(61% 0.1335 33.58)",
+          "oklch(72% 0.1094 33.58)",
+          "oklch(84% 0.0684 33.58)",
+          "oklch(95% 0.0222 33.58)"
+        ]
+      },
+      "bar": {
+        "role": "secondary",
+        "displayName": "普通柱",
+        "tonalRamp": [
+          "oklch(15% 0.0405 37.65)",
+          "oklch(26% 0.0650 37.65)",
+          "oklch(38% 0.0829 37.65)",
+          "oklch(49% 0.0891 37.65)",
+          "oklch(61% 0.0839 37.65)",
+          "oklch(72% 0.0687 37.65)",
+          "oklch(84% 0.0429 37.65)",
+          "oklch(95% 0.0139 37.65)"
         ]
       },
       "destructive": {
         "role": "tertiary",
-        "displayName": "破坏性语义",
+        "displayName": "危险确认",
         "tonalRamp": [
-          "oklch(15% 0.0534 28.84)",
-          "oklch(25% 0.0916 28.84)",
-          "oklch(36% 0.1221 28.84)",
-          "oklch(47% 0.1526 28.84)",
-          "oklch(59% 0.1526 28.84)",
-          "oklch(71% 0.1221 28.84)",
-          "oklch(83% 0.0763 28.84)",
-          "oklch(95% 0.0305 28.84)"
+          "oklch(15% 0.0435 16.24)",
+          "oklch(26% 0.0754 16.24)",
+          "oklch(38% 0.1102 16.24)",
+          "oklch(49% 0.1421 16.24)",
+          "oklch(61% 0.1567 16.24)",
+          "oklch(72% 0.1260 16.24)",
+          "oklch(84% 0.0720 16.24)",
+          "oklch(95% 0.0225 16.24)"
         ]
       },
       "chart-blue": {
-        "role": "secondary",
-        "displayName": "灰蓝图表系列",
+        "role": "tertiary",
+        "displayName": "图表第二系列",
         "tonalRamp": [
-          "oklch(15% 0.0182 235.49)",
-          "oklch(25% 0.0313 235.49)",
-          "oklch(36% 0.0417 235.49)",
-          "oklch(47% 0.0521 235.49)",
-          "oklch(59% 0.0521 235.49)",
-          "oklch(71% 0.0417 235.49)",
-          "oklch(83% 0.0260 235.49)",
-          "oklch(95% 0.0104 235.49)"
+          "oklch(15% 0.0358 250.71)",
+          "oklch(26% 0.0575 250.71)",
+          "oklch(38% 0.0733 250.71)",
+          "oklch(49% 0.0788 250.71)",
+          "oklch(61% 0.0742 250.71)",
+          "oklch(72% 0.0608 250.71)",
+          "oklch(84% 0.0380 250.71)",
+          "oklch(95% 0.0123 250.71)"
+        ]
+      },
+      "chart-ochre": {
+        "role": "tertiary",
+        "displayName": "图表第三系列",
+        "tonalRamp": [
+          "oklch(15% 0.0435 67.90)",
+          "oklch(26% 0.0742 67.90)",
+          "oklch(38% 0.0946 67.90)",
+          "oklch(49% 0.1017 67.90)",
+          "oklch(61% 0.0957 67.90)",
+          "oklch(72% 0.0784 67.90)",
+          "oklch(84% 0.0490 67.90)",
+          "oklch(95% 0.0159 67.90)"
         ]
       },
       "chart-plum": {
-        "role": "secondary",
-        "displayName": "灰紫图表系列",
+        "role": "tertiary",
+        "displayName": "图表第四系列",
         "tonalRamp": [
-          "oklch(15% 0.0131 326.09)",
-          "oklch(25% 0.0224 326.09)",
-          "oklch(36% 0.0299 326.09)",
-          "oklch(47% 0.0374 326.09)",
-          "oklch(59% 0.0374 326.09)",
-          "oklch(71% 0.0299 326.09)",
-          "oklch(83% 0.0187 326.09)",
-          "oklch(95% 0.0075 326.09)"
+          "oklch(15% 0.0387 315.13)",
+          "oklch(26% 0.0622 315.13)",
+          "oklch(38% 0.0793 315.13)",
+          "oklch(49% 0.0852 315.13)",
+          "oklch(61% 0.0802 315.13)",
+          "oklch(72% 0.0657 315.13)",
+          "oklch(84% 0.0411 315.13)",
+          "oklch(95% 0.0133 315.13)"
+        ]
+      },
+      "quote-mark": {
+        "role": "secondary",
+        "displayName": "引文符号",
+        "tonalRamp": [
+          "oklch(15% 0.0435 38.78)",
+          "oklch(26% 0.0754 38.78)",
+          "oklch(38% 0.1102 38.78)",
+          "oklch(49% 0.1292 38.78)",
+          "oklch(61% 0.1216 38.78)",
+          "oklch(72% 0.0996 38.78)",
+          "oklch(84% 0.0623 38.78)",
+          "oklch(95% 0.0202 38.78)"
         ]
       },
       "dark-primary": {
         "role": "primary",
-        "displayName": "深色 · 墨绿",
+        "displayName": "深色 · 主色",
         "tonalRamp": [
-          "oklch(15% 0.0219 160.88)",
-          "oklch(25% 0.0375 160.88)",
-          "oklch(36% 0.0500 160.88)",
-          "oklch(47% 0.0625 160.88)",
-          "oklch(59% 0.0625 160.88)",
-          "oklch(71% 0.0500 160.88)",
-          "oklch(83% 0.0312 160.88)",
-          "oklch(95% 0.0125 160.88)"
+          "oklch(15% 0.0435 37.75)",
+          "oklch(26% 0.0754 37.75)",
+          "oklch(38% 0.0997 37.75)",
+          "oklch(49% 0.1072 37.75)",
+          "oklch(61% 0.1009 37.75)",
+          "oklch(72% 0.0827 37.75)",
+          "oklch(84% 0.0517 37.75)",
+          "oklch(95% 0.0168 37.75)"
         ]
       },
       "dark-primary-foreground": {
         "role": "neutral",
-        "displayName": "深色 · 主按钮前景",
+        "displayName": "深色 · 主按钮文字",
         "tonalRamp": [
-          "oklch(15% 0.0038 163.73)",
-          "oklch(25% 0.0065 163.73)",
-          "oklch(36% 0.0086 163.73)",
-          "oklch(47% 0.0108 163.73)",
-          "oklch(59% 0.0108 163.73)",
-          "oklch(71% 0.0086 163.73)",
-          "oklch(83% 0.0054 163.73)",
-          "oklch(95% 0.0022 163.73)"
+          "oklch(15% 0.0040 43.08)",
+          "oklch(26% 0.0065 43.08)",
+          "oklch(38% 0.0082 43.08)",
+          "oklch(49% 0.0089 43.08)",
+          "oklch(61% 0.0083 43.08)",
+          "oklch(72% 0.0068 43.08)",
+          "oklch(84% 0.0043 43.08)",
+          "oklch(95% 0.0014 43.08)"
         ]
       },
-      "dark-brass": {
-        "role": "secondary",
-        "displayName": "深色 · 暖金",
+      "dark-primary-hover": {
+        "role": "primary",
+        "displayName": "深色 · 官网主按钮悬停",
         "tonalRamp": [
-          "oklch(15% 0.0285 83.04)",
-          "oklch(25% 0.0489 83.04)",
-          "oklch(36% 0.0651 83.04)",
-          "oklch(47% 0.0814 83.04)",
-          "oklch(59% 0.0814 83.04)",
-          "oklch(71% 0.0651 83.04)",
-          "oklch(83% 0.0407 83.04)",
-          "oklch(95% 0.0163 83.04)"
-        ]
-      },
-      "dark-background": {
-        "role": "neutral",
-        "displayName": "深色 · 纸白",
-        "tonalRamp": [
-          "oklch(15% 0.0038 163.73)",
-          "oklch(25% 0.0065 163.73)",
-          "oklch(36% 0.0086 163.73)",
-          "oklch(47% 0.0108 163.73)",
-          "oklch(59% 0.0108 163.73)",
-          "oklch(71% 0.0086 163.73)",
-          "oklch(83% 0.0054 163.73)",
-          "oklch(95% 0.0022 163.73)"
-        ]
-      },
-      "dark-surface": {
-        "role": "neutral",
-        "displayName": "深色控件表面",
-        "tonalRamp": [
-          "oklch(15% 0.0069 157.04)",
-          "oklch(25% 0.0118 157.04)",
-          "oklch(36% 0.0157 157.04)",
-          "oklch(47% 0.0197 157.04)",
-          "oklch(59% 0.0197 157.04)",
-          "oklch(71% 0.0157 157.04)",
-          "oklch(83% 0.0098 157.04)",
-          "oklch(95% 0.0039 157.04)"
+          "oklch(15% 0.0297 44.53)",
+          "oklch(26% 0.0477 44.53)",
+          "oklch(38% 0.0608 44.53)",
+          "oklch(49% 0.0654 44.53)",
+          "oklch(61% 0.0615 44.53)",
+          "oklch(72% 0.0504 44.53)",
+          "oklch(84% 0.0315 44.53)",
+          "oklch(95% 0.0102 44.53)"
         ]
       },
       "dark-foreground": {
         "role": "neutral",
-        "displayName": "深色 · 墨色正文",
+        "displayName": "深色 · 正文",
         "tonalRamp": [
-          "oklch(15% 0.0026 151.89)",
-          "oklch(25% 0.0045 151.89)",
-          "oklch(36% 0.0060 151.89)",
-          "oklch(47% 0.0075 151.89)",
-          "oklch(59% 0.0075 151.89)",
-          "oklch(71% 0.0060 151.89)",
-          "oklch(83% 0.0038 151.89)",
-          "oklch(95% 0.0015 151.89)"
+          "oklch(15% 0.0075 70.53)",
+          "oklch(26% 0.0120 70.53)",
+          "oklch(38% 0.0153 70.53)",
+          "oklch(49% 0.0165 70.53)",
+          "oklch(61% 0.0155 70.53)",
+          "oklch(72% 0.0127 70.53)",
+          "oklch(84% 0.0080 70.53)",
+          "oklch(95% 0.0026 70.53)"
+        ]
+      },
+      "dark-background": {
+        "role": "neutral",
+        "displayName": "深色 · 纸底",
+        "tonalRamp": [
+          "oklch(15% 0.0040 43.08)",
+          "oklch(26% 0.0065 43.08)",
+          "oklch(38% 0.0082 43.08)",
+          "oklch(49% 0.0089 43.08)",
+          "oklch(61% 0.0083 43.08)",
+          "oklch(72% 0.0068 43.08)",
+          "oklch(84% 0.0043 43.08)",
+          "oklch(95% 0.0014 43.08)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "深色 · 面板",
+        "tonalRamp": [
+          "oklch(15% 0.0045 39.32)",
+          "oklch(26% 0.0072 39.32)",
+          "oklch(38% 0.0092 39.32)",
+          "oklch(49% 0.0099 39.32)",
+          "oklch(61% 0.0093 39.32)",
+          "oklch(72% 0.0076 39.32)",
+          "oklch(84% 0.0048 39.32)",
+          "oklch(95% 0.0015 39.32)"
+        ]
+      },
+      "dark-hero": {
+        "role": "neutral",
+        "displayName": "深色 · 官网首屏",
+        "tonalRamp": [
+          "oklch(15% 0.0093 43.75)",
+          "oklch(26% 0.0150 43.75)",
+          "oklch(38% 0.0191 43.75)",
+          "oklch(49% 0.0205 43.75)",
+          "oklch(61% 0.0193 43.75)",
+          "oklch(72% 0.0158 43.75)",
+          "oklch(84% 0.0099 43.75)",
+          "oklch(95% 0.0032 43.75)"
+        ]
+      },
+      "dark-rail": {
+        "role": "neutral",
+        "displayName": "深色 · 侧栏",
+        "tonalRamp": [
+          "oklch(15% 0.0047 39.30)",
+          "oklch(26% 0.0075 39.30)",
+          "oklch(38% 0.0095 39.30)",
+          "oklch(49% 0.0102 39.30)",
+          "oklch(61% 0.0096 39.30)",
+          "oklch(72% 0.0079 39.30)",
+          "oklch(84% 0.0049 39.30)",
+          "oklch(95% 0.0016 39.30)"
+        ]
+      },
+      "dark-soft": {
+        "role": "neutral",
+        "displayName": "深色 · 搜索与日历底格",
+        "tonalRamp": [
+          "oklch(15% 0.0063 48.22)",
+          "oklch(26% 0.0101 48.22)",
+          "oklch(38% 0.0129 48.22)",
+          "oklch(49% 0.0139 48.22)",
+          "oklch(61% 0.0131 48.22)",
+          "oklch(72% 0.0107 48.22)",
+          "oklch(84% 0.0067 48.22)",
+          "oklch(95% 0.0022 48.22)"
         ]
       },
       "dark-muted": {
-        "role": "neutral",
-        "displayName": "深色 · 轻填充",
+        "role": "primary",
+        "displayName": "深色 · 选中底",
         "tonalRamp": [
-          "oklch(15% 0.0118 155.86)",
-          "oklch(25% 0.0203 155.86)",
-          "oklch(36% 0.0270 155.86)",
-          "oklch(47% 0.0338 155.86)",
-          "oklch(59% 0.0338 155.86)",
-          "oklch(71% 0.0270 155.86)",
-          "oklch(83% 0.0169 155.86)",
-          "oklch(95% 0.0068 155.86)"
+          "oklch(15% 0.0204 34.23)",
+          "oklch(26% 0.0327 34.23)",
+          "oklch(38% 0.0417 34.23)",
+          "oklch(49% 0.0448 34.23)",
+          "oklch(61% 0.0422 34.23)",
+          "oklch(72% 0.0346 34.23)",
+          "oklch(84% 0.0216 34.23)",
+          "oklch(95% 0.0070 34.23)"
         ]
       },
       "dark-muted-foreground": {
         "role": "neutral",
-        "displayName": "深色 · 次级文字",
+        "displayName": "深色 · 辅助文字",
         "tonalRamp": [
-          "oklch(15% 0.0078 154.03)",
-          "oklch(25% 0.0134 154.03)",
-          "oklch(36% 0.0179 154.03)",
-          "oklch(47% 0.0224 154.03)",
-          "oklch(59% 0.0224 154.03)",
-          "oklch(71% 0.0179 154.03)",
-          "oklch(83% 0.0112 154.03)",
-          "oklch(95% 0.0045 154.03)"
+          "oklch(15% 0.0116 61.57)",
+          "oklch(26% 0.0186 61.57)",
+          "oklch(38% 0.0238 61.57)",
+          "oklch(49% 0.0255 61.57)",
+          "oklch(61% 0.0240 61.57)",
+          "oklch(72% 0.0197 61.57)",
+          "oklch(84% 0.0123 61.57)",
+          "oklch(95% 0.0040 61.57)"
         ]
       },
       "dark-border": {
         "role": "neutral",
         "displayName": "深色 · 分隔线",
         "tonalRamp": [
-          "oklch(15% 0.0101 154.33)",
-          "oklch(25% 0.0173 154.33)",
-          "oklch(36% 0.0230 154.33)",
-          "oklch(47% 0.0288 154.33)",
-          "oklch(59% 0.0288 154.33)",
-          "oklch(71% 0.0230 154.33)",
-          "oklch(83% 0.0144 154.33)",
-          "oklch(95% 0.0058 154.33)"
-        ]
-      },
-      "dark-destructive": {
-        "role": "tertiary",
-        "displayName": "深色 · 破坏性语义",
-        "tonalRamp": [
-          "oklch(15% 0.0382 28.15)",
-          "oklch(25% 0.0654 28.15)",
-          "oklch(36% 0.0872 28.15)",
-          "oklch(47% 0.1091 28.15)",
-          "oklch(59% 0.1091 28.15)",
-          "oklch(71% 0.0872 28.15)",
-          "oklch(83% 0.0545 28.15)",
-          "oklch(95% 0.0218 28.15)"
-        ]
-      },
-      "dark-chart-blue": {
-        "role": "secondary",
-        "displayName": "深色 · 灰蓝图表系列",
-        "tonalRamp": [
-          "oklch(15% 0.0157 235.58)",
-          "oklch(25% 0.0269 235.58)",
-          "oklch(36% 0.0359 235.58)",
-          "oklch(47% 0.0448 235.58)",
-          "oklch(59% 0.0448 235.58)",
-          "oklch(71% 0.0359 235.58)",
-          "oklch(83% 0.0224 235.58)",
-          "oklch(95% 0.0090 235.58)"
-        ]
-      },
-      "dark-chart-plum": {
-        "role": "secondary",
-        "displayName": "深色 · 灰紫图表系列",
-        "tonalRamp": [
-          "oklch(15% 0.0138 325.95)",
-          "oklch(25% 0.0236 325.95)",
-          "oklch(36% 0.0315 325.95)",
-          "oklch(47% 0.0393 325.95)",
-          "oklch(59% 0.0393 325.95)",
-          "oklch(71% 0.0315 325.95)",
-          "oklch(83% 0.0197 325.95)",
-          "oklch(95% 0.0079 325.95)"
-        ]
-      },
-      "control-border": {
-        "role": "neutral",
-        "displayName": "控件边框",
-        "tonalRamp": [
-          "oklch(15% 0.0075 147.69)",
-          "oklch(25% 0.0129 147.69)",
-          "oklch(36% 0.0172 147.69)",
-          "oklch(47% 0.0215 147.69)",
-          "oklch(59% 0.0215 147.69)",
-          "oklch(71% 0.0172 147.69)",
-          "oklch(83% 0.0108 147.69)",
-          "oklch(95% 0.0043 147.69)"
-        ]
-      },
-      "month-bar": {
-        "role": "secondary",
-        "displayName": "一般月份柱",
-        "tonalRamp": [
-          "oklch(15% 0.0147 156.72)",
-          "oklch(25% 0.0252 156.72)",
-          "oklch(36% 0.0335 156.72)",
-          "oklch(47% 0.0419 156.72)",
-          "oklch(59% 0.0419 156.72)",
-          "oklch(71% 0.0335 156.72)",
-          "oklch(83% 0.0210 156.72)",
-          "oklch(95% 0.0084 156.72)"
+          "oklch(15% 0.0095 46.21)",
+          "oklch(26% 0.0153 46.21)",
+          "oklch(38% 0.0195 46.21)",
+          "oklch(49% 0.0209 46.21)",
+          "oklch(61% 0.0197 46.21)",
+          "oklch(72% 0.0161 46.21)",
+          "oklch(84% 0.0101 46.21)",
+          "oklch(95% 0.0033 46.21)"
         ]
       },
       "dark-control-border": {
         "role": "neutral",
-        "displayName": "深色控件边框",
+        "displayName": "深色 · 输入边线",
         "tonalRamp": [
-          "oklch(15% 0.0117 152.56)",
-          "oklch(25% 0.0200 152.56)",
-          "oklch(36% 0.0267 152.56)",
-          "oklch(47% 0.0334 152.56)",
-          "oklch(59% 0.0334 152.56)",
-          "oklch(71% 0.0267 152.56)",
-          "oklch(83% 0.0167 152.56)",
-          "oklch(95% 0.0067 152.56)"
+          "oklch(15% 0.0147 52.51)",
+          "oklch(26% 0.0236 52.51)",
+          "oklch(38% 0.0301 52.51)",
+          "oklch(49% 0.0324 52.51)",
+          "oklch(61% 0.0305 52.51)",
+          "oklch(72% 0.0250 52.51)",
+          "oklch(84% 0.0156 52.51)",
+          "oklch(95% 0.0051 52.51)"
         ]
       },
-      "dark-month-bar": {
+      "dark-brass": {
         "role": "secondary",
-        "displayName": "深色一般月份柱",
+        "displayName": "深色 · 引文出处与划线、图表第二系列",
         "tonalRamp": [
-          "oklch(15% 0.0162 155.35)",
-          "oklch(25% 0.0278 155.35)",
-          "oklch(36% 0.0370 155.35)",
-          "oklch(47% 0.0463 155.35)",
-          "oklch(59% 0.0463 155.35)",
-          "oklch(71% 0.0370 155.35)",
-          "oklch(83% 0.0231 155.35)",
-          "oklch(95% 0.0093 155.35)"
+          "oklch(15% 0.0406 61.13)",
+          "oklch(26% 0.0652 61.13)",
+          "oklch(38% 0.0831 61.13)",
+          "oklch(49% 0.0893 61.13)",
+          "oklch(61% 0.0841 61.13)",
+          "oklch(72% 0.0689 61.13)",
+          "oklch(84% 0.0431 61.13)",
+          "oklch(95% 0.0140 61.13)"
+        ]
+      },
+      "dark-paper": {
+        "role": "secondary",
+        "displayName": "深色 · 引文底",
+        "tonalRamp": [
+          "oklch(15% 0.0150 42.73)",
+          "oklch(26% 0.0240 42.73)",
+          "oklch(38% 0.0307 42.73)",
+          "oklch(49% 0.0330 42.73)",
+          "oklch(61% 0.0310 42.73)",
+          "oklch(72% 0.0254 42.73)",
+          "oklch(84% 0.0159 42.73)",
+          "oklch(95% 0.0052 42.73)"
+        ]
+      },
+      "dark-day-line": {
+        "role": "secondary",
+        "displayName": "深色 · 逐日线与进度",
+        "tonalRamp": [
+          "oklch(15% 0.0435 35.26)",
+          "oklch(26% 0.0754 35.26)",
+          "oklch(38% 0.1052 35.26)",
+          "oklch(49% 0.1130 35.26)",
+          "oklch(61% 0.1064 35.26)",
+          "oklch(72% 0.0871 35.26)",
+          "oklch(84% 0.0545 35.26)",
+          "oklch(95% 0.0177 35.26)"
+        ]
+      },
+      "dark-bar": {
+        "role": "secondary",
+        "displayName": "深色 · 普通柱",
+        "tonalRamp": [
+          "oklch(15% 0.0429 35.74)",
+          "oklch(26% 0.0688 35.74)",
+          "oklch(38% 0.0878 35.74)",
+          "oklch(49% 0.0943 35.74)",
+          "oklch(61% 0.0888 35.74)",
+          "oklch(72% 0.0727 35.74)",
+          "oklch(84% 0.0455 35.74)",
+          "oklch(95% 0.0148 35.74)"
+        ]
+      },
+      "dark-destructive": {
+        "role": "tertiary",
+        "displayName": "深色 · 危险确认",
+        "tonalRamp": [
+          "oklch(15% 0.0435 9.59)",
+          "oklch(26% 0.0754 9.59)",
+          "oklch(38% 0.1102 9.59)",
+          "oklch(49% 0.1335 9.59)",
+          "oklch(61% 0.1256 9.59)",
+          "oklch(72% 0.1029 9.59)",
+          "oklch(84% 0.0643 9.59)",
+          "oklch(95% 0.0209 9.59)"
+        ]
+      },
+      "dark-chart-blue": {
+        "role": "tertiary",
+        "displayName": "深色 · 图表第三系列",
+        "tonalRamp": [
+          "oklch(15% 0.0380 253.29)",
+          "oklch(26% 0.0611 253.29)",
+          "oklch(38% 0.0779 253.29)",
+          "oklch(49% 0.0838 253.29)",
+          "oklch(61% 0.0789 253.29)",
+          "oklch(72% 0.0646 253.29)",
+          "oklch(84% 0.0404 253.29)",
+          "oklch(95% 0.0131 253.29)"
+        ]
+      },
+      "dark-chart-plum": {
+        "role": "tertiary",
+        "displayName": "深色 · 图表第四系列",
+        "tonalRamp": [
+          "oklch(15% 0.0179 325.95)",
+          "oklch(26% 0.0287 325.95)",
+          "oklch(38% 0.0366 325.95)",
+          "oklch(49% 0.0393 325.95)",
+          "oklch(61% 0.0370 325.95)",
+          "oklch(72% 0.0303 325.95)",
+          "oklch(84% 0.0189 325.95)",
+          "oklch(95% 0.0062 325.95)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "首页标题",
-        "purpose": "流体字号 clamp(36px, 4.5vw, 64px)。"
+        "displayName": "官网主标题",
+        "purpose": "官网首屏两行标题"
       },
-      "metric": {
-        "displayName": "阅读指标",
-        "purpose": "概览时长与天数，等宽数字，36–56 px，窄窗 30 px。"
+      "site-body": {
+        "displayName": "官网正文",
+        "purpose": "官网的默认阅读字号"
       },
-      "month-comparison": {
-        "displayName": "月度比较",
-        "purpose": "完整月份比较，差值采用暖金、500 字重。"
+      "site-action": {
+        "displayName": "官网按钮",
+        "purpose": "查看示例报告、快速开始"
+      },
+      "welcome": {
+        "displayName": "实例首页",
+        "purpose": "自部署入口的文楷标题"
       },
       "year-title": {
         "displayName": "年鉴标题",
-        "purpose": "按窗口宽度在 30–42 px 之间调整。"
+        "purpose": "书桌横幅的年份和报告名称"
+      },
+      "page-title": {
+        "displayName": "页面标题",
+        "purpose": "阅读笔记、深度报告等常规页面"
+      },
+      "section-title": {
+        "displayName": "报告章节",
+        "purpose": "深度报告的统计模块标题"
+      },
+      "study-title": {
+        "displayName": "书房面板标题",
+        "purpose": "最近在读、月榜和阅读日历"
+      },
+      "body": {
+        "displayName": "PC 正文",
+        "purpose": "常规页面文字与章节切换"
+      },
+      "study-body": {
+        "displayName": "书房正文",
+        "purpose": "概览和书架中的书目和摘录信息"
+      },
+      "label": {
+        "displayName": "常规控件",
+        "purpose": "搜索框和统计范围"
+      },
+      "compact-label": {
+        "displayName": "紧凑控件",
+        "purpose": "书架分类和排序"
+      },
+      "badge": {
+        "displayName": "来源标签",
+        "purpose": "模拟示例标识"
+      },
+      "rail-link": {
+        "displayName": "侧栏导航",
+        "purpose": "宽窗概览的四个页面入口"
+      },
+      "metric": {
+        "displayName": "统计数字",
+        "purpose": "年鉴时长、天数和数量"
+      },
+      "clipping": {
+        "displayName": "划线回顾",
+        "purpose": "概览中的短摘录"
+      },
+      "note": {
+        "displayName": "笔记原文",
+        "purpose": "阅读笔记正文和想法"
       }
     },
     "shadows": [
       {
-        "name": "select-popover",
-        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
-        "purpose": "现有 Radix Select 的 Tailwind shadow-md；不用于常规卡片。"
+        "name": "site-action",
+        "value": "0 6px 15px #3a1e1718",
+        "purpose": "官网主按钮"
       },
       {
-        "name": "report-actions",
-        "value": "0 14px 32px -18px rgb(37 45 41 / 22%), 0 4px 10px -4px rgb(37 45 41 / 8%)",
-        "purpose": "下载与保存面板，深色随 --elevation 切换。"
+        "name": "site-preview",
+        "value": "0 20px 46px -16px #28191340, 0 4px 10px #28191312",
+        "purpose": "官网概览预览窗"
+      },
+      {
+        "name": "site-cover",
+        "value": "0 2px 5px #36251c2e",
+        "purpose": "官网书单封面"
+      },
+      {
+        "name": "study-cover",
+        "value": "0 2px 5px #3923191f, 0 1px 1px #39231914",
+        "purpose": "最近阅读和月榜的小书封"
+      },
+      {
+        "name": "shelf-cover",
+        "value": "0 5px 12px #36251c24",
+        "purpose": "书架大封面"
+      },
+      {
+        "name": "elevation",
+        "value": "0 14px 32px -18px rgb(45 31 22 / 22%), 0 4px 10px -4px rgb(45 31 22 / 8%)",
+        "purpose": "浅色浮层和对话框"
+      },
+      {
+        "name": "dark-elevation",
+        "value": "0 18px 36px -18px rgb(0 0 0 / 60%), 0 4px 12px -4px rgb(0 0 0 / 40%)",
+        "purpose": "深色浮层和对话框"
       }
     ],
     "motion": [
       {
-        "name": "control-duration",
-        "value": "150ms",
-        "purpose": "现有导航与基础按钮的颜色反馈。"
+        "name": "controls",
+        "value": "150ms ease",
+        "purpose": "导航与主题选项的前景、背景和下划线"
       },
       {
-        "name": "control-easing",
-        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "当前 Tailwind transition-colors 默认缓动；导航使用 CSS 默认 ease。"
+        "name": "site-preview",
+        "value": "transform 220ms ease-out",
+        "purpose": "悬停上移 3px，减少动态效果时取消位移"
       },
       {
         "name": "chart-entry",
         "value": "250ms",
-        "purpose": "共享图表当前入场时长。"
+        "purpose": "PC 图表入场，减少动态效果时关闭"
       }
     ],
     "breakpoints": [
       {
-        "name": "max-1100px",
+        "name": "site-max-68rem",
+        "value": "68rem"
+      },
+      {
+        "name": "site-max-56rem",
+        "value": "56rem"
+      },
+      {
+        "name": "site-max-44rem",
+        "value": "44rem"
+      },
+      {
+        "name": "pc-max-1300",
+        "value": "1300px"
+      },
+      {
+        "name": "pc-max-1199",
+        "value": "1199px"
+      },
+      {
+        "name": "pc-max-1100",
         "value": "1100px"
       },
       {
-        "name": "max-960px",
+        "name": "pc-below-1050",
+        "value": "1050px"
+      },
+      {
+        "name": "pc-max-970",
+        "value": "970px"
+      },
+      {
+        "name": "pc-max-960",
         "value": "960px"
       },
       {
-        "name": "max-900px",
+        "name": "pc-max-900",
         "value": "900px"
       },
       {
-        "name": "max-760px",
+        "name": "pc-max-760",
         "value": "760px"
       },
       {
-        "name": "max-540px",
+        "name": "pc-max-540",
         "value": "540px"
       },
       {
-        "name": "max-420px",
-        "value": "420px"
+        "name": "pc-max-380",
+        "value": "380px"
       }
     ]
   },
   "components": [
     {
-      "name": "主要按钮",
+      "name": "官网主入口",
+      "kind": "button",
+      "refersTo": "site-action",
+      "description": "从官网进入公开示例。",
+      "html": "<a class=\"ds-site\" href=\"https://read.sunpm.me/me/\">查看示例报告<svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"><path d=\"M4 12h16m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-site{display:inline-flex;align-items:center;justify-content:center;gap:1.25rem;min-height:3.15rem;box-sizing:border-box;padding:.65rem 1.4rem;font:600 1rem/1.7 \"PingFang SC\",system-ui,sans-serif;border-radius:.25rem;border:1px solid transparent;background:var(--pine,#ad3624);color:var(--on-pine,#fff);box-shadow:0 6px 15px #3a1e1718;text-decoration:none}.ds-site:hover,.ds-site:active{background:var(--pine-hover,#802314)}.ds-site:focus-visible{outline:2px solid var(--pine,#ad3624);outline-offset:3px}"
+    },
+    {
+      "name": "主按钮",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "沿用当前 Button 的形状、尺寸与交互状态。",
-      "html": "<button class=\"ds-button-primary\" type=\"button\">查看报告</button>",
-      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:6px;font-family:var(--font-reading);font-size:14px;font-weight:500;line-height:20px;cursor:pointer;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1);background:var(--primary);color:var(--primary-foreground);border:0;}.ds-button-primary:hover{background:color-mix(in oklab,var(--primary) 90%,transparent);}.ds-button-primary:focus-visible{outline:2px solid var(--primary);outline-offset:4px;}.ds-button-primary:disabled{pointer-events:none;opacity:.5;}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none;}}"
+      "description": "发起当前任务。",
+      "html": "<button type=\"button\" class=\"ds-button-primary\">开始采集</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;gap:8px;border:0;border-radius:var(--radius-control,.25rem);background:var(--primary,#ad3624);color:var(--primary-foreground,#fff);box-sizing:border-box;font:400 16px/1.5 system-ui,\"PingFang SC\",sans-serif;cursor:pointer;transition:background-color .15s cubic-bezier(.4,0,.2,1)}.ds-button-primary:is(:hover,:active):not(:disabled){background:color-mix(in srgb,var(--primary,#ad3624) 90%,transparent)}.ds-button-primary:focus-visible{outline:2px solid var(--primary,#ad3624);outline-offset:4px}.ds-button-primary:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}}"
     },
     {
-      "name": "次要按钮",
+      "name": "描边按钮",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "沿用当前 Button 的形状、尺寸与交互状态。",
-      "html": "<button class=\"ds-button-outline\" type=\"button\">重新检查</button>",
-      "css": ".ds-button-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:6px;font-family:var(--font-reading);font-size:14px;font-weight:500;line-height:20px;cursor:pointer;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1);background:var(--background);color:var(--foreground);border:1px solid var(--control-border);}.ds-button-outline:hover{background:var(--muted);}.ds-button-outline:focus-visible{outline:2px solid var(--primary);outline-offset:4px;}.ds-button-outline:disabled{pointer-events:none;opacity:.5;}@media(prefers-reduced-motion:reduce){.ds-button-outline{transition:none;}}"
+      "description": "与主操作并列的次要动作。",
+      "html": "<button type=\"button\" class=\"ds-button-outline\">重新检查</button>",
+      "css": ".ds-button-outline{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;gap:8px;border:1px solid var(--control-border,#968479);border-radius:var(--radius-control,.25rem);background:var(--background,#fcf9f2);color:var(--foreground,#29211e);box-sizing:border-box;font:400 16px/1.5 system-ui,\"PingFang SC\",sans-serif;cursor:pointer;transition:background-color .15s cubic-bezier(.4,0,.2,1)}.ds-button-outline:is(:hover,:active):not(:disabled){background:var(--muted,#f8e5dc)}.ds-button-outline:focus-visible{outline:2px solid var(--primary,#ad3624);outline-offset:4px}.ds-button-outline:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button-outline{transition:none}}"
     },
     {
-      "name": "轻操作按钮",
+      "name": "轻操作",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "沿用当前 Button 的形状、尺寸与交互状态。",
-      "html": "<button class=\"ds-button-ghost\" type=\"button\">清除筛选</button>",
-      "css": ".ds-button-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:6px;font-family:var(--font-reading);font-size:14px;font-weight:500;line-height:20px;cursor:pointer;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1);background:transparent;color:var(--foreground);border:0;}.ds-button-ghost:hover{background:var(--muted);}.ds-button-ghost:focus-visible{outline:2px solid var(--primary);outline-offset:4px;}.ds-button-ghost:disabled{pointer-events:none;opacity:.5;}@media(prefers-reduced-motion:reduce){.ds-button-ghost{transition:none;}}"
+      "description": "退出当前确认状态。",
+      "html": "<button type=\"button\" class=\"ds-button-ghost\">取消</button>",
+      "css": ".ds-button-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;gap:8px;border:0;border-radius:var(--radius-control,.25rem);background:transparent;color:var(--foreground,#29211e);box-sizing:border-box;font:400 16px/1.5 system-ui,\"PingFang SC\",sans-serif;cursor:pointer;transition:background-color .15s cubic-bezier(.4,0,.2,1)}.ds-button-ghost:is(:hover,:active):not(:disabled){background:var(--muted,#f8e5dc)}.ds-button-ghost:focus-visible{outline:2px solid var(--primary,#ad3624);outline-offset:4px}.ds-button-ghost:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button-ghost{transition:none}}"
+    },
+    {
+      "name": "危险确认",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "只用于明确清除对象后的确认步骤。",
+      "html": "<button type=\"button\" class=\"ds-button-destructive\">确认清除当前报告</button>",
+      "css": ".ds-button-destructive{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;gap:8px;border:0;border-radius:var(--radius-control,.25rem);background:var(--destructive,#9e1835);color:var(--primary-foreground,#fff);box-sizing:border-box;font:400 16px/1.5 system-ui,\"PingFang SC\",sans-serif;cursor:pointer;transition:background-color .15s cubic-bezier(.4,0,.2,1)}.ds-button-destructive:is(:hover,:active):not(:disabled){background:color-mix(in srgb,var(--destructive,#9e1835) 90%,transparent)}.ds-button-destructive:focus-visible{outline:2px solid var(--primary,#ad3624);outline-offset:4px}.ds-button-destructive:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button-destructive{transition:none}}"
     },
     {
       "name": "书架搜索",
       "kind": "input",
-      "refersTo": "search",
-      "description": "按书名或作者检索。",
-      "html": "<label class=\"ds-search\"><input type=\"search\" aria-label=\"搜索书名或作者\" placeholder=\"搜索书名或作者\"></label>",
-      "css": ".ds-search{box-sizing:border-box;font-family:var(--font-reading);flex: 1 1 230px;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  height: 44px;\n  padding-inline: 12px;\n  border: 1px solid var(--control-border);\n  border-radius: var(--radius-control);\n  background: var(--surface);\n  min-width: 0;}.ds-search input{color:var(--foreground);font-family:inherit;border:0;outline: none;\n  min-width: 0;\n  width: 100%;\n  height: 100%;\n  line-height: 20px;\n  background: transparent;\n  font-size: 14px;}.ds-search:focus-within{outline: 2px solid var(--primary);\n  outline-offset: 2px;}.ds-search input::placeholder{color: var(--muted-foreground);\n  opacity: 1;}"
+      "refersTo": "study-search",
+      "description": "按书名或作者筛选，聚焦时在整个输入区外绘制轮廓。",
+      "html": "<label class=\"ds-find\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg><input type=\"search\" aria-label=\"搜索书名或作者\" placeholder=\"搜索书名或作者\"></label>",
+      "css": ".ds-find{display:flex;align-items:center;gap:10px;box-sizing:border-box;height:44px;width:100%;max-width:370px;padding:0 12px;border:1px solid var(--border,#e5dcd1);border-radius:var(--radius-control,.25rem);background:var(--soft,#faf8f4);color:var(--muted-foreground,#695c52);cursor:text}.ds-find input{min-width:0;flex:1;height:100%;color:var(--foreground,#29211e);font:400 14px/20px system-ui,\"PingFang SC\",sans-serif;border:0;outline:0;background:transparent;padding:0;caret-color:var(--primary,#ad3624)}.ds-find input::placeholder{color:var(--muted-foreground,#695c52);opacity:1}.ds-find:focus-within{outline:2px solid var(--primary,#ad3624);outline-offset:2px}"
     },
     {
-      "name": "顶部主导航",
+      "name": "概览侧栏",
       "kind": "nav",
-      "refersTo": "navigation-item-active",
-      "description": "从当前导航定义与 CSS 生成；文字、选中下划线和焦点沿用实际样式。",
-      "html": "<nav class=\"ds-primary-nav\" aria-label=\"导航预览\"><a class=\"ds-nav-link ds-active\" href=\"#overview\" aria-current=\"page\">阅读概览</a><a class=\"ds-nav-link\" href=\"#report\">深度报告</a><a class=\"ds-nav-link\" href=\"#shelf\">我的书架</a><a class=\"ds-nav-link\" href=\"#notes\">阅读笔记</a></nav>",
-      "css": ".ds-primary-nav{font-family:var(--font-reading);line-height:1.5}.ds-nav-link{text-decoration:none}\n:focus-visible{outline: 2px solid var(--primary);\n  outline-offset: 4px;}\n.ds-primary-nav{display: flex;\n  align-items: center;\n  gap: 8px;}\n.ds-nav-link{position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 44px;\n  padding: 10px 12px;\n  border-radius: 6px;\n  font-size: 15px;\n  white-space: nowrap;\n  color: var(--muted-foreground);\n  transition:\n    color 150ms,\n    background 150ms;}\n.ds-nav-link::after{content: \"\";\n  position: absolute;\n  inset: auto 12px 0;\n  height: 2px;\n  border-radius: 2px;\n  background: var(--primary);\n  opacity: 0;\n  transition: opacity 150ms;}\n.ds-nav-link.ds-active{color: var(--primary);}\n.ds-nav-link.ds-active{font-weight: 500;}\n.ds-nav-link.ds-active::after{opacity: 1;}\n.ds-nav-link:hover{color: var(--primary);\n  background: var(--muted);}\n@media(prefers-reduced-motion:reduce){.ds-nav-link,.ds-nav-link::after{transition:none}}"
+      "refersTo": "rail-active",
+      "description": "淡底和朱砂文字标明当前页，图标与文字同时出现。",
+      "html": "<nav class=\"ds-rail\" aria-label=\"主导航\"><a href=\"https://read.sunpm.me/me/\" aria-current=\"page\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"></path></svg>阅读概览</a><a href=\"https://read.sunpm.me/me/?view=shelf\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m16 6 4 14\"></path><path d=\"M12 6v14\"></path><path d=\"M8 8v12\"></path><path d=\"M4 4v16\"></path></svg>我的书架</a></nav>",
+      "css": ".ds-rail{display:grid;gap:4px;max-width:200px;background:var(--rail,#f8f4eb);padding:14px}.ds-rail a{box-sizing:border-box;display:flex;align-items:center;gap:14px;min-height:44px;padding:10px 12px;color:var(--muted-foreground,#695c52);border-radius:var(--radius-control,.25rem);font:550 15px/1.5 system-ui,\"PingFang SC\",sans-serif;text-decoration:none;transition:color .15s ease,background .15s ease}.ds-rail a:is([aria-current=page],:hover,:active){background:var(--muted,#f8e5dc);color:var(--primary,#ad3624)}.ds-rail a:focus-visible{outline:2px solid var(--primary,#ad3624);outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-rail a{transition:none}}"
     },
     {
-      "name": "报告章节",
+      "name": "模拟示例",
+      "kind": "chip",
+      "refersTo": "sample-badge",
+      "description": "标明数据来源，和年鉴标题同排。",
+      "html": "<span class=\"ds-sample\">模拟示例</span>",
+      "css": ".ds-sample{display:inline-block;font:400 12px/1.5 system-ui,\"PingFang SC\",sans-serif;color:var(--primary,#ad3624);border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:4px;padding:2px 8px}"
+    },
+    {
+      "name": "划线回顾",
       "kind": "card",
-      "refersTo": "data-panel",
-      "description": "细线分隔的统计章节。",
-      "html": "<section class=\"ds-panel\"><h2>月度阅读时长</h2><details><summary>完整数据与统计口径</summary>阅读与收听时长按月汇总。</details></section>",
-      "css": ".ds-panel{color:var(--foreground);font-family:var(--font-reading);min-width: 0;\n  padding-block: 20px;\n  border-top: 1px solid var(--border);}.ds-panel h2{font-size:18px;font-weight:500;margin:0}.ds-panel details{font-size: 14px;\n  color: var(--muted-foreground);\n  margin-top: 12px;}.ds-panel summary{cursor:pointer;padding-block:12px}.ds-panel summary:focus-visible{outline:2px solid var(--primary);outline-offset:4px}"
+      "refersTo": "clipping",
+      "description": "展示公开示例中的一条原创划线，保留书名和日期。",
+      "html": "<section class=\"ds-clip\"><h2><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"></path><path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"></path></svg>划线回顾</h2><a href=\"https://read.sunpm.me/me/?view=notes&amp;book=demo-7\"><blockquote>一个宇宙快要搬空了。玻璃球里，还有一只小虾在水草间游来游去。</blockquote><small>《三体全集（全三册）》<time datetime=\"2025-12-28\">12-28</time></small></a></section>",
+      "css": ".ds-clip{max-width:320px;padding:16px 19px;background:var(--paper,#f6e5d9);border:1px solid color-mix(in srgb,var(--brass,#863d28) 10%,var(--paper,#f6e5d9));border-radius:var(--radius-control,.25rem);font:14px/1.5 system-ui,\"PingFang SC\",sans-serif}.ds-clip h2{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;margin:0;color:var(--brass,#863d28)}.ds-clip svg{color:var(--quote-mark,#bd5f40)}.ds-clip a{display:block;text-decoration:none;color:var(--quote-ink,#4d2c20)}.ds-clip blockquote{margin:20px 0;font:400 19px/1.8 var(--font-reading,\"LXGW WenKai Lite\",\"Kaiti SC\",\"KaiTi\",\"PingFang SC\",sans-serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ds-clip small{display:flex;justify-content:space-between;gap:6px;font-size:13px;color:var(--brass,#863d28)}.ds-clip a:hover small,.ds-clip a:active small{color:var(--primary,#ad3624)}.ds-clip a:focus-visible{outline:2px solid var(--primary,#ad3624);outline-offset:4px}"
     },
     {
-      "name": "月份选择",
+      "name": "书架视图",
       "kind": "custom",
-      "refersTo": "month-selected",
-      "description": "月合计与逐日线共用选择状态。",
-      "html": "<button type=\"button\" class=\"ds-month\" aria-pressed=\"true\"><strong>24.3</strong><span class=\"ds-days\"><i style=\"height:50%\"></i><i style=\"height:30%\"></i><i style=\"height:10%\"></i><i style=\"height:62%\"></i><i style=\"height:70%\"></i><i style=\"height:0%\"></i><i style=\"height:45%\"></i><i style=\"height:28%\"></i><i style=\"height:59%\"></i><i style=\"height:10%\"></i><i style=\"height:35%\"></i><i style=\"height:20%\"></i><i style=\"height:51%\"></i><i style=\"height:64%\"></i><i style=\"height:72%\"></i><i style=\"height:0%\"></i><i style=\"height:40%\"></i><i style=\"height:52%\"></i><i style=\"height:83%\"></i><i style=\"height:11%\"></i><i style=\"height:45%\"></i><i style=\"height:57%\"></i><i style=\"height:60%\"></i><i style=\"height:0%\"></i><i style=\"height:90%\"></i><i style=\"height:67%\"></i><i style=\"height:31%\"></i><i style=\"height:80%\"></i><i style=\"height:60%\"></i><i style=\"height:80%\"></i></span><span>11 月</span></button>",
-      "css": ".ds-month{width:100px;background:var(--muted);font-family:var(--font-reading);cursor:pointer;border:0;padding: 6px 3px;\n  color: var(--muted-foreground);\n  font-size: 14px;\n  font-variant-numeric: tabular-nums;\n  transition: background-color 150ms;color:var(--primary)}.ds-month strong{font-weight: 500;\n  font-size: 18px;}.ds-days{align-items:end;gap:1px;height: 110px;\n  display: flex;\n  border-bottom: 1px solid var(--border);\n  margin: 8px 0;}.ds-days i{flex:1;background:var(--primary)}.ds-month span:last-child{text-decoration:underline;text-underline-offset:6px}.ds-month:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.ds-month:hover{color:var(--foreground)}"
-    },
-    {
-      "name": "笔记正文",
-      "kind": "custom",
-      "description": "来源、段落与划线样式；内容明确为预览占位。",
-      "html": "<article class=\"ds-note\"><div class=\"ds-note-source\">书名 · 章节 · 日期</div><blockquote class=\"ds-note-text\">笔记正文预览，非书籍引文。</blockquote></article>",
-      "css": ".ds-note{font-family:var(--font-reading);color:var(--foreground);border-top: 1px solid var(--border);\n  padding-block: 24px;}.ds-note-source{color: var(--muted-foreground);\n  font-size: 14px;\n  line-height: 1.8;}.ds-note-text{margin-inline:0;font-size: 19px;\n  line-height: 1.9;\n  white-space: pre-wrap;\n  margin-block: 14px;\n  overflow-wrap: anywhere;text-decoration: underline;\n  text-decoration-color: var(--brass);\n  text-underline-offset: 5px;\n  text-decoration-thickness: 1px;}"
+      "refersTo": "shelf-view",
+      "description": "原生单选按钮切换封面和列表，按下状态使用实底反白。",
+      "html": "<fieldset class=\"ds-views\" aria-label=\"书架视图\"><label><input type=\"radio\" name=\"ds-shelf-view\" checked><span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v18\"></path><path d=\"M3 12h18\"></path><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect></svg>封面</span></label><label><input type=\"radio\" name=\"ds-shelf-view\" ><span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 5h.01\"></path><path d=\"M3 12h.01\"></path><path d=\"M3 19h.01\"></path><path d=\"M8 5h13\"></path><path d=\"M8 12h13\"></path><path d=\"M8 19h13\"></path></svg>列表</span></label></fieldset>",
+      "css": ".ds-views{display:inline-flex;background:var(--surface,#fff);border-radius:var(--radius-control,.25rem);padding:2px;border:1px solid var(--border,#e5dcd1);margin:0}.ds-views label{position:relative;cursor:pointer}.ds-views input{position:absolute;clip-path:inset(50%);width:1px;height:1px}.ds-views span{display:flex;align-items:center;gap:6px;border-radius:2px;min-height:30px;padding:0 8px;color:var(--muted-foreground,#695c52);font:400 13px/20px system-ui,\"PingFang SC\",sans-serif}.ds-views label:hover span{color:var(--primary,#ad3624)}.ds-views input:checked+span{background:var(--primary,#ad3624);color:var(--primary-foreground,#fff)}.ds-views input:focus-visible+span{outline:2px solid var(--primary,#ad3624);outline-offset:2px}"
     }
   ],
   "narrative": {
-    "northStar": "阅读留下的纹理",
-    "overview": "阅纹以纸白、墨色正文与墨绿强调承托阅读记录；深色界面用墨黑绿表面与浅墨绿强调延续同一身份。霞鹜文楷轻便版和「层页」标志保留阅读的质感，界面本身保持安静、清楚，让书籍、图表和笔记承担内容。\n\n年鉴用逐日长短不同的细线呈现阅读节律，月度书榜和划线把数字带回具体内容。深报并排呈现可比较的数据，书架以封面和书名为主，单书笔记将出处留在正文旁。",
+    "northStar": "一本私人的阅读年鉴",
+    "overview": "翻开阅纹，读者先认出自己的书，再从日期、时长和划线想起那段阅读。点一个月份，就能找到当时花时间最多的几本书。再翻到其中一本，看看自己留下了什么。\n\n这本年鉴轻松、亲切，像熟悉的书房。黑猫捧着夹有红书签的黄书，守在入口。概览的书桌旁放着茶杯和绿枝，书架上的橘猫在书堆边打盹。视线移到正文时，留给读者的是完整的段落和近在手边的出处。",
     "keyCharacteristics": [
-      "纸白墨绿，正文与强调色分离。",
-      "同一阅读字体贯穿界面、图表与报告。",
-      "细线与表面分层，控件克制，内容优先。",
-      "数据范围、来源和交互状态清楚可辨。"
+      "读者凭书猫认出阅纹，凭水彩插画找到汇总，凭书封辨认作品。",
+      "宋体引出年鉴，文楷呈现摘录，系统字体承载操作与数字。",
+      "主色标记操作和当前选择，阅读总量沿用正文色。",
+      "日期、统计范围和笔记来源靠近所解释的内容。"
     ],
     "rules": [
       {
-        "name": "正文与强调分离",
-        "body": "正文使用 `foreground`，主色留给操作、选中状态和关键数据。",
+        "name": "同名变量",
+        "body": "官网的 `--paper` 是整页纸底，PC 书房的 `--paper` 是引文底。跨页面复用颜色时先看它承载的内容。",
         "section": "colors"
       },
       {
-        "name": "作品与出处",
-        "body": "书名按内容换行，正文保留段落和标点，作者、章节与日期靠近原文。",
+        "name": "摘录与原文",
+        "body": "概览摘录最多三行，最近笔记最多两行。进入阅读笔记后展开原文，书名、章节与日期跟随内容。",
         "section": "typography"
+      },
+      {
+        "name": "选中与层次",
+        "body": "用边框、下划线或底色表示选择，保留书封原有的阴影和位置。",
+        "section": "elevation"
       }
     ],
     "dos": [
-      "让时长、天数与统计范围一起出现。",
-      "将选中月份、对应书目和原句联系起来。",
-      "保留数据来源、覆盖情况、操作结果与恢复路径。"
+      "**Do** 让读者从一个月份找到当月的书，从一本书回到当时的笔记。",
+      "**Do** 将统计周期、数值与单位摆在一起。当前书架和累计笔记各自标清范围。",
+      "**Do** 保留搜索条件、空结果和清除入口，让读者可以原地调整筛选。"
     ],
     "donts": [
-      "避免将累计笔记或当前书架解释为某次统计范围内的新增量。",
-      "避免将缺失的日记录、书榜和笔记当作真实零值。",
-      "避免让重复容器、装饰和长说明抢占正文空间。"
+      "**Don't** 用月榜推测某天读了哪本书，或把缺失值补成零。",
+      "**Don't** 把摘录的行数限制套在笔记正文上。",
+      "**Don't** 给每段统计都加卡片和阴影，或用重复说明占用原文的位置。"
     ]
   }
 }
