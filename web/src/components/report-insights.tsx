@@ -69,8 +69,8 @@ export function TimeInsights({ insights }: { insights: Insights }) {
 }
 export function NoteDensity({ insights }: { insights: Insights }) {
   return (
-    <details className="data-panel method-details report-insights">
-      <summary>单书已采集笔记密度</summary>
+    <section className="data-panel report-insights">
+      <h2>单书已采集笔记密度</h2>
       <p>已采集笔记／阅读小时 · {insights.scope}。仅描述已采集内容，不代表阅读质量。</p>
       {insights.density.map((book) => (
         <article key={book.bookId} className="density-row">
@@ -85,7 +85,7 @@ export function NoteDensity({ insights }: { insights: Insights }) {
         </article>
       ))}
       {!insights.density.length && <p>尚未取得可计算密度的书籍记录。</p>}
-    </details>
+    </section>
   )
 }
 export function MonthDetail({

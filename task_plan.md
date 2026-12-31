@@ -4,6 +4,8 @@
 
 ## 当前阶段
 
+深度报告与阅读笔记本地实施 `complete`。已有模块接入章节索引、全年节律与双月对照，笔记支持按书翻阅和摘录墙。[体验专题](docs/plans/report-experience.md#deep-notebook) · [本地验收](docs/quality-log.md#deep-notebook)。公开站发布 `in_progress`。通过 `main` 触发 Netlify 发布，以正式域名可进入全年节律、切换对照月份、按书回看并保留摘录墙筛选为完成判据。
+
 设计系统文档重写 `complete`。从官网与 PC 代码提取样式，核对公开实页，重写[设计系统](DESIGN.md)八个章节并生成 [Impeccable 配套数据](.impeccable/design.json)。下一次变更页面样式时同步核对对应规范和预览。[专题与验收](docs/plans/design.md#design-document)
 
 书猫与书房公开发布 `complete`。官网、PC 阅读概览与书架已从 `main` 发布，正式域名已复验书猫标志、主题继承、书架选书和同书笔记。[生产验收](docs/quality-log.md#book-cat-release) · [发布路径](docs/plans/website.md#production-handoff)

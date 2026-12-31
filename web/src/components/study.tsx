@@ -8,22 +8,22 @@ import type { useReading } from '@/hooks/use-reading'
 import { publicDemo } from '@/navigation'
 import { type MonthPath, number } from './report-module'
 
-type Study = {
+export type Study = {
   report: ReadingReport
   booksByDay?: ReturnType<typeof useReading>['booksByDay']
   books: Book[]
   openBook: (book: Book, content: ReactNode, className: string, label?: string) => ReactNode
   pathFor: (view: string) => To
-  notesFor: (bookId: string) => To
+  notesFor: (bookId: string, withinMonth?: string) => To
 }
 
-function readingTime(seconds?: number) {
+export function readingTime(seconds?: number) {
   if (seconds == null) return '—'
   if (seconds > 0 && seconds < 60) return '不足 1 分钟'
   return seconds < 3600 ? `${Math.round(seconds / 60)} 分钟` : `${number(seconds / 3600)} 小时`
 }
 
-function title(book: Book) {
+export function shortTitle(book: Book) {
   return book.title.split(/[（：]/)[0] || book.title
 }
 
@@ -47,7 +47,7 @@ export function BookCover({ book, imageOnly = false }: { book: Book; imageOnly?:
         />
       ) : (
         <>
-          <strong>{title(book)}</strong>
+          <strong>{shortTitle(book)}</strong>
           <span>{book.author}</span>
         </>
       )}
@@ -199,6 +199,47 @@ function Calendar({
   )
 }
 
+export function MonthRanking({ study, month }: { study: Study; month: string }) {
+  const { report, books, openBook } = study
+  const detail = report.insights?.months?.find((item) => item.month === month)
+  return (
+    <>
+      {detail?.books?.length ? (
+        <ol>
+          {detail.books.slice(0, 3).map((row, i) => {
+            // 月榜仅给书名，书架中有重名时不关联单书。
+            const matches = books.filter((book) => book.title === row.title)
+            const book = matches.length === 1 ? matches[0] : undefined
+            const content = (
+              <>
+                <i>{i + 1}</i>
+                {book && <BookCover book={book} />}
+                <span className="rank-name">
+                  <strong>{book ? shortTitle(book) : row.title}</strong>
+                  {book && <small>{author(book)}</small>}
+                </span>
+                <span>{readingTime(row.seconds)}</span>
+              </>
+            )
+            return (
+              // biome-ignore lint/suspicious/noArrayIndexKey: Monthly rankings have no ids and may contain duplicate titles.
+              <li key={`${month}:${i}${row.title}`}>
+                {book ? (
+                  openBook(book, content, 'rank-line')
+                ) : (
+                  <div className="rank-line">{content}</div>
+                )}
+              </li>
+            )
+          })}
+        </ol>
+      ) : (
+        <p className="scope-note">{detail?.books ? '当月没有上榜书籍。' : '尚未取得当月书榜。'}</p>
+      )}
+    </>
+  )
+}
+
 function MonthlyReview({
   study,
   months,
@@ -214,7 +255,7 @@ function MonthlyReview({
   onSelect: (month: string) => void
   monthPath: MonthPath
 }) {
-  const { report, books, openBook, pathFor } = study
+  const { report, pathFor } = study
   const month = active.label
   const detail = report.insights?.months?.find((item) => item.month === month)
   const index = months.indexOf(active)
@@ -256,40 +297,7 @@ function MonthlyReview({
             <ChevronRight />
           </Link>
         </header>
-        {detail?.books?.length ? (
-          <ol>
-            {detail.books.slice(0, 3).map((row, i) => {
-              // 月榜仅给书名，书架中有重名时不关联单书。
-              const matches = books.filter((book) => book.title === row.title)
-              const book = matches.length === 1 ? matches[0] : undefined
-              const content = (
-                <>
-                  <i>{i + 1}</i>
-                  {book && <BookCover book={book} />}
-                  <span className="rank-name">
-                    <strong>{book ? title(book) : row.title}</strong>
-                    {book && <small>{author(book)}</small>}
-                  </span>
-                  <span>{readingTime(row.seconds)}</span>
-                </>
-              )
-              return (
-                // biome-ignore lint/suspicious/noArrayIndexKey: Monthly rankings have no ids and may contain duplicate titles.
-                <li key={`${month}:${i}${row.title}`}>
-                  {book ? (
-                    openBook(book, content, 'rank-line')
-                  ) : (
-                    <div className="rank-line">{content}</div>
-                  )}
-                </li>
-              )
-            })}
-          </ol>
-        ) : (
-          <p className="scope-note">
-            {detail?.books ? '当月没有上榜书籍。' : '尚未取得当月书榜。'}
-          </p>
-        )}
+        <MonthRanking study={study} month={month} />
       </section>
       <Calendar study={study} days={days} month={month} controls={controls} />
       <section className="study-panel study-trend">
@@ -398,7 +406,7 @@ export function StudyOverview({
             <div>
               <p>{note.text}</p>
               <small>
-                {book ? title(book) : note.title} · {note.date?.slice(5)}
+                {book ? shortTitle(book) : note.title} · {note.date?.slice(5)}
               </small>
             </div>
           </Link>
@@ -411,7 +419,7 @@ export function StudyOverview({
       book,
       <>
         <BookCover book={book} />
-        <span>{title(book)}</span>
+        <span>{shortTitle(book)}</span>
       </>,
       'study-row',
     )
@@ -479,7 +487,7 @@ export function StudyOverview({
               <div>
                 {openBook(current, <BookCover book={current} />, 'current-cover')}
                 <div>
-                  <h3>{title(current)}</h3>
+                  <h3>{shortTitle(current)}</h3>
                   <small>{author(current)}</small>
                   <BookProgress book={current} />
                   <small>
@@ -584,7 +592,7 @@ export function StudyShelf({
                 <BookCover book={book} />
                 <span className="rank-name">
                   <span>
-                    <strong>{title(book)}</strong>
+                    <strong>{shortTitle(book)}</strong>
                     <small>{readingTime(book.seconds)}</small>
                   </span>
                   <progress
@@ -651,7 +659,7 @@ export function StudyShelf({
                   </button>
                 )}
                 <div className="book-copy">
-                  <h3>{openBook(book, list ? book.title : title(book), 'book-trigger')}</h3>
+                  <h3>{openBook(book, list ? book.title : shortTitle(book), 'book-trigger')}</h3>
                   {list && (
                     <>
                       <p>{book.author}</p>

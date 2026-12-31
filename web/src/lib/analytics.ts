@@ -10,13 +10,23 @@ const config = typeof __PC_ANALYTICS__ === 'undefined' ? null : __PC_ANALYTICS__
 const configured = !import.meta.env.DEV && !!config && window.location.origin === config.origin
 const entryKey = 'yuewen-private-entry'
 const viewSchema = z.object({
-  section: z.enum(['时间', '偏好', '书架', '笔记']),
+  reportPage: z.union([
+    z.number().int().min(1).max(27),
+    z.enum(['rhythm', 'compare', 'selections', 'density']),
+  ]),
+  compared: z.tuple([z.string(), z.string()]).optional(),
   category: z.string().max(100),
   sort: z.enum(['recent', 'title', 'progress', 'time']),
   list: z.boolean(),
   shelfSelection: z.string().optional(),
-  noteType: z.enum(['全部', 'highlight', 'thought', 'bookmark']),
-  noteLimit: z.number().int().min(24).max(10000),
+  noteView: z.object({
+    wall: z.boolean(),
+    order: z.enum(['recent', 'oldest', 'rotate']),
+    type: z.enum(['全部', 'highlight', 'thought']),
+    page: z.number().int().nonnegative(),
+    feature: z.number().int().nonnegative(),
+    bookSort: z.enum(['count', 'recent']),
+  }),
   includeNotes: z.boolean(),
   selectedMonth: z
     .string()

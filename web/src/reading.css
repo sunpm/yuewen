@@ -1,0 +1,1183 @@
+:is(.notes-page, .report-page) .page-title {
+  font:
+    600 30px / 1.35 "Songti SC",
+    "STSong",
+    var(--font-reading);
+  white-space: nowrap;
+}
+:is(.notes-page, .report-page) .report-toolbar {
+  padding-block: 6px 16px;
+}
+.notes-page .report-toolbar:has(.note-mode) {
+  grid-template-columns: auto auto minmax(150px, 1fr) auto auto;
+}
+.notes-page .search-field {
+  width: 100%;
+  justify-self: end;
+}
+.report-page :where(h2),
+.notebook :where(h2) {
+  font-size: 18px;
+  font-weight: 600;
+}
+.report-page :where(h3) {
+  font-size: 16px;
+  font-weight: 600;
+}
+.report-page :where(button, a, select),
+.notebook :where(button, a, select) {
+  touch-action: manipulation;
+}
+.report-page :where(select),
+.notebook :where(select) {
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  height: 36px;
+  padding: 0 9px;
+}
+.report-page :where(small),
+.notebook :where(small, time) {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.report-layout {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.report-index,
+.notebook-index {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  position: sticky;
+  top: 90px;
+  max-height: calc(100dvh - 106px);
+  overflow: auto;
+  scrollbar-width: thin;
+  min-width: 0;
+  background: var(--rail);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+}
+.report-index > :where(div) + div {
+  margin-top: 5px;
+  border-top: 1px solid var(--border);
+  padding-top: 5px;
+}
+.report-index > img {
+  width: 96%;
+  margin: 24px auto 8px;
+}
+.report-index button,
+.notebook-index button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 4px;
+  min-height: 39px;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.report-index button {
+  padding: 8px 10px;
+}
+.report-index button[aria-expanded] {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.report-index button[aria-expanded="true"] {
+  color: var(--primary);
+}
+.report-index :where(button) svg:last-child {
+  margin-left: auto;
+}
+.report-index :where(button[aria-expanded="false"]) svg:last-child {
+  transform: rotate(-90deg);
+}
+.chapter-links button {
+  padding-left: 36px;
+  min-height: 33px;
+  padding-block: 6px;
+}
+.report-index button:is([aria-current], :hover),
+.notebook-index button:is([aria-pressed="true"], :hover) {
+  background: var(--muted);
+  color: var(--primary);
+}
+.chapter-content,
+.notebook-layout > *,
+.wall-lead > div,
+.book-heading > div {
+  min-width: 0;
+}
+.chapter-heading,
+.chapter-content header,
+.chart-tail,
+.compare-tools,
+.compare-sheet dl,
+.category-books h3,
+.notebook header,
+.notebook-tools,
+.note-filters,
+.entry-info,
+.book-heading,
+.wall-lead,
+.note-slip footer,
+.note-slip :where(footer) a,
+.note-dialog footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chapter-heading {
+  min-height: 36px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.chapter-heading strong {
+  color: var(--foreground);
+  font-weight: 550;
+}
+.chapter-heading .steps,
+.compare-tools button,
+.entry-copy,
+.note-slip time {
+  margin-left: auto;
+}
+:where(.chapter-heading) .steps button,
+.notebook-pages button {
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  min-height: 32px;
+}
+.chapter-content header,
+.chart-tail,
+.notebook-index header,
+.note-slip footer,
+.note-dialog footer {
+  justify-content: space-between;
+}
+.chapter-content :where(header, .chart-tail, .compare-tools) :where(a, button),
+.wall-lead :where(header) button,
+.note-kind,
+.entry-copy,
+.note-dialog :where(header) button,
+.category-books :where(header) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  min-height: 32px;
+}
+.chapter-content :where(a, button):hover,
+.notebook :where(a, button):hover {
+  color: var(--primary);
+}
+.chapter-content > .report-module,
+.chapter-content > .selection-section,
+.chapter-content > .report-insights,
+.compare-pages,
+.journal,
+.note-slip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 22px 24px;
+  margin: 0;
+  min-width: 0;
+}
+:where(.chapter-content) > :where(.report-module) .panel-heading h2 {
+  font:
+    600 21px / 1.45 system-ui,
+    sans-serif;
+}
+.chapter-content .method-details {
+  overflow-wrap: anywhere;
+}
+.chapter-content .report-insights {
+  max-width: 100%;
+}
+.rhythm-summary {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  min-height: 126px;
+  padding: 8px 26px;
+}
+.rhythm-summary dl {
+  flex: 1;
+  gap: 16px;
+  justify-content: space-between;
+}
+.rhythm-summary img {
+  width: 27%;
+  max-height: 128px;
+  object-fit: contain;
+}
+.rhythm-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+.rhythm-charts > .study-panel {
+  display: flex;
+  flex-direction: column;
+}
+.rhythm-charts :where(.study-panel) > header {
+  margin-bottom: 4px;
+  min-height: 36px;
+}
+.chart-tail {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  min-height: 40px;
+  margin-top: auto;
+}
+.chart-tail b {
+  margin-left: 5px;
+}
+.chart-tail b,
+.compare-tools strong {
+  color: var(--primary);
+  font-weight: 550;
+}
+.rhythm .report-chart {
+  margin: 4px 0 10px;
+}
+.rhythm-calendar > header {
+  margin-bottom: 0;
+}
+.rhythm-calendar .scope-note {
+  font-size: 13px;
+}
+.rhythm-calendar .report-chart {
+  margin-block: 0;
+}
+.rhythm > .method-details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding-inline: 18px;
+}
+.reading-segments {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.reading-segments button {
+  padding: 0 12px;
+  min-height: 30px;
+  color: var(--muted-foreground);
+  border-radius: 2px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.reading-segments button[aria-pressed="true"],
+.reading-segments button[aria-pressed="true"]:hover {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+.report-detail {
+  width: min(760px, calc(100% - 32px));
+}
+:is(.report-detail, .note-dialog) > header {
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.report-detail .month-detail {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.report-detail .month-rank {
+  margin-top: 14px;
+}
+.report-detail :where(header) button,
+.note-dialog :where(header) button {
+  width: 36px;
+  min-height: 36px;
+}
+.compare-tools {
+  text-wrap: pretty;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+.compare-pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+}
+.compare-sheet {
+  --side: var(--primary);
+  padding: 18px 23px 24px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.compare-sheet + .compare-sheet {
+  --side: #456c95;
+  border-left: 1px solid var(--border);
+}
+.dark .compare-sheet + .compare-sheet,
+:where(.dark) .note-kind.thought {
+  --side: #89b2e3;
+}
+.compare-sheet > :where(header) select {
+  font:
+    600 28px / 1.45 "Songti SC",
+    "STSong",
+    var(--font-reading);
+  height: 48px;
+  background: transparent;
+  color: var(--side);
+  padding: 0;
+  border: 0;
+}
+.compare-sheet :where(header) a,
+.compare-sheet :where(header) button,
+.compare-sheet .rank-line > span:last-child {
+  color: var(--side);
+}
+.compare-sheet dl,
+.compare-quote {
+  background: color-mix(in srgb, var(--side) 8%, var(--surface));
+  border-radius: 4px;
+}
+.compare-sheet dl {
+  justify-content: space-between;
+  margin: 12px 0 18px;
+  padding: 14px 16px;
+  flex-wrap: wrap;
+}
+.compare-sheet :where(dl) div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.compare-sheet dt {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.compare-sheet dd {
+  font-weight: 600;
+  font-size: 18px;
+}
+.compare-sheet dl div:first-child dd {
+  color: var(--side);
+}
+.compare-sheet :where(h3) small {
+  float: right;
+  font-weight: 400;
+}
+.comparison-bars {
+  display: grid;
+  grid-template-columns: repeat(31, minmax(0, 1fr));
+  padding-left: 32px;
+  gap: 4px;
+  position: relative;
+  margin: 16px 0 34px;
+}
+.comparison-bars .scale {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  height: 100%;
+  text-align: right;
+}
+.comparison-bars > div:not(.scale) {
+  height: 95px;
+  display: flex;
+  align-items: end;
+  position: relative;
+  background: linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 50%;
+  border-bottom: 1px solid var(--border);
+}
+.comparison-bars small {
+  position: absolute;
+  top: 100%;
+  margin-top: 4px;
+  font-size: 11px;
+}
+.comparison-bars i {
+  background: var(--side);
+  opacity: 0.86;
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+}
+.comparison-bars span:only-child {
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.compare-sheet .month-rank {
+  margin-bottom: 18px;
+}
+.compare-sheet .month-rank ol {
+  margin-top: 8px;
+}
+.compare-quote {
+  display: block;
+  padding: 16px;
+  margin-top: auto;
+  min-height: 126px;
+}
+.compare-quote small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--side);
+  margin-bottom: 6px;
+}
+.compare-quote blockquote {
+  font: 400 18px / 1.8 var(--font-reading);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.category-view {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  margin: 16px 0 24px;
+}
+.category-pie {
+  position: relative;
+}
+.category-pie > div:last-child {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+.category-pie strong {
+  font-weight: 650;
+  font-size: 30px;
+}
+.category-table > div,
+.category-table button {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.75fr 0.75fr;
+  width: 100%;
+  text-align: right;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.category-table > div {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.category-table span:first-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.category-table i {
+  height: 10px;
+  width: 10px;
+  flex: none;
+  border-radius: 2px;
+}
+.category-table button[aria-pressed="true"] {
+  background: var(--muted);
+  color: var(--primary);
+  font-weight: 550;
+}
+.category-books {
+  border-block: 1px solid var(--border);
+  padding-block: 14px 24px;
+}
+.category-books header {
+  margin-bottom: 20px;
+}
+.category-books small {
+  display: block;
+  font-weight: 400;
+}
+.category-books .shelf-covers {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.category-book {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  min-width: 0;
+}
+.category-book .book-cover {
+  max-width: 105px;
+}
+.category-book:where(:hover) .book-cover {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+.category-book strong,
+.category-book small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.category-book strong {
+  font-size: 14px;
+  font-weight: 550;
+  margin: 12px 0 3px;
+}
+
+.notebook-layout {
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.notebook-index {
+  background: var(--surface);
+  padding: 14px 12px;
+}
+.notebook-index header {
+  padding: 0 8px;
+  margin-bottom: 12px;
+}
+.notebook-index select {
+  border: 0;
+  font-size: 13px;
+  padding: 0 4px;
+}
+.notebook-index > div {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.notebook-index button {
+  padding: 10px 12px;
+  gap: 13px;
+  color: var(--foreground);
+}
+.notebook-index button > span:not(.book-cover),
+.note-slip a > span:not(.book-cover) {
+  min-width: 0;
+}
+.notebook-index :where(button) > small {
+  flex: none;
+  margin-left: auto;
+}
+.notebook-index strong,
+.notebook-index small,
+.note-slip :where(a) strong,
+.note-slip :where(a) small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 400;
+}
+.notebook-index strong,
+.note-slip :where(a) strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+.notebook-index > button {
+  margin-bottom: 5px;
+}
+.notebook-index .book-cover,
+.note-slip .book-cover {
+  width: 34px;
+}
+.notebook-index :where(.book-cover) strong,
+.note-slip :where(.book-cover) strong {
+  font-size: 11px;
+  white-space: normal;
+  padding: 3px;
+}
+.journal {
+  padding: 0;
+}
+.book-heading,
+.wall-lead {
+  padding: 22px 32px;
+  background: var(--wash);
+  gap: 24px;
+  min-height: 158px;
+  position: relative;
+}
+.book-heading .book-cover {
+  width: 90px;
+  box-shadow: 0 5px 12px #36251c24;
+}
+.book-heading p {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  margin-top: 6px;
+}
+.book-heading small {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 16px;
+  color: var(--brass);
+  font-size: 14px;
+}
+.book-heading time {
+  white-space: nowrap;
+  color: inherit;
+  font: inherit;
+}
+.book-heading > img,
+.wall-lead > img {
+  width: 32%;
+  object-fit: contain;
+  margin-left: auto;
+}
+.note-picker {
+  min-width: 0;
+  max-width: 250px;
+  text-align: left;
+}
+.note-picker > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.book-heading .note-picker {
+  font:
+    600 25px / 1.45 "Songti SC",
+    "STSong",
+    var(--font-reading);
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: auto;
+  max-width: 100%;
+  align-items: center;
+}
+:where(.book-heading) .note-picker > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.notebook-tools {
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+:where(.notebook-tools) .note-filters {
+  flex: 1;
+}
+.note-filters .reading-segments {
+  margin-right: auto;
+}
+.note-filters {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.note-filters > span {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.note-filters > button {
+  color: var(--primary);
+  font-size: 13px;
+  padding: 0 6px;
+}
+.journal .note-filters {
+  padding: 12px 32px;
+  border-bottom: 1px solid var(--border);
+}
+.journal-entries {
+  padding: 0 32px;
+}
+.notebook .note-item {
+  padding: 17px 0 22px;
+}
+.notebook .note-item:first-child {
+  border: 0;
+}
+.entry-info,
+.note-slip header,
+.note-slip footer,
+.note-dialog footer {
+  font-size: 13px;
+  gap: 16px;
+}
+.entry-info {
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.entry-info a {
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.note-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.note-kind {
+  color: var(--brass);
+  white-space: nowrap;
+}
+.note-kind.thought {
+  color: var(--side, #456480);
+}
+.entry-copy,
+.note-slip :where(footer) button {
+  border-radius: 4px;
+  width: 32px;
+  min-height: 32px;
+  text-align: center;
+}
+.entry-copy:hover,
+.note-slip :where(footer) button:hover {
+  background: var(--muted);
+}
+.notebook .note-item blockquote {
+  margin: 8px 0 4px;
+  max-width: 46rem;
+}
+.notebook .note-abstract {
+  margin: 12px 0;
+  background: var(--soft);
+}
+.notebook > p[role="status"] {
+  color: var(--primary);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.notebook-pages {
+  justify-content: center;
+  padding: 14px 0;
+  font-size: 14px;
+  gap: 16px;
+}
+.journal .notebook-pages {
+  border-top: 1px solid var(--border);
+}
+.wall-lead {
+  min-height: 185px;
+  margin-bottom: 14px;
+  border-radius: 4px;
+}
+.wall-lead > img {
+  width: 28%;
+  max-height: 145px;
+}
+.wall-lead h2 {
+  color: var(--brass);
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  gap: 10px;
+}
+.wall-lead header {
+  gap: 22px;
+}
+.wall-lead a {
+  color: var(--brass);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.feature-text,
+.slip-text {
+  display: -webkit-box;
+  overflow: hidden;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font: 500 24px / 1.7 var(--font-reading);
+  color: var(--quote-ink);
+  margin: 12px 0;
+}
+.wall-mode .notebook-pages {
+  justify-content: flex-end;
+  padding: 0 0 14px;
+}
+.wall-entries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.note-slip {
+  padding: 14px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 215px;
+}
+.note-slip .entry-copy {
+  margin: 0;
+}
+.note-slip header {
+  gap: 8px;
+}
+.slip-text {
+  margin-block: auto;
+  font: 400 19px / 1.7 var(--font-reading);
+  color: var(--foreground);
+  -webkit-line-clamp: 4;
+}
+.note-slip footer {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.note-slip :where(footer) a {
+  min-width: 0;
+  flex: 1;
+}
+.note-slip :where(footer) button {
+  color: var(--muted-foreground);
+}
+.note-slip :where(footer button) svg {
+  margin: auto;
+}
+.note-dialog .note-item {
+  margin-top: 12px;
+}
+.note-dialog .note-source {
+  margin: 6px 0;
+}
+
+@media (max-width: 1200px) {
+  .report-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .rhythm-summary {
+    gap: 14px;
+    padding: 12px 18px;
+  }
+  .rhythm-summary img {
+    width: 22%;
+  }
+  .rhythm-summary :where(dd) strong {
+    font-size: 23px;
+  }
+  .compare-sheet {
+    padding: 14px;
+  }
+  .compare-sheet dl {
+    padding: 12px 10px;
+    gap: 6px;
+  }
+  .compare-sheet dd {
+    font-size: 16px;
+  }
+  .category-books .shelf-covers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .notebook-layout {
+    grid-template-columns: 242px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .book-heading {
+    padding: 18px 20px;
+    gap: 16px;
+  }
+  .book-heading > img {
+    width: 24%;
+  }
+  .journal .note-filters {
+    padding: 10px 18px;
+  }
+  .journal-entries {
+    padding: 0 18px;
+  }
+  .notes-page .date-range {
+    display: none;
+  }
+}
+@media (max-width: 1050px) {
+  .report-layout {
+    display: block;
+  }
+  .report-index {
+    position: static;
+    max-height: none;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 16px;
+  }
+  .report-index > div {
+    display: contents;
+  }
+  .report-index button[aria-expanded] {
+    grid-row: 1;
+    justify-content: center;
+    gap: 5px;
+  }
+  .report-index :where(button) svg:last-child,
+  .report-index > img {
+    display: none;
+  }
+  .chapter-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .chapter-links button {
+    width: auto;
+    flex-shrink: 0;
+    padding: 7px 11px;
+  }
+  .wall-entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .notes-page .report-toolbar:has(.note-mode) {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+  .notes-page .report-toolbar .search-field {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+  .notes-page .range-group {
+    justify-self: end;
+  }
+}
+@media (max-width: 880px) {
+  .rhythm-summary img {
+    display: none;
+  }
+  .category-view {
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  }
+  .notebook-layout {
+    display: block;
+  }
+  .notebook-index {
+    display: none;
+  }
+  .book-heading > img {
+    width: 30%;
+  }
+  .compare-sheet dl {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  :is(.report-page, .notes-page) .page-title {
+    font-size: 24px;
+  }
+  .notes-page .report-toolbar:has(.note-mode) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .notes-page .report-toolbar .note-mode {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .notes-page .report-toolbar .search-field {
+    grid-row: 3;
+  }
+  .notes-page .report-toolbar:has(.note-mode) .range-group {
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .notes-page .report-toolbar:has(.note-mode) .report-status {
+    grid-row: 4;
+  }
+  .notes-page .report-toolbar:has(.note-mode) .download-preview::details-content {
+    grid-row: 5;
+  }
+  .report-index button[aria-expanded] {
+    font-size: 14px;
+    padding: 5px;
+  }
+  .rhythm-charts,
+  .category-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rhythm-summary dl {
+    flex-wrap: wrap;
+  }
+  .rhythm-summary {
+    min-height: 0;
+    padding-block: 20px;
+  }
+  .compare-pages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compare-sheet + .compare-sheet {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .compare-sheet dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .compare-sheet > :where(header) select {
+    font-size: 23px;
+  }
+  .chapter-content > .report-module {
+    padding: 14px;
+  }
+  .category-pie {
+    max-width: 340px;
+    width: 100%;
+    margin: auto;
+  }
+  .category-table > div,
+  .category-table button {
+    font-size: 13px;
+    padding-inline: 2px;
+  }
+  .category-books .shelf-covers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .category-books header {
+    flex-wrap: wrap;
+  }
+  .book-heading .note-picker {
+    font-size: 21px;
+  }
+  .book-heading .book-cover {
+    width: 70px;
+  }
+  .notebook .note-item blockquote {
+    font-size: 18px;
+  }
+
+  .wall-lead {
+    padding: 18px;
+  }
+  .feature-text {
+    font-size: 20px;
+  }
+  .wall-lead > img {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .entry-info {
+    display: grid;
+    gap: 5px 10px;
+    grid-template-columns: auto 1fr auto;
+  }
+  .entry-info a:where(:not(.note-date)) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .entry-info .entry-copy {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .chapter-content .study-panel {
+    padding: 12px;
+  }
+  .rhythm-charts :where(.study-panel) > header {
+    gap: 6px;
+  }
+  .reading-segments button {
+    padding: 0 8px;
+  }
+  .compare-sheet header {
+    flex-wrap: wrap;
+  }
+  .compare-sheet header small {
+    order: 1;
+  }
+  :where(.notebook) .note-filters {
+    flex: 1 0 100%;
+  }
+
+  .report-index :where(button[aria-expanded]) svg {
+    display: none;
+  }
+  .chapter-heading {
+    gap: 6px;
+  }
+  .rhythm-summary dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rhythm-summary {
+    padding: 14px;
+  }
+  .rhythm-summary :where(dd) strong {
+    font-size: 19px;
+  }
+  .compare-sheet dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .compare-tools {
+    flex-wrap: wrap;
+  }
+  .category-books .shelf-covers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .book-heading > img {
+    display: none;
+  }
+  .book-heading {
+    min-height: 130px;
+    padding: 14px;
+  }
+  .book-heading .note-picker {
+    font-size: 18px;
+  }
+  .notes-page .note-mode span {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .notes-page .note-mode svg {
+    display: none;
+  }
+  .notes-page .range-group > button {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .wall-entries {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .note-slip {
+    min-height: 0;
+  }
+  .notebook .note-picker {
+    max-width: 100%;
+  }
+  .note-filters {
+    gap: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .notes-page .report-sample {
+    display: none;
+  }
+}

@@ -1,13 +1,22 @@
 // View controls stay in memory; neither searches nor report text enter history storage.
+export type ReportPage = number | 'rhythm' | 'compare' | 'selections' | 'density'
+export interface NoteView {
+  wall: boolean
+  order: 'recent' | 'oldest' | 'rotate'
+  type: '全部' | 'highlight' | 'thought'
+  page: number
+  feature: number
+  bookSort: 'count' | 'recent'
+}
 export interface ViewSnapshot {
-  section: '时间' | '偏好' | '书架' | '笔记'
+  reportPage: ReportPage
+  compared?: [string, string]
+  noteView: NoteView
   search: string
   category: string
   sort: string
   list: boolean
   shelfSelection?: string
-  noteType: string
-  noteLimit: number
   includeNotes: boolean
   selectedMonth?: string
   expandedModules: number[]

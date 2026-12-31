@@ -3,7 +3,7 @@
   display: none;
 }
 .study-shell,
-.shelf-page {
+.reading-page {
   --rail: #f8f4eb;
   --quote-ink: #4d2c20;
   --quote-mark: #bd5f40;
@@ -12,7 +12,7 @@
   --bar: #db9681;
   --soft: #faf8f4;
 }
-.dark :is(.study-shell, .shelf-page) {
+.dark :is(.study-shell, .reading-page) {
   --rail: #211b19;
   --quote-ink: var(--foreground);
   --quote-mark: var(--brass);
@@ -25,41 +25,41 @@
   background: var(--surface);
 }
 @media (min-width: 971px) {
-  .app-shell:has(.shelf-page) .site-header-inner {
+  .app-shell:has(.reading-page:not(.overview-page)) .site-header-inner {
     max-width: 1360px;
     padding-inline: 36px;
   }
 }
-.page-content:has(.overview, .shelf-page) {
+.page-content:has(.reading-page) {
   max-width: 1360px;
   padding: 14px 36px 24px;
 }
-:is(.overview, .shelf-page) .report-toolbar {
+.reading-page .report-toolbar {
   grid-template-columns: minmax(180px, 1fr) auto auto;
   gap: 10px 16px;
   padding-bottom: 13px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 20px;
 }
-:is(.overview, .shelf-page) .search-field {
+.reading-page .search-field {
   max-width: 370px;
   border-color: var(--border);
   background: var(--soft);
 }
-:where(.overview, .shelf-page) .range-group > button {
+:where(.reading-page) .range-group > button {
   border-color: var(--border);
   width: auto;
   gap: 12px;
 }
-:is(.overview, .shelf-page) .download-preview:not([open]) > summary {
+.reading-page .download-preview:not([open]) > summary {
   background: var(--primary);
   color: var(--primary-foreground);
   border-color: var(--primary);
 }
-:is(.overview, .shelf-page) .download-preview:not([open]) > summary:hover {
+.reading-page .download-preview:not([open]) > summary:hover {
   background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
 }
-:is(.overview, .shelf-page) .date-range {
+.reading-page .date-range {
   font-size: 13px;
 }
 .study-row,
@@ -227,7 +227,8 @@
     var(--font-reading);
   letter-spacing: 0.025em;
 }
-.summary-title span {
+.summary-title span,
+.report-sample {
   font-size: 12px;
   color: var(--primary);
   border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
@@ -348,7 +349,7 @@
 .study-panel progress::-moz-progress-bar {
   background: var(--day-line);
 }
-:is(.study-panel, .study-row) .book-cover {
+:is(.study-panel, .study-row, .notebook, .report-page) .book-cover {
   aspect-ratio: 0.7;
   flex-shrink: 0;
   border-radius: 2px 4px 4px 2px;
@@ -357,7 +358,7 @@
     0 2px 5px #3923191f,
     0 1px 1px #39231914;
 }
-:is(.study-panel, .study-row) .book-cover:after {
+:is(.study-panel, .study-row, .notebook, .report-page) .book-cover:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -370,13 +371,13 @@
     transparent 9%
   );
 }
-:where(.study-panel, .study-row) .book-cover img {
+:where(.study-panel, .study-row, .notebook, .report-page) .book-cover img {
   object-fit: cover;
 }
 .study-row .book-cover {
   width: 19px;
 }
-:where(.study-row, .study-panel) .book-cover span {
+:where(.study-row, .study-panel, .notebook, .report-page) .book-cover span {
   display: none;
 }
 :where(.study-row, .calendar-day, .rank-line, .study-notes) .book-cover strong {
@@ -663,7 +664,7 @@ section.clipping {
   color: var(--muted-foreground);
   font-size: 12px;
 }
-.overview > .month-comparison {
+.overview-page > .month-comparison {
   text-align: center;
   font-size: 13px;
   margin: 0;
@@ -908,7 +909,7 @@ section.clipping {
   }
 }
 @media (max-width: 970px) {
-  .page-content:has(.overview, .shelf-page) {
+  .page-content:has(.reading-page) {
     padding-inline: 18px;
   }
   .shelf-covers {
@@ -937,18 +938,18 @@ section.clipping {
   }
 }
 @media (max-width: 760px) {
-  :is(.overview, .shelf-page) .report-toolbar {
+  .reading-page .report-toolbar {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
   }
-  :is(.overview, .shelf-page) .report-toolbar .range-group {
+  .reading-page .report-toolbar .range-group {
     grid-row: 2;
     flex-wrap: wrap;
   }
-  :is(.overview, .shelf-page) .report-status {
+  .reading-page .report-status {
     grid-row: 3;
   }
-  :is(.overview, .shelf-page) .search-field {
+  .reading-page .search-field {
     max-width: none;
   }
   .study-shelf {
@@ -1014,7 +1015,7 @@ section.clipping {
   }
 }
 @media (max-width: 540px) {
-  .page-content:has(.overview, .shelf-page) {
+  .page-content:has(.reading-page) {
     padding: 12px;
   }
   .shelf-covers {

@@ -1,33 +1,131 @@
 import { calendarLayout, chartOption, loadCharts } from '@client/charts'
 import { readingFont } from '@client/fonts'
+import { readingColors } from '@client/theme'
 import type { layoutWords } from '@client/wordCloud'
 import type { RangeKey, ReportModule } from '@shared/report'
+import type { EChartsOption } from 'echarts'
 import type { EChartsType } from 'echarts/core'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 
+type ChartView = 'trend' | 'hours' | 'categories'
+
+function studyOption(module: ReportModule, view: ChartView, dark: boolean): EChartsOption {
+  const colors = readingColors.pine[dark ? 'dark' : 'light']
+  const { data, unit } = module
+  const tooltip = {
+    confine: true,
+    renderMode: 'richText' as const,
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
+    textStyle: { color: colors.foreground },
+    valueFormatter: (v: unknown) =>
+      `${typeof v === 'number' ? v.toLocaleString('zh-CN', { maximumFractionDigits: 1 }) : v} ${unit}`,
+  }
+  const values = data.map(({ label, value }) => ({ name: label, value }))
+  if (view === 'categories')
+    return {
+      tooltip,
+      series: [
+        {
+          type: 'pie',
+          stillShowZeroSum: false,
+          radius: ['61%', '87%'],
+          label: { show: false },
+          itemStyle: { borderWidth: 3, borderColor: colors.surface },
+          data: values.map((row, i) => ({
+            ...row,
+            itemStyle: { color: categoryPalette[i % categoryPalette.length] },
+          })),
+        },
+      ],
+    }
+  const hours = view === 'hours'
+  const peak = Math.max(...data.map((d) => d.value))
+  const annual = data.length <= 12 && new Set(data.map((row) => row.label.slice(0, 4))).size === 1
+  const line = module.kind === 'line'
+  return {
+    tooltip: { ...tooltip, trigger: 'axis' },
+    grid: { top: 26, left: hours ? 12 : 36, right: 14, bottom: 30 },
+    xAxis: {
+      type: 'category',
+      data: data.map((row) => row.label),
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: {
+        color: colors.secondary,
+        fontSize: 12,
+        interval: hours ? 3 : 'auto',
+        formatter: (value: string) =>
+          hours
+            ? value.replace(' 时', ':00')
+            : annual && /^\d{4}-\d{2}$/.test(value)
+              ? `${Number(value.slice(5))} 月`
+              : value,
+      },
+    },
+    yAxis: {
+      type: 'value',
+      show: !hours,
+      splitNumber: 4,
+      splitLine: { lineStyle: { color: colors.chartLine, type: 'dashed' } },
+      axisLabel: { color: colors.secondary },
+    },
+    series: [
+      {
+        type: line ? 'line' : 'bar',
+        barMaxWidth: hours ? 14 : 23,
+        areaStyle: line ? { opacity: 0.08 } : undefined,
+        itemStyle: { color: colors.primary, borderRadius: [3, 3, 0, 0] },
+        lineStyle: { color: colors.primary },
+        data: values.map((row, i) => ({
+          ...row,
+          itemStyle: {
+            color: data[i].value === peak || line ? colors.primary : dark ? '#bd7663' : '#db9681',
+          },
+          label: {
+            show: peak > 0 && (data[i].value === peak || (!hours && data.length <= 12)),
+            position: 'top' as const,
+            color: colors.foreground,
+            fontSize: 11,
+            formatter: data[i].value.toLocaleString('zh-CN', { maximumFractionDigits: 1 }),
+          },
+        })),
+      },
+    ],
+  }
+}
+
+export const categoryPalette = ['#ad3624', '#d48d69', '#d6ad72', '#758ca3', '#97758a', '#bfb6aa']
+
 export function ReportChart({
   module,
+  view,
   onSelect,
   overviewRange,
   previousMonth,
   currentMonth,
 }: {
   module: ReportModule
+  view?: ChartView
   overviewRange?: RangeKey
   previousMonth?: string
   currentMonth?: string
   onSelect?: (label: string) => void
 }) {
-  const height = overviewRange
-    ? 232
-    : [2, 3, 6, 8].includes(module.id)
-      ? 252
-      : module.kind === 'donut'
-        ? 256
-        : module.kind === 'bar'
-          ? Math.min(392, Math.max(240, module.data.length * 30 + 56))
-          : 320
+  const height = view
+    ? view === 'categories'
+      ? 280
+      : 196
+    : overviewRange
+      ? 232
+      : [2, 3, 6, 8].includes(module.id)
+        ? 252
+        : module.kind === 'donut'
+          ? 256
+          : module.kind === 'bar'
+            ? Math.min(392, Math.max(240, module.data.length * 30 + 56))
+            : 320
   const viewport = useRef<HTMLElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const select = useRef(onSelect)
@@ -55,22 +153,26 @@ export function ReportChart({
         element.style.width = calendar ? `${calendar.width}px` : '100%'
         element.style.height = `${calendar?.height ?? height}px`
         chart.resize()
+        const dark = document.documentElement.classList.contains('dark')
         chart.setOption(
           {
-            ...chartOption(
-              module,
-              document.documentElement.classList.contains('dark'),
-              { width: chart.getWidth(), height: chart.getHeight() },
-              'pine',
-              overviewRange ? { range: overviewRange, previousMonth, currentMonth } : undefined,
-            ),
+            ...(view
+              ? studyOption(module, view, dark)
+              : chartOption(
+                  module,
+                  dark,
+                  { width: chart.getWidth(), height: chart.getHeight() },
+                  'pine',
+                  overviewRange ? { range: overviewRange, previousMonth, currentMonth } : undefined,
+                )),
             aria: {
               enabled: true,
               label: {
-                description: `${module.title}，${module.scope}，单位${module.unit}。完整数据与统计口径见下方明细。`,
+                description: `${module.title}，${module.scope}，单位${module.unit}。完整数据见明细。`,
               },
             },
             animation: !reduced.matches,
+            animationDuration: 250,
           },
           true,
         )
@@ -118,13 +220,13 @@ export function ReportChart({
       reduced.removeEventListener('change', draw)
       chart?.dispose()
     }
-  }, [module, attempt, overviewRange, height, previousMonth, currentMonth])
+  }, [module, view, attempt, overviewRange, height, previousMonth, currentMonth])
   const calendar = module.kind === 'heatmap' ? calendarLayout(module, 0) : null
   return (
     <div data-visual-pending={(!ready && !error) || undefined}>
       {error ? (
         <p role="alert" className="scope-note">
-          图表暂时无法绘制，完整数据仍可在下方明细查看。
+          图表暂时无法绘制，完整数据仍可在明细中查看。
           <Button variant="ghost" onClick={() => setAttempt(attempt + 1)}>
             重试图表
           </Button>
@@ -146,7 +248,7 @@ export function ReportChart({
           ref={host}
           className="report-chart"
           role="img"
-          aria-label={`${module.title}，单位${module.unit}；完整数据见下方明细`}
+          aria-label={`${module.title}，单位${module.unit}；完整数据见明细`}
           style={{ height: calendar?.height ?? height, minWidth: calendar ? 720 : undefined }}
         />
       </section>

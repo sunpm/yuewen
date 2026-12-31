@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T03:49:55.216Z",
+  "generatedAt": "2026-12-31T07:01:07.171Z",
   "title": "Design System: 阅纹",
   "extensions": {
     "colorMeta": {
@@ -632,6 +632,10 @@
         "displayName": "页面标题",
         "purpose": "阅读笔记、深度报告等常规页面"
       },
+      "reading-title": {
+        "displayName": "阅读区页标题",
+        "purpose": "深度报告和阅读笔记的页标题"
+      },
       "section-title": {
         "displayName": "报告章节",
         "purpose": "深度报告的统计模块标题"
@@ -749,12 +753,20 @@
         "value": "1300px"
       },
       {
+        "name": "pc-max-1200",
+        "value": "1200px"
+      },
+      {
         "name": "pc-max-1199",
         "value": "1199px"
       },
       {
         "name": "pc-max-1100",
         "value": "1100px"
+      },
+      {
+        "name": "pc-max-1050",
+        "value": "1050px"
       },
       {
         "name": "pc-below-1050",
@@ -771,6 +783,10 @@
       {
         "name": "pc-max-900",
         "value": "900px"
+      },
+      {
+        "name": "pc-max-880",
+        "value": "880px"
       },
       {
         "name": "pc-max-760",
@@ -866,6 +882,14 @@
       "description": "原生单选按钮切换封面和列表，按下状态使用实底反白。",
       "html": "<fieldset class=\"ds-views\" aria-label=\"书架视图\"><label><input type=\"radio\" name=\"ds-shelf-view\" checked><span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v18\"></path><path d=\"M3 12h18\"></path><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect></svg>封面</span></label><label><input type=\"radio\" name=\"ds-shelf-view\" ><span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 5h.01\"></path><path d=\"M3 12h.01\"></path><path d=\"M3 19h.01\"></path><path d=\"M8 5h13\"></path><path d=\"M8 12h13\"></path><path d=\"M8 19h13\"></path></svg>列表</span></label></fieldset>",
       "css": ".ds-views{display:inline-flex;background:var(--surface,#fff);border-radius:var(--radius-control,.25rem);padding:2px;border:1px solid var(--border,#e5dcd1);margin:0}.ds-views label{position:relative;cursor:pointer}.ds-views input{position:absolute;clip-path:inset(50%);width:1px;height:1px}.ds-views span{display:flex;align-items:center;gap:6px;border-radius:2px;min-height:30px;padding:0 8px;color:var(--muted-foreground,#695c52);font:400 13px/20px system-ui,\"PingFang SC\",sans-serif}.ds-views label:hover span{color:var(--primary,#ad3624)}.ds-views input:checked+span{background:var(--primary,#ad3624);color:var(--primary-foreground,#fff)}.ds-views input:focus-visible+span{outline:2px solid var(--primary,#ad3624);outline-offset:2px}"
+    },
+    {
+      "name": "报告章节",
+      "kind": "nav",
+      "refersTo": "chapter-link",
+      "description": "在时间章节选择全年节律或双月对照。",
+      "html": "<nav aria-label=\"时间\" class=\"ds-chapters\"><button type=\"button\" aria-current=\"page\">全年节律</button><button type=\"button\">双月对照</button></nav>",
+      "css": ".ds-chapters{background:var(--rail,#f8f4eb);padding:12px;max-width:200px;border:1px solid var(--border,#e5dcd1);border-radius:var(--radius-control,.25rem)}.ds-chapters button{display:block;width:100%;background:transparent;border:0;text-align:left;padding:6px 10px 6px 36px;color:var(--muted-foreground,#695c52);font:400 14px/1.5 system-ui,\"PingFang SC\",sans-serif;border-radius:var(--radius-control,.25rem);cursor:pointer}.ds-chapters button:is([aria-current],:active,:hover){color:var(--primary,#ad3624);background:var(--muted,#f8e5dc)}.ds-chapters button:focus-visible{outline:2px solid var(--primary,#ad3624);outline-offset:4px}"
     }
   ],
   "narrative": {

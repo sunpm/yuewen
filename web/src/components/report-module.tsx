@@ -62,7 +62,7 @@ export function PeriodTable({
     </section>
   )
 }
-function DataTable({ module, monthPath }: { module: Module; monthPath: MonthPath }) {
+export function DataTable({ module, monthPath }: { module: Module; monthPath: MonthPath }) {
   return (
     // biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable data tables need keyboard access.
     <section className="table-scroll" aria-label={`${module.title}完整明细`} tabIndex={0}>
@@ -160,11 +160,10 @@ export function ReportModule({
   return (
     <article
       id={`module-${module.id}`}
-      className={`data-panel report-module${overview ? ' overview-trend' : ''}${module.id === 1 || module.kind === 'heatmap' || module.periods?.length ? ' module-wide' : ''}`}
-      data-module={module.id}
+      className={`data-panel report-module${overview ? ' overview-trend' : ''}`}
     >
       <ReportHeading
-        title={children ? '每日阅读时长' : module.title}
+        title={overview && children ? '每日阅读时长' : module.title}
         change={change}
         monthPath={monthPath}
       />

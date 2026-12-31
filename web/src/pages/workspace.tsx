@@ -3,14 +3,15 @@ import {
   type Datum,
   duration,
   mergeBookDetail,
-  preferenceScope,
   type ReadingReport,
   shanghaiDate,
 } from '@shared/report'
-import { Copy, Download, Grid2X2, List, Search, X } from 'lucide-react'
+import { Download, Grid2X2, List, Search, X } from 'lucide-react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
-import { MonthDetail, NoteDensity, TimeInsights } from '@/components/report-insights'
+import { DeepReport } from '@/components/deep-report'
+import { Notebook, NoteMode } from '@/components/notebook'
+import { MonthDetail } from '@/components/report-insights'
 import { number, ReportHeading, ReportModule } from '@/components/report-module'
 import { SaveArchive } from '@/components/save-archive'
 import { BookCover, StudyOverview, StudyShelf } from '@/components/study'
@@ -33,11 +34,16 @@ import {
 } from '@/lib/analytics'
 import { flow, message, queries, useAction } from '@/lib/business'
 import { overviewMonthChange } from '@/lib/overview-month-change'
-import { lastMonthByRange, saveView, selectViewOwner, views, viewVersion } from '@/lib/view-memory'
+import {
+  lastMonthByRange,
+  type NoteView,
+  type ReportPage,
+  saveView,
+  selectViewOwner,
+  views,
+  viewVersion,
+} from '@/lib/view-memory'
 import { pageTitle, readingPath, reportView } from '@/navigation'
-
-const timeOrder = [2, 3, 1, 5, 4, 6, 7, 8, 15]
-const sections = ['时间', '偏好', '书架', '笔记'] as const
 
 function Choice({
   label,
@@ -186,17 +192,6 @@ function rangeOptions(range: string) {
   return ranges.some((item) => item.value === range)
     ? ranges
     : [...ranges, { value: range, label: `${range} 年` }]
-}
-
-function noteBookOptions(report: ReadingReport) {
-  const titles = new Map(report.books.map((book) => [book.id, book.title]))
-  for (const note of [report.portrait.quote, ...report.portrait.selections, ...report.notes]) {
-    if (note?.title && !titles.has(note.bookId)) titles.set(note.bookId, note.title)
-  }
-  return [
-    { value: '全部', label: '全部书籍' },
-    ...Array.from(titles, ([value, label]) => ({ value, label })),
-  ]
 }
 
 function ReportRange({ range }: { range: string }) {
@@ -441,18 +436,37 @@ export function WorkspaceContent({
     return views.get(viewKey) ?? (reading.sample ? resumedPublicView() : undefined)
   })
   const [memoryVersion] = useState(viewVersion)
-  const [section, setSection] = useState<(typeof sections)[number]>(
-    saved?.section ??
-      report.modules.find((module) => location.hash === `#module-${module.id}`)?.section ??
-      '时间',
+  const [reportPage, setReportPage] = useState<ReportPage>(
+    () =>
+      saved?.reportPage ??
+      report.modules.find((m) => location.hash === `#module-${m.id}`)?.id ??
+      'rhythm',
   )
-  const [search, setSearch] = useState(saved?.search ?? '')
+  const [compared, setCompared] = useState<[string, string] | undefined>(saved?.compared)
+  const [previousNotes] = useState(() =>
+    view === 'notes' && location.state?.noteOrigin
+      ? views.get(`${owner}:${location.state.noteOrigin}`)
+      : undefined,
+  )
+  const [noteView, setNoteView] = useState<NoteView>(
+    () =>
+      saved?.noteView ??
+      (previousNotes
+        ? { ...previousNotes.noteView, page: 0, feature: 0 }
+        : {
+            wall: location.state?.wall === true,
+            type: '全部',
+            order: 'rotate',
+            bookSort: 'count',
+            page: 0,
+            feature: 0,
+          }),
+  )
+  const [search, setSearch] = useState(saved?.search ?? previousNotes?.search ?? '')
   const [category, setCategory] = useState(saved?.category ?? '全部')
   const [sort, setSort] = useState(saved?.sort ?? 'recent')
   const [shelfSelection, setShelfSelection] = useState<string | undefined>(saved?.shelfSelection)
   const [list, setList] = useState(saved?.list ?? false)
-  const [noteType, setNoteType] = useState(saved?.noteType ?? '全部')
-  const [noteLimit, setNoteLimit] = useState(saved?.noteLimit ?? 24)
   const [includeNotes, setIncludeNotes] = useState(saved?.includeNotes ?? false)
   const [selectedMonth, setSelectedMonth] = useState(
     saved?.selectedMonth ?? lastMonthByRange.get(range),
@@ -511,14 +525,14 @@ export function WorkspaceContent({
     }
   }
   const snapshot = useRef({
-    section,
+    reportPage,
+    compared,
     search,
     category,
     sort,
     list,
     shelfSelection,
-    noteType,
-    noteLimit,
+    noteView,
     includeNotes,
     expandedModules,
     selectedMonth,
@@ -526,14 +540,14 @@ export function WorkspaceContent({
   })
   useEffect(() => {
     snapshot.current = {
-      section,
+      reportPage,
+      compared,
       search,
       category,
       sort,
       list,
       shelfSelection,
-      noteType,
-      noteLimit,
+      noteView,
       includeNotes,
       expandedModules,
       selectedMonth,
@@ -541,14 +555,14 @@ export function WorkspaceContent({
     }
     rememberPublicView(snapshot.current)
   }, [
-    section,
+    reportPage,
+    compared,
     search,
     category,
     sort,
     list,
     shelfSelection,
-    noteType,
-    noteLimit,
+    noteView,
     includeNotes,
     expandedModules,
     selectedMonth,
@@ -634,10 +648,6 @@ export function WorkspaceContent({
   const monthChange = view === 'overview' ? overviewMonthChange(report.insights?.comparison) : null
   const month = params.get('month') ?? ''
   const bookId = params.get('book') ?? '全部'
-  const selectedBook =
-    view === 'notes' && bookId !== '全部'
-      ? report.books.find((book) => book.id === bookId)
-      : undefined
   const pathFor = (target: string) => readingPath(location.pathname, location.search, target)
   const monthPath = (month: string) => {
     const target = pathFor('notes')
@@ -646,11 +656,12 @@ export function WorkspaceContent({
     next.delete('book')
     return { ...target, search: `?${next}` }
   }
-  const notesFor = (id: string) => {
+  const notesFor = (id: string, withinMonth?: string) => {
     const target = pathFor('notes')
     const next = new URLSearchParams(target.search)
     next.set('book', id)
-    next.delete('month')
+    if (withinMonth) next.set('month', withinMonth)
+    else next.delete('month')
     return { ...target, search: `?${next}` }
   }
   function updateParam(key: string, value: string) {
@@ -658,22 +669,25 @@ export function WorkspaceContent({
     if (key === 'month' && value) lastMonthByRange.set(range, value)
     if (value) next.set(key, value)
     else next.delete(key)
-    setParams(next)
+    // 地址保留月份和书籍。搜索词只在同一报告的内存视图间传递。
+    saveView(viewKey, snapshot.current, memoryVersion)
+    setParams(next, { state: { noteOrigin: location.key } })
   }
   function clearFilters() {
     setSearch('')
     setCategory('全部')
     setShelfSelection(undefined)
-    setNoteType('全部')
-    setNoteLimit(24)
+    setNoteView({ ...noteView, type: '全部', feature: 0, page: 0 })
     const next = new URLSearchParams(params)
     next.delete('book')
     next.delete('month')
-    if (params.has('book') || params.has('month')) setParams(next, { replace: true })
+    if (params.has('book') || params.has('month')) {
+      setParams(next, { replace: true, state: { wall: noteView.wall } })
+    }
   }
   const keyword = search.trim()
   const times = new Map(report.insights?.density?.map((item) => [item.bookId, item.seconds]))
-  const recent = (overview || view === 'shelf' ? report.books : [])
+  const recent = (view === 'notes' ? [] : report.books)
     .map((book) => ({ ...book, seconds: book.seconds ?? times.get(book.id) ?? undefined }))
     .sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''))
   const books = recent
@@ -691,18 +705,8 @@ export function WorkspaceContent({
             ? (b.seconds ?? -1) - (a.seconds ?? -1)
             : 0,
     )
-  const notes =
-    view === 'notes'
-      ? report.notes.filter(
-          (note) =>
-            (!keyword || `${note.text}${note.title}${note.abstract ?? ''}`.includes(keyword)) &&
-            (bookId === '全部' || note.bookId === bookId) &&
-            (noteType === '全部' || note.type === noteType) &&
-            (!month || note.date?.startsWith(month)),
-        )
-      : []
   const hasMoreNotePages = reading.task?.notesComplete === false
-  const hasNoteFilters = Boolean(search || bookId !== '全部' || month || noteType !== '全部')
+  const hasNoteFilters = Boolean(search || bookId !== '全部' || month || noteView.type !== '全部')
   function emptyNotesMessage() {
     if (reading.archive?.includeNotes === false) return '保存这份报告时未包含笔记正文。'
     if (hasMoreNotePages) return '已读入的笔记中暂无匹配。'
@@ -710,15 +714,6 @@ export function WorkspaceContent({
     if (hasNoteFilters) return '没有找到匹配的笔记，请调整或清除筛选。'
     return '当前报告没有可展示的笔记。'
   }
-  const scope =
-    section === '偏好'
-      ? preferenceScope(report.range)
-      : section === '书架'
-        ? '当前书架快照'
-        : section === '笔记'
-          ? '已读取笔记'
-          : `${report.range.start} — ${report.range.end}`
-
   const study = {
     report,
     booksByDay: reading.booksByDay,
@@ -758,7 +753,7 @@ export function WorkspaceContent({
           setSearch(event.target.value)
           if (overview) setCategory('全部')
           setShelfSelection(undefined)
-          setNoteLimit(24)
+          if (view === 'notes') setNoteView({ ...noteView, page: 0, feature: 0 })
         }}
       />
     </label>
@@ -773,7 +768,7 @@ export function WorkspaceContent({
     <section
       ref={content}
       aria-label="报告内容"
-      className={overview ? 'overview' : shelf ? 'shelf-page' : undefined}
+      className={`reading-page ${view}-page`}
       onPointerDown={() => void reading.touch()}
       onKeyDown={(event) => {
         void reading.touch()
@@ -789,7 +784,16 @@ export function WorkspaceContent({
     >
       <div className="report-toolbar">
         {overview || shelf ? !historyOnly && searchField : <h1 className="page-title">{title}</h1>}
+        {view === 'notes' && !historyOnly && (
+          <>
+            <NoteMode value={noteView} onChange={setNoteView} />
+            {searchField}
+          </>
+        )}
         <div className="range-group">
+          {reading.sample && (view === 'notes' || view === 'report') && (
+            <span className="report-sample">模拟示例</span>
+          )}
           {reading.archive ? <span>{report.range.label}</span> : <ReportRange range={range} />}
           <span className="date-range">
             {report.range.start || '起始日期未知'} — {report.range.end}
@@ -839,7 +843,7 @@ export function WorkspaceContent({
             </div>
           </details>
         )}
-        {(!reading.sample || !(overview || shelf)) && <div className="report-status">{status}</div>}
+        {!reading.sample && <div className="report-status">{status}</div>}
       </div>
       {overview && (
         <>
@@ -910,79 +914,16 @@ export function WorkspaceContent({
         </>
       )}
       {view === 'report' && (
-        <>
-          <fieldset className="chapter-tabs">
-            <legend className="sr-only">报告章节</legend>
-            {sections.map((item) => (
-              <Button
-                key={item}
-                variant="ghost"
-                aria-pressed={section === item}
-                onClick={() => setSection(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </fieldset>
-          {section !== '时间' && <p className="scope-note">{scope}</p>}
-          {section === '时间' && report.insights && <TimeInsights insights={report.insights} />}
-          <div className="module-grid">
-            {report.modules
-              .filter((module) => module.section === section)
-              .sort((a, b) => {
-                if (section !== '时间') return 0
-                return timeOrder.indexOf(a.id) - timeOrder.indexOf(b.id)
-              })
-              .map((module) => (
-                <ReportModule
-                  key={module.id}
-                  module={module}
-                  expanded={expandedModules.includes(module.id)}
-                  onExpanded={(expanded) => expandModule(module.id, expanded)}
-                  scope={scope}
-                  generatedAt={report.meta.generatedAt}
-                  monthPath={monthPath}
-                />
-              ))}
-          </div>
-          {section === '笔记' && (
-            <>
-              {report.insights && <NoteDensity insights={report.insights} />}
-              <section className="selection-section" aria-label="划线精选">
-                <h2>划线精选</h2>
-
-                {report.portrait.selections.slice(0, 20).map((note) => (
-                  <article className="note-item" key={note.id}>
-                    <p className="note-meta">
-                      {note.type === 'thought' ? '想法' : '划线'}
-                      {note.demoText && ' · 演示文本'}
-                    </p>
-                    <blockquote className={note.type === 'highlight' ? 'highlight-text' : ''}>
-                      {note.text}
-                    </blockquote>
-                    {note.abstract && (
-                      <div className="note-abstract">
-                        <span>关联划线{note.demoText && ' · 演示文本'}</span>
-                        <p>{note.abstract}</p>
-                      </div>
-                    )}
-                    <p className="note-source">
-                      {[`《${note.title}》`, note.author, note.chapter, note.date]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </p>
-                    <Link className="text-link" to={notesFor(note.bookId)}>
-                      查看这本书的笔记
-                    </Link>
-                  </article>
-                ))}
-                {!report.portrait.selections.length && (
-                  <p className="muted-copy">尚未取得可展示的精选正文。</p>
-                )}
-              </section>
-            </>
-          )}
-        </>
+        <DeepReport
+          study={study}
+          page={reportPage}
+          onPage={setReportPage}
+          compared={compared}
+          onCompare={setCompared}
+          expanded={expandedModules}
+          onExpand={expandModule}
+          monthPath={monthPath}
+        />
       )}
       {view === 'notes' && month && (
         <MonthDetail report={report} month={month} canDownload={!historyOnly} />
@@ -1048,70 +989,8 @@ export function WorkspaceContent({
           }
         />
       )}
-      {(shelf || overview) && reading.sample && (
-        <footer className="study-footer">
-          {report.range.label}微信读书模拟记录 · 划线与想法为原创演示文本
-        </footer>
-      )}
-      {view === 'notes' && !historyOnly && (
-        <div className="filter-toolbar">
-          {searchField}
-          <Choice
-            className="book-filter"
-            label="笔记来源书籍"
-            value={bookId}
-            onChange={(value) => updateParam('book', value === '全部' ? '' : value)}
-            options={noteBookOptions(report)}
-          />
-          <Choice
-            label="笔记类型"
-            value={noteType}
-            onChange={(value) => {
-              setNoteType(value)
-              setNoteLimit(24)
-            }}
-            options={[
-              { value: '全部', label: '全部类型' },
-              { value: 'highlight', label: '划线' },
-              { value: 'thought', label: '想法' },
-            ]}
-          />
-          {month && report.insights?.months?.some((item) => item.month === month) ? (
-            <Choice
-              label="笔记月份"
-              value={month}
-              options={[
-                { value: '全部', label: '全部月份' },
-                ...report.insights.months.map((item) => ({
-                  value: item.month,
-                  label: item.month,
-                })),
-              ]}
-              onChange={(value) => updateParam('month', value === '全部' ? '' : value)}
-            />
-          ) : (
-            month && (
-              <Button
-                variant="outline"
-                aria-label={`移除 ${month} 月份筛选`}
-                onClick={() => updateParam('month', '')}
-              >
-                {month} ×
-              </Button>
-            )
-          )}
-          {hasNoteFilters && clearButton}
-        </div>
-      )}
       {view === 'notes' && !historyOnly && (
         <>
-          <p
-            className={notes.length || hasMoreNotePages ? 'result-count' : 'empty-state'}
-            role="status"
-          >
-            {notes.length ? `已读取笔记 · ${notes.length} 条` : emptyNotesMessage()}
-          </p>
-          {copyMessage && <p role="status">{copyMessage}</p>}
           {hasMoreNotePages && (
             <Button
               variant="outline"
@@ -1121,63 +1000,28 @@ export function WorkspaceContent({
               补齐已采集笔记
             </Button>
           )}
-          <div className="note-reading">
-            {selectedBook && notes.length > 0 && (
-              <aside className="note-book">
-                <BookCover key={selectedBook.id} book={selectedBook} />
-                <div>
-                  <h2>{selectedBook.title}</h2>
-                  <p>{selectedBook.author}</p>
-                </div>
-              </aside>
-            )}
-            <div className="note-list">
-              {notes.slice(0, noteLimit).map((note) => (
-                <article key={note.id} className="note-item">
-                  <div className="note-meta">
-                    <span>
-                      {note.type === 'thought' ? '想法' : '划线'}
-                      {note.demoText && ' · 演示文本'}
-                    </span>
-                    <time>{note.date}</time>
-                    {bookId !== '全部' && !month && note.date && (
-                      <Link className="text-link" to={monthPath(note.date.slice(0, 7))}>
-                        查看 {Number(note.date.slice(5, 7))} 月明细
-                      </Link>
-                    )}
-                  </div>
-                  <blockquote className={note.type === 'highlight' ? 'highlight-text' : ''}>
-                    {note.text}
-                  </blockquote>
-                  {note.abstract && (
-                    <div className="note-abstract">
-                      <span>关联划线{note.demoText && ' · 演示文本'}</span>
-                      <p>{note.abstract}</p>
-                    </div>
-                  )}
-                  <div className="note-footer">
-                    <p className="note-source">
-                      {selectedBook
-                        ? note.chapter
-                        : [`《${note.title}》`, note.author, note.chapter]
-                            .filter(Boolean)
-                            .join(' · ')}
-                    </p>
-                    <Button variant="ghost" onClick={() => void copyNote(note.text)}>
-                      <Copy size={14} aria-hidden="true" />
-                      复制笔记
-                    </Button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-          {notes.length > noteLimit && (
-            <Button variant="outline" onClick={() => setNoteLimit(noteLimit + 24)}>
-              加载更多笔记（{noteLimit} / {notes.length}）
-            </Button>
-          )}
+          <Notebook
+            report={report}
+            bookId={bookId}
+            month={month}
+            view={noteView}
+            onView={setNoteView}
+            onFilter={updateParam}
+            keyword={keyword}
+            clearButton={hasNoteFilters ? clearButton : null}
+            empty={emptyNotesMessage()}
+            monthPath={monthPath}
+            notesFor={notesFor}
+            onCopy={copyNote}
+            copyMessage={copyMessage}
+            partial={hasMoreNotePages || !report.coverage.complete}
+          />
         </>
+      )}
+      {reading.sample && (
+        <footer className="study-footer">
+          {report.range.label}微信读书模拟记录 · 划线与想法为原创演示文本
+        </footer>
       )}
     </section>
   )
