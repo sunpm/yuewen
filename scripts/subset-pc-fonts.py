@@ -1,4 +1,4 @@
-"""Generate PC UI font subsets; keep full fonts for arbitrary text and exports.
+"""Generate shared PC and mobile UI font subsets; keep full fonts for arbitrary text and exports.
 
 Run with Python + fonttools[woff]==4.60.2 after changing UI copy.
 """
@@ -10,9 +10,9 @@ from fontTools.ttLib import TTFont
 
 root = Path(__file__).resolve().parent.parent
 characters = set(range(32, 127))
-for directory in (root / "web/src", root / "shared"):
+for directory in (root / "web/src", root / "web-mobile/src", root / "client", root / "shared", root / "site/src"):
     for source in directory.rglob("*"):
-        if source.suffix in (".ts", ".tsx", ".json"):
+        if source.suffix in (".ts", ".tsx", ".json", ".vue", ".astro"):
             characters.update(map(ord, source.read_text()))
 
 rules = []

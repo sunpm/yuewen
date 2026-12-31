@@ -2,33 +2,33 @@
 name: 阅纹
 description: 看见你的阅读轨迹
 colors:
-  primary: '#285c49'
+  primary: '#274780'
   primary-foreground: '#ffffff'
-  brass: '#82622f'
-  background: '#fffef9'
-  surface: '#fffef9'
-  foreground: '#252d29'
-  muted: '#e1ebe2'
-  muted-foreground: '#516158'
-  border: '#cbd2c8'
-  control-border: '#7d897e'
-  month-bar: '#6d8977'
+  brass: '#a34029'
+  background: '#faf9f6'
+  surface: '#ffffff'
+  foreground: '#1b2334'
+  muted: '#e7edf8'
+  muted-foreground: '#546076'
+  border: '#d6d9df'
+  control-border: '#788395'
+  month-bar: '#597ab1'
   destructive: '#a53228'
-  chart-blue: '#4a6d82'
-  chart-plum: '#776477'
-  dark-primary: '#99c9af'
-  dark-primary-foreground: '#141a17'
-  dark-brass: '#dec087'
-  dark-background: '#141a17'
-  dark-surface: '#242f28'
-  dark-foreground: '#e7ece8'
-  dark-muted: '#304437'
-  dark-muted-foreground: '#b7c6bb'
-  dark-border: '#46574b'
-  dark-control-border: '#859a8a'
-  dark-month-bar: '#7f9e89'
+  chart-blue: '#24736d'
+  chart-plum: '#785687'
+  dark-primary: '#aecaff'
+  dark-primary-foreground: '#131923'
+  dark-brass: '#ffa38a'
+  dark-background: '#131923'
+  dark-surface: '#1e2737'
+  dark-foreground: '#eaf0fc'
+  dark-muted: '#263752'
+  dark-muted-foreground: '#b4c1d6'
+  dark-border: '#38455b'
+  dark-control-border: '#8998b2'
+  dark-month-bar: '#89abe1'
   dark-destructive: '#f39a8e'
-  dark-chart-blue: '#9fbfd3'
+  dark-chart-blue: '#7dd5c6'
   dark-chart-plum: '#c4aec4'
 typography:
   display:
@@ -56,33 +56,33 @@ typography:
     fontWeight: 500
     lineHeight: 1.4
   body:
-    fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
+    fontFamily: "system-ui, 'PingFang SC', sans-serif"
     fontSize: '16px'
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
+    fontFamily: "system-ui, 'PingFang SC', sans-serif"
     fontSize: '0.875rem'
     fontWeight: 500
     lineHeight: '1.25rem'
   caption:
-    fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
+    fontFamily: "system-ui, 'PingFang SC', sans-serif"
     fontSize: '14px'
     fontWeight: 400
     lineHeight: 1.8
   month-comparison:
-    fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
+    fontFamily: "system-ui, 'PingFang SC', sans-serif"
     fontSize: '16px'
     fontWeight: 400
     lineHeight: 1.6
   note:
     fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
-    fontSize: '19px'
+    fontSize: '20px'
     fontWeight: 400
-    lineHeight: 1.9
+    lineHeight: 1.85
   metric:
     fontSize: 'clamp(36px, 4vw, 56px)'
-    fontFamily: "'LXGW WenKai Lite', 'Kaiti SC', 'KaiTi', 'PingFang SC', sans-serif"
+    fontFamily: "system-ui, 'PingFang SC', sans-serif"
     fontWeight: 500
     lineHeight: 1.15
     fontFeature: "'tnum'"
@@ -150,13 +150,13 @@ components:
 
 **Creative North Star: "阅读留下的纹理"**
 
-阅纹以纸白、墨色正文与墨绿强调承托阅读记录；深色界面用墨黑绿表面与浅墨绿强调延续同一身份。霞鹜文楷轻便版和「层页」标志保留阅读的质感，界面本身保持安静、清楚，让书籍、图表和笔记承担内容。
+阅纹以纸白、墨色正文与靛蓝强调承托阅读记录；深色界面用墨蓝表面与浅靛蓝强调延续同一身份。霞鹜文楷轻便版和「层页」标志保留阅读的质感，界面本身保持安静、清楚，让书籍、图表和笔记承担内容。
 
 年鉴用逐日长短不同的细线呈现阅读节律，月度书榜和划线把数字带回具体内容。深报并排呈现可比较的数据，书架以封面和书名为主，单书笔记将出处留在正文旁。
 
 **Key Characteristics:**
 
-- 纸白墨绿，正文与强调色分离。
+- 纸白靛蓝，正文与强调色分离。
 - 同一阅读字体贯穿界面、图表与报告。
 - 细线与表面分层，控件克制，内容优先。
 - 数据范围、来源和交互状态清楚可辨。
@@ -177,11 +177,11 @@ H5、跨端内容细则、历史约定与未完成的验收仍见[跨端设计�
 
 ## Colors
 
-浅色采用连续纸白底，正文用墨色，主操作、选中月份和阅读总量用墨绿。深色以墨黑绿为底，浮层使用较亮的绿色表面，数据与焦点使用浅墨绿。两种主题共用语义变量，首次访问跟随系统，也可选择浅色或深色。
+浅色采用连续纸白底，正文用墨色，主操作、选中月份和阅读总量用靛蓝。深色以墨蓝为底，浮层使用较亮的蓝灰表面，数据与焦点使用浅靛蓝。两种主题共用语义变量，首次访问跟随系统，也可选择浅色或深色。
 
-- 文首的 `background` 和 `surface` 分别用于页面和控件表面。浅色二者同色，深色按层级区分。
+- 文首的 `background` 和 `surface` 分别用于页面和控件表面。两种主题均用明度区分页面和浮层。
 - `muted` 用于选中或悬停。`border` 用于分隔，`control-border` 用于输入、按钮和强调线。次要文字用 `muted-foreground`。
-- 日线取 `month-bar` 对应的 `--day-line`，选月同时用浅底、下划线和按下状态。暖金用于月差和划线。多系列图表使用[共享色板](client/theme.ts)中的灰蓝、灰紫等辅助色。
+- 日线取 `month-bar` 对应的 `--day-line`，选月同时用浅底、下划线和按下状态。朱红用于月差和划线。多系列图表使用[共享色板](client/theme.ts)中的灰蓝、灰紫等辅助色。
 - `destructive` 用于错误和确认清除。配置存在与授权有效性通过文字区分。
 
 **The 正文与强调分离 Rule.** 正文使用 `foreground`，主色留给操作、选中状态和关键数据。
@@ -193,9 +193,9 @@ H5、跨端内容细则、历史约定与未完成的验收仍见[跨端设计�
 | 用途       | 排版                                                                               |
 | ---------- | ---------------------------------------------------------------------------------- |
 | 首页、年鉴 | 首页标题 `clamp(36px, 4.5vw, 64px)`，年鉴标题按 `year-title`，两者字距 −0.02em。   |
-| 时长与天数 | 数字按 `metric` 使用等宽数字特性，单位与标签 16 px，窄窗数字 30 px。               |
+| 时长与天数 | 数字按 `metric` 使用等宽数字特性，单位与标签 14 px，窄窗数字 30 px。               |
 | 导航与正文 | 正文和章节切换 16 px，导航、范围、来源与表格 14 px。普通页标题 28 px，窄窗 23 px。 |
-| 书籍与笔记 | 书名 18 px，紧凑书目 17 px，笔记 19 px、行高 1.9，概览划线 23 px、行高 1.85。      |
+| 书籍与笔记 | 书名 18 px，紧凑书目 17 px，笔记 20 px、行高 1.85，概览划线 23 px、行高 1.85。      |
 
 **The 作品与出处 Rule.** 书名按内容换行，正文保留段落和标点，作者、章节与日期靠近原文。
 
@@ -206,7 +206,7 @@ H5、跨端内容细则、历史约定与未完成的验收仍见[跨端设计�
 - 首页将连接和示例入口放在阅读年历旁，书封与模拟划线各自链接到来源。
 - 年鉴以范围、投入、每日节律、选月内容、最近阅读为序。当前书架与累计笔记各自标明口径。月榜左侧书名可折行，右侧时长独立对齐。
 - 深报默认双列，列间距 42 px，周期表、日历和核心统计跨列。时长与天数使用相同的月份轴和高度。统计说明放入可展开的明细。
-- 书架默认四列，列表视图单列。笔记正文宽度上限 48rem，单书视图书封与出处占左侧一列，随正文滚动保留在视野内。
+- 书架默认四列，列表视图单列。笔记正文宽度上限 46rem，单书视图书封与出处占左侧一列，随正文滚动保留在视野内。
 - 历史清单限宽 980 px，连接与报告维护限宽 760 px，操作与内容按行对齐。
 
 | 窗口宽度 | 布局变化                                                                 |
@@ -228,7 +228,7 @@ H5、跨端内容细则、历史约定与未完成的验收仍见[跨端设计�
 
 ## Components
 
-- 文字导航以墨绿下划线标出当前位置。意见反馈保留文字，主题组由三个原生 radio 组成，图标 16 px、选中底 28 px、点击区 44 px。
+- 文字导航以靛蓝下划线标出当前位置。意见反馈保留文字，主题组由三个原生 radio 组成，图标 16 px、选中底 28 px、点击区 44 px。
 - Button 沿用主操作、描边、轻操作与危险确认四种变体。输入框、范围和筛选控件外框高 44 px。焦点线宽 2 px，常规外偏 4 px，工具区与筛选行外偏 2 px。
 - 每个月份用原生按钮，完整逐日数据按同一纵轴绘制，顶部是月合计。未完成的月份可查看已取得记录。完整月比较独立于当前选择，差值按秒计算。周、月显示逐日记录，全部历史优先显示年度比较。
 - 图表按内容分配空间。月度对照 252 px，环图 256 px，其他条形图按条数在 240–392 px 间调整，日历按年份和宽度计算。图例提供分类及数值，数据表保留全部已取得记录，缺失显示破折号。

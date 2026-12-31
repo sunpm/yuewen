@@ -34,15 +34,19 @@ const hours = (value: number) => value.toLocaleString('zh-CN', { maximumFraction
     {Astro.site && <link rel="canonical" href={new URL('/sample/', Astro.site).href} />}
     <script is:inline>
       ;(function () {
-        var pref
-        try {
-          pref = localStorage.getItem('starlight-theme')
-        } catch (e) {}
         var media = window.matchMedia('(prefers-color-scheme: dark)')
         function apply() {
+          var pref
+          try {
+            pref = localStorage.getItem('starlight-theme')
+          } catch (e) {}
           document.documentElement.classList.toggle('dark', pref === 'dark' || (pref !== 'light' && media.matches))
         }
         apply()
+        window.addEventListener('pageshow', apply)
+        window.addEventListener('storage', function (event) {
+          if (event.key === 'starlight-theme' || event.key === null) apply()
+        })
         if (media.addEventListener) media.addEventListener('change', apply)
       })()
     </script>
@@ -146,7 +150,7 @@ const hours = (value: number) => value.toLocaleString('zh-CN', { maximumFraction
       <div class="closing">
         <h2>想回看自己的阅读？</h2>
         <p>真实数据在你自己部署的实例里生成，不会出现在这份公开示例中。</p>
-        <div><a class="next" href="/docs/">阅读快速开始</a><a href="/docs/deploy/">查看 Cloudflare 自部署</a></div>
+        <div><a class="next" href="/docs/deploy/">了解如何自部署</a><a href="/me/">试用筛选和下载</a></div>
       </div>
     </main>
     <footer class="frame footer"><a href="/">阅纹首页</a><a href="https://github.com/sunpm/yuewen">GitHub</a></footer>
@@ -160,6 +164,12 @@ const hours = (value: number) => value.toLocaleString('zh-CN', { maximumFraction
         }
         reveal()
         window.addEventListener('hashchange', reveal)
+        // Reopening the same fragment does not trigger hashchange.
+        document.querySelectorAll('a[href^="#quote-"]').forEach(function (link) {
+          link.addEventListener('click', function (event) {
+            if (link.hash === window.location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) reveal()
+          })
+        })
       })()
     </script>
   </body>

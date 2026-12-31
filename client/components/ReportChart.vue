@@ -3,7 +3,6 @@ import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import type { ReportModule } from '@shared/report'
 import type { EChartsType } from 'echarts/core'
 import { calendarLayout, chartOption, loadCharts } from '@client/charts'
-import { loadReadingFonts } from '@client/fonts'
 import { useTheme } from '@client/useTheme'
 const props = defineProps<{ module: ReportModule }>()
 const emit = defineEmits<{ select: [label: string] }>()
@@ -37,7 +36,7 @@ onMounted(async () => {
   if (disposed || !host.value) return
   chart = core.init(host.value, undefined, { renderer: 'svg' })
   updateChart()
-  void loadReadingFonts()
+  void document.fonts.ready
     .then(() => {
       if (!disposed) updateChart()
     })

@@ -20,12 +20,13 @@ description: 在保留原 Worker 和 D1 的前提下更新实例，检查访问�
 
    ```sh
    pnpm install --frozen-lockfile
+   pnpm exec wrangler whoami
    pnpm test
    pnpm typecheck
-   pnpm deploy
+   pnpm run deploy
    ```
 
-   `pnpm deploy` 先构建，再迁移远端 `DB`，成功后才部署 Worker；已有实例不要用首次部署的 `deploy:init`。使用 Workers Builds 时，也要确认部署命令是仓库的 `pnpm deploy`，而不是跳过迁移的裸 `wrangler deploy`。
+   `pnpm run deploy` 先构建，再迁移远端 `DB`，成功后才部署 Worker；已有实例不要用首次部署的 `deploy:init`。使用 Workers Builds 时，也要确认部署命令是仓库的 `pnpm run deploy`，而不是跳过迁移的裸 `wrangler deploy`。
 
 3. 重新跑一遍本页的部署后检查。迁移失败时先确认目标数据库及报错，保存原库，不要清库重来。已成功的旧迁移不重写；代码版本回滚也不会自动撤销 D1 结构改动。
 

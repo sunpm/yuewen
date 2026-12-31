@@ -4,6 +4,14 @@
 
 ## 当前阶段
 
+新用户入口检查 `complete`。[验收记录](docs/quality-log.md#guide-review)。下一步为独立云端环境验证按钮部署与备份恢复。对照线上站、main 和 61b1ba4，核验 README、示例路径、部署命令、隐私与恢复说明，以构建、链接检查和手机及桌面走查验收。
+
+第六至十轮验收 `complete`。详见[实测记录](docs/quality-log.md#rounds-06-10)，下一步验证真机 Safari。依次复核跨浏览器触控、视觉与无障碍、数据边界、首次访问与公开示例、生产构建回归。以隔离浏览器复测和测试记录为准。
+
+五轮验收 `complete`。详见[验证记录](docs/quality-log.md#five-rounds)。下一步复核真机 Safari。从 b366c2a 依次检查视觉层级、响应与键盘、边界数据、站点导航与导出、生产构建回归。依赖隔离示例和 Chromium，每轮保存实测证据并复测。
+
+跨端阅读版式与主题更新 `complete`。在独立分支使用公开示例完成官网、PC 和 H5 改造及本地 Chromium、构建、类型与测试验收。[验证记录](docs/quality-log.md#ink-journal)。下一步在真机复核 Safari 字体和下载面板，发布另行决定。
+
 公开示例阅读记录整理与发布 `complete`。沿用[现有书目与报告](docs/plans/website.md#sample-book-selection)，按书编排阅读、停读与笔记，从同一份记录汇总时长、进度和书榜。2025 年鉴、月榜、同书笔记与本周范围已本地复验，官网及 PC 示例已[发布并复验](docs/quality-log.md#sample-diary)。
 
 PC 阅读复盘重构本地实施与示例验收 `complete`。年鉴、单书阅读和月度对照已接入 PC。[改后实测](docs/quality-log.md#pc-reading-edition) · [对照原型](docs/screenshots/pc-overview-review/index.html) · [计划和完成判据](docs/plans/design.md#pc-reading-review)

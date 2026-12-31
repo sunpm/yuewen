@@ -5,24 +5,40 @@ test('独立 Vant 首页、书架搜索、详情和笔记筛选', async ({ page 
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/m/')
-  await expect(page.getByRole('button', { name: '开启我的阅读档案' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '查看我的阅读' })).toBeVisible()
   await page.getByRole('button', { name: '先翻翻示例' }).click()
   await expect(page.getByRole('heading', { name: '我的阅读档案', exact: true })).toBeVisible()
   await page.getByRole('tab', { name: '书架', exact: true }).click()
-  await page.getByRole('searchbox', { name: '搜索书名或作者' }).fill('山野来信')
+  await expect(page.getByRole('searchbox')).toHaveCSS('font-size', '16px')
+  await page.getByRole('searchbox', { name: '搜索书名或作者' }).fill(' 三体全集　')
   await expect(page.locator('.mobile-book')).toHaveCount(1)
   await page.locator('.mobile-book').click()
-  await expect(page.getByRole('dialog', { name: '书籍详情' })).toContainText('山野来信')
+  await expect(page.getByRole('dialog', { name: '书籍详情' })).toContainText('三体全集')
   await page.getByRole('button', { name: '关闭书籍详情' }).click()
   await expect(page.getByRole('dialog', { name: '书籍详情' })).toBeHidden()
   await page.locator('.mobile-book').click()
   await page.getByRole('button', { name: '翻看这本书的笔记' }).click()
-  await expect(page).toHaveURL(/\/m\/demo\?view=notes&book=/)
+  await expect(page).toHaveURL(
+    (url) =>
+      url.pathname === '/m/demo' &&
+      url.searchParams.get('view') === 'notes' &&
+      !!url.searchParams.get('book'),
+  )
   await page.reload()
-  await expect(page.locator('.van-dropdown-menu')).toContainText('山野来信')
-  await page.getByRole('tab', { name: '笔记', exact: true }).click()
+  await expect(page.locator('.van-dropdown-menu')).toContainText('三体全集')
+  await page.getByRole('button', { name: '清除筛选' }).first().click()
+  await expect(page).not.toHaveURL(/book=/)
+  await page
+    .locator('.mobile-note footer')
+    .first()
+    .evaluate((el) => {
+      el.textContent = 'Chapter0123456789'.repeat(9)
+    })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => innerWidth),
+  )
   await page.getByRole('searchbox', { name: '搜索划线与想法' }).fill('没有这句话的原创测试')
-  await expect(page.getByText('这里还没有留下文字')).toBeVisible()
+  await expect(page.getByText('已读取的笔记中没有匹配项')).toBeVisible()
   await page.getByRole('button', { name: '清除筛选' }).click()
   await expect(page.locator('.mobile-note').first()).toBeVisible()
   expect(errors).toEqual([])
@@ -39,14 +55,14 @@ test('27 个移动端模块和独立章节切换', async ({ page }) => {
     await page.getByRole('tab', { name, exact: true }).first().click()
     await expect(page.locator('[data-module]:visible')).toHaveCount(count)
   }
-  await page.getByRole('button', { name: '统计范围', exact: true }).click()
+  await page.getByRole('button', { name: /统计范围，最近 24 个月/ }).click()
   await page.getByRole('button', { name: '本月', exact: true }).click()
   await expect(page.getByRole('button', { name: '统计范围' })).toHaveText(/本月/)
 })
 
 test('移动端 JSON 导出范围与笔记开关', async ({ page }) => {
   await page.goto('/m/demo')
-  await page.getByRole('button', { name: '统计范围', exact: true }).click()
+  await page.getByRole('button', { name: /统计范围，最近 24 个月/ }).click()
   await page.getByRole('button', { name: '本月', exact: true }).click()
   await page.getByRole('button', { name: '下载示例报告' }).click()
   await page.getByRole('switch', { name: '附上全部已读取笔记' }).click()
@@ -109,11 +125,37 @@ test('手机宽度、底栏和明暗主题验证', async ({ page }, testInfo) =>
   await expect(page.getByRole('tab', { name: '档案', exact: true })).toBeVisible()
   await page.screenshot({ path: testInfo.outputPath('mobile-overview.png'), fullPage: true })
   await page.screenshot({ path: testInfo.outputPath('mobile-overview-viewport.png'), scale: 'css' })
-  await page.getByRole('button', { name: '切换深色主题' }).click()
+  await page.getByRole('button', { name: /选择主题/ }).click()
+  await page.getByText('深色', { exact: true }).click()
   await expect(page.locator('html')).toHaveClass(/dark/)
   await page.screenshot({ path: testInfo.outputPath('mobile-overview-dark.png'), fullPage: true })
   await page.screenshot({
     path: testInfo.outputPath('mobile-overview-dark-viewport.png'),
     scale: 'css',
   })
+})
+
+test('失效的示例视图回到概览，保留周期和示例身份', async ({ page }) => {
+  await page.goto('/m/demo?view=obsolete&range=2025')
+  await expect(page.locator('.mobile-stats')).toBeVisible()
+  await expect(page).toHaveTitle('阅读概览 · 示例 · 阅纹')
+  await expect(page).toHaveURL(/range=2025/)
+  await page.getByRole('tab', { name: '书架', exact: true }).click()
+  await page.reload()
+  await expect(page).toHaveTitle('我的书架 · 示例 · 阅纹')
+})
+
+test('示例链接大小写和尾斜线不触发实例请求', async ({ page }) => {
+  const requests: string[] = []
+  await page.route('**/api/**', (route) => {
+    requests.push(new URL(route.request().url()).pathname)
+    return route.abort()
+  })
+  for (const path of ['/m/demo/', '/m/DEMO']) {
+    await page.goto(`${path}?view=shelf`)
+    await expect(page.locator('.mobile-book').first()).toBeVisible()
+    await page.reload()
+    await expect(page.locator('.mobile-book').first()).toBeVisible()
+  }
+  expect(requests).toEqual([])
 })

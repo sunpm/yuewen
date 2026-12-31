@@ -86,10 +86,8 @@ h3 {
   isolation: isolate;
   overflow: hidden;
   margin-top: 2.5rem;
-  padding: clamp(1.5rem, 6vw, 4.75rem);
-  background: var(--still-bg);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
+  padding: clamp(1.5rem, 5vw, 4rem) 0;
+  border-block: 1px solid var(--pine);
 }
 .cover-copy p {
   max-width: 35rem;
@@ -97,11 +95,11 @@ h3 {
 .folio {
   position: absolute;
   right: -0.04em;
-  top: -0.35em;
+  bottom: -0.17em;
   z-index: -1;
-  font: 400 clamp(10rem, 27vw, 22rem)/1.2 var(--reading-font);
+  font: 400 clamp(6rem, 15vw, 14rem)/1.2 var(--reading-font);
   color: var(--pine);
-  opacity: 0.07;
+  opacity: 0.1;
   pointer-events: none;
 }
 .label,
@@ -330,6 +328,11 @@ details:target,
 .footer {
   border-top: 1px solid var(--line);
 }
+@media (max-width: 64rem) {
+  .folio {
+    display: none;
+  }
+}
 @media (max-width: 44rem) {
   .frame {
     width: calc(100% - 2rem);
@@ -348,7 +351,7 @@ details:target,
   }
   .cover {
     margin-top: 1.25rem;
-    padding: 1.25rem;
+    padding-block: 1.25rem;
   }
   .shelf li {
     grid-template-columns: minmax(0, 1fr);

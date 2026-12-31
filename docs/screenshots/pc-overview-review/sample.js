@@ -1,5 +1,5 @@
 // Generated from shared/demo.ts · createDemo(2025 / 2024)
-const samples = {
+window.overviewSamples = {
   "2024": {
     "months": [
       {

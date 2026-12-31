@@ -22,7 +22,29 @@ const router = createRouter({
   ],
   scrollBehavior: reportScroll,
 })
+const viewTitles = new Map([
+  ['overview', '阅读概览'],
+  ['shelf', '我的书架'],
+  ['notes', '阅读笔记'],
+  ['report', '深度报告'],
+])
+router.beforeEach((to) => {
+  // Normalize Vue Router's case-insensitive matches before a report can be requested.
+  const matched = to.matched[0]?.path
+  if (matched && !matched.includes(':') && matched !== to.path)
+    return { path: matched, query: to.query, hash: to.hash, replace: true }
+  const view = to.query.view
+  if (
+    to.path === '/demo' &&
+    view !== undefined &&
+    (typeof view !== 'string' || !viewTitles.has(view))
+  )
+    return { path: to.path, query: { ...to.query, view: 'overview' }, hash: to.hash, replace: true }
+})
 router.afterEach((to) => {
-  document.title = `${to.path === '/demo' ? '示例档案' : '随身阅读档案'} · 阅纹`
+  const demo = to.path === '/demo'
+  const view = demo ? String(to.query.view ?? 'overview') : to.path.slice(1)
+  const title = viewTitles.get(view) ?? (view === 'settings' ? '连接设置' : '随身阅读档案')
+  document.title = `${title}${demo ? ' · 示例' : ''} · 阅纹`
 })
 createApp(App).use(router).mount('#app')

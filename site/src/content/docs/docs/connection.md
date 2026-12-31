@@ -7,9 +7,11 @@ Cloudflare Access 决定**谁能打开私有报告**。微信读书 API Key 决�
 
 ## 在 Cloudflare 实例配置
 
+先按[部署指南](/docs/deploy/#为自定义域名加访问保护)验证准入。无痕访问实例应先被 Access 拦截，通过后应能查看连接状态。若未登录便能读取私人报告，请停止配置并检查访问策略。
+
 1. 用你想回顾的微信读书账号打开[微信读书官方授权页面](https://weread.qq.com/r/weread-skills)，按提示取得 API Key。如果你管理多个实例或微信读书账号，先确认当前选择的是哪一个。
 2. 在 Cloudflare 控制台打开对应 Worker，在 **Settings → Variables and Secrets** 中添加变量：类型选 **Secret**，名称填 `WEREAD_API_KEY`，值填刚取得的 Key。按控制台提示应用更改。如果在本机通过已绑定该实例的部署仓库操作，也可以运行下方命令，按交互提示输入 Key。
-3. 在通过 Access 验证的浏览器打开实例「连接设置」，点「重新检查」。随后点「查看报告」，用「本月」或「本周」跑一次采集，确认确实读到了属于你的数据。
+3. 在通过 Access 验证的浏览器打开实例「连接设置」，点「重新检查」。建议在桌面端点「查看报告」，用「本月」或「本周」跑一次采集，确认确实读到了属于你的数据。
 
 ```sh
 pnpm exec wrangler secret put WEREAD_API_KEY

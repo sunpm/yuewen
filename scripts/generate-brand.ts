@@ -16,7 +16,7 @@ const themes = Object.entries(readingColors.pine).map(([name, colors]) => ({
 }))
 
 function recolor(svg: string, ink: string, paper: string) {
-  return svg.replaceAll('#285C49', ink).replaceAll('#F8F9F6', paper)
+  return svg.replaceAll('#274780', ink).replaceAll('#FAF9F6', paper)
 }
 
 function place(svg: string, x: number, y: number, width: number, height: number) {

@@ -1,5 +1,5 @@
 import { calendarLayout, chartOption, loadCharts } from '@client/charts'
-import { loadReadingFonts, readingFont } from '@client/fonts'
+import { readingFont } from '@client/fonts'
 import type { layoutWords } from '@client/wordCloud'
 import type { RangeKey, ReportModule } from '@shared/report'
 import type { EChartsType } from 'echarts/core'
@@ -104,11 +104,9 @@ export function ReportChart({
         }
         chart.getZr().on('mousemove', showRadar).on('click', showRadar)
         draw()
-        void loadReadingFonts()
-          .then(draw)
-          .catch(() => {
-            /* System font remains readable. */
-          })
+        void document.fonts.ready.then(draw).catch(() => {
+          /* System font remains readable. */
+        })
       })
       .catch(() => {
         if (active) setError(true)

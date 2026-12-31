@@ -27,7 +27,12 @@ export const publicDemo = import.meta.env.BASE_URL === '/me/'
 
 export function isDemoPath(pathname: string) {
   const path = pathname.replace(/\/+$/, '')
-  return path === '/demo' || (publicDemo && path === '')
+  if (publicDemo && path === '') return true
+  try {
+    return decodeURI(path).toLowerCase() === '/demo'
+  } catch {
+    return false
+  }
 }
 
 export function reportView(pathname: string, search: string) {
@@ -60,6 +65,7 @@ export function readingPath(pathname: string, search: string, view: string) {
 
 export function pageTitle(pathname: string, search = '') {
   const path = pathname.replace(/\/+$/, '') || '/'
+  if (publicDemo && !isDemoPath(path)) return '页面未找到'
   if (path.startsWith('/archives/')) return '历史报告'
   if (isDemoPath(path))
     return (
