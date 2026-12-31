@@ -1,8 +1,12 @@
 # 发现与决策
 
-更新日期：2026-12-30（Asia/Shanghai）
+更新日期：2026-12-31（Asia/Shanghai）
 
 ## 需求
+
+- 2026-12-31，官网、PC 和书架选用 A 的朱砂米纸色板与 C 的书猫标志。黄书与红书签保留原色，书架汇总沿用睡猫插画。官网预览采用同一公开概览的明暗实图，跟随读者选择。PC 图表与导出沿用 `pine` 键，H5 保留原页面配色。[品牌规范](docs/design-system.md#2-品牌与标志)
+
+- 2026-12-31，官网首屏选 W21，PC 概览选 P31，书架采用 P33 的左右分栏。示例的[逐次记录](shared/demo.ts)支持同一天取首本书展示封面并按书去重计天。实例[采集](server/collector.ts)和[历史](server/reading-history.ts)仅按日保留秒数，月榜没有逐日归属。单书时长可读同范围 `insights.density` 的稳定 ID，最近 24 个月不能用结束年份的偏好榜代替。[实施边界](docs/plans/report-experience.md#study)
 
 - pnpm 10.9.0 的内置 deploy 命令与项目同名脚本冲突，应显式调用 `pnpm run deploy`。静态官网预览需在 Astro 后补建 /me/，避免遗漏首屏主入口。
 

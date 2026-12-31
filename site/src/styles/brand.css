@@ -15,37 +15,37 @@
 }
 
 :root {
-  --paper: #faf9f6;
+  --paper: #fcf9f2;
   --surface: #ffffff;
-  --muted: #e7edf8;
-  --muted-hover: #d7e1f3;
-  --ink: #1b2334;
-  --soft-ink: #546076;
-  --pine: #274780;
-  --pine-hover: #182f60;
+  --muted: #f8e5dc;
+  --muted-hover: #f2d7ca;
+  --ink: #29211e;
+  --soft-ink: #695c52;
+  --pine: #ad3624;
+  --pine-hover: #802314;
   --on-pine: #ffffff;
-  --brass: #a34029;
-  --line: #d6d9df;
-  --line-strong: #a7b1c3;
-  --card-shadow: 0 18px 40px -24px rgb(37 45 41 / 16%), 0 2px 8px -2px rgb(37 45 41 / 6%);
+  --brass: #863d28;
+  --line: #e5dcd1;
+  --line-strong: #cdb9a9;
+  --card-shadow: 0 18px 40px -24px rgb(45 31 22 / 16%), 0 2px 8px -2px rgb(45 31 22 / 6%);
   --reading-font: '阅纹文楷', 'Kaiti SC', 'KaiTi', 'Songti SC', serif;
   color-scheme: light;
 }
 
 :root.dark,
 :root[data-theme='dark'] {
-  --paper: #131923;
-  --surface: #1e2737;
-  --muted: #263752;
-  --muted-hover: #30466b;
-  --ink: #eaf0fc;
-  --soft-ink: #b4c1d6;
-  --pine: #aecaff;
-  --pine-hover: #c6d9ff;
-  --on-pine: #131923;
-  --brass: #ffa38a;
-  --line: #38455b;
-  --line-strong: #586987;
+  --paper: #1e1917;
+  --surface: #292321;
+  --muted: #4b2e27;
+  --muted-hover: #573831;
+  --ink: #f7eee4;
+  --soft-ink: #cfbfb2;
+  --pine: #ffaa90;
+  --pine-hover: #ffccb6;
+  --on-pine: #1e1917;
+  --brass: #f3bb8c;
+  --line: #493c36;
+  --line-strong: #715e52;
   --card-shadow: 0 20px 44px -22px rgb(0 0 0 / 55%), 0 2px 10px -2px rgb(0 0 0 / 35%);
   color-scheme: dark;
 }

@@ -30,9 +30,9 @@ export async function capturePage(visible: boolean, signal: AbortSignal): Promis
     )
     .forEach((node) => {
       const rootStyle = getComputedStyle(document.documentElement)
-      const maskBg = rootStyle.getPropertyValue('--muted').trim() || '#eaf0eb'
-      const maskFg = rootStyle.getPropertyValue('--foreground').trim() || '#252d29'
-      const maskBorder = rootStyle.getPropertyValue('--border').trim() || '#dce2dc'
+      const maskBg = rootStyle.getPropertyValue('--muted').trim() || '#f8e5dc'
+      const maskFg = rootStyle.getPropertyValue('--foreground').trim() || '#29211e'
+      const maskBorder = rootStyle.getPropertyValue('--border').trim() || '#e5dcd1'
       const mask = document.createElement('span')
       mask.textContent = '［已隐藏］'
       mask.style.cssText = `display:inline-block;padding:6px 10px;border-radius:6px;border:1px solid ${maskBorder};background:${maskBg};color:${maskFg}`

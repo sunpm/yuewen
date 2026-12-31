@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-更新日期：2026-11-12（Asia/Shanghai）。依据既有产品决策与本轮用户访谈整理。
+更新日期：2026-12-31（Asia/Shanghai）。
 
 本文件维护长期定位、使用重心和产品原则。页面流程与功能范围见[产品计划](docs/plans/product.md)，数据语义见[数据契约](docs/data-contract.md)，当前 PC 设计基线见[设计系统](DESIGN.md)。实现进度和发布状态以[任务计划](task_plan.md)及[质量记录](docs/quality-log.md)为准。
 
@@ -51,7 +51,7 @@ PC 是当前主要交付端。独立 H5 保留既有入口与能力，暂停功�
 
 产品名「阅纹」，标语「看见你的阅读轨迹」。语气简洁、具体，保留必要的表单标签、控件名称、数据范围与错误信息，删除重复解释布局的文案。
 
-沿用用户已确认的霞鹜文楷轻便版、PC 纸白墨绿主题和「书页＋纹路」层页标志；当前 PC 视觉规则在[设计系统](DESIGN.md)维护，双端内容与历史约定见[跨端设计细则](docs/design-system.md)。品牌资源从 [symbol.svg](brand/symbol.svg)、[wordmark.svg](brand/wordmark.svg) 及现有色板生成，修改源头后运行 `pnpm brand:generate`。
+官网与 PC 采用朱砂米纸配色、霞鹜文楷轻便版和黑猫捧黄书的「书猫」标志。当前 PC 视觉规则在[设计系统](DESIGN.md)维护，双端内容与历史约定见[跨端设计细则](docs/design-system.md)。品牌资源从 [symbol.svg](brand/symbol.svg)、[wordmark.svg](brand/wordmark.svg) 及现有色板生成，修改源头后运行 `pnpm brand:generate`。
 
 ## Evidence on Hand
 

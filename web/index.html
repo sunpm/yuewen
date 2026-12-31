@@ -5,12 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#FAF9F6" />
+    <meta name="theme-color" content="#FCF9F2" />
     <meta
       name="description"
       content="阅纹，看见你的阅读轨迹。把微信读书的时间、书架与划线，整理成属于你的阅读档案。"
     />
-    <link rel="icon" type="image/svg+xml" href="/brand/logo-mark-light.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/brand/logo-mark-light.svg"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/brand/logo-mark-dark.svg"
+      media="(prefers-color-scheme: dark)"
+    />
     <title>阅纹 · 看见你的阅读轨迹</title>
     <script>
       let preference = 'auto'
@@ -27,7 +38,7 @@
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
       document
         .querySelector('meta[name="theme-color"]')
-        .setAttribute('content', dark ? '#131923' : '#FAF9F6')
+        .setAttribute('content', dark ? '#1E1917' : '#FCF9F2')
     </script>
   </head>
   <body>

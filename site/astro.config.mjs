@@ -6,7 +6,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: '阅纹',
-      logo: { src: '../brand/symbol.svg', alt: '' },
+      logo: { light: '../brand/symbol.svg', dark: '../brand/logo-mark-dark.svg', alt: '' },
       favicon: '/favicon.svg',
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/sunpm/yuewen' }],

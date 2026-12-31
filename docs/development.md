@@ -33,4 +33,4 @@ pnpm exec vite build --base=/me/ --outDir=../site/dist/me
 pnpm --dir site preview
 ```
 
-打开终端显示的地址，从首页点「试用交互示例」，应看到 2025 阅读年鉴。静态预览不模拟 Netlify 的重定向规则。
+打开终端显示的地址，从首页点「查看示例报告」，应看到 2025 阅读年鉴。静态预览不模拟 Netlify 的重定向规则。

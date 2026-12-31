@@ -12,8 +12,9 @@ const entryKey = 'yuewen-private-entry'
 const viewSchema = z.object({
   section: z.enum(['时间', '偏好', '书架', '笔记']),
   category: z.string().max(100),
-  sort: z.enum(['recent', 'title', 'progress']),
+  sort: z.enum(['recent', 'title', 'progress', 'time']),
   list: z.boolean(),
+  shelfSelection: z.string().optional(),
   noteType: z.enum(['全部', 'highlight', 'thought', 'bookmark']),
   noteLimit: z.number().int().min(24).max(10000),
   includeNotes: z.boolean(),

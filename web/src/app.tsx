@@ -1,5 +1,5 @@
 import { Monitor, Moon, Sun } from 'lucide-react'
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { createContext, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { Feedback } from '@/components/feedback'
@@ -19,7 +19,10 @@ const Workspace = lazy(() => import('@/pages/workspace'))
 const Settings = lazy(() => import('@/pages/settings'))
 const Archives = lazy(() => import('@/pages/archives'))
 
+export const RailTarget = createContext<HTMLDivElement | null>(null)
+
 export default function App() {
+  const [rail, setRail] = useState<HTMLDivElement | null>(null)
   const location = useLocation()
   const { theme, setTheme } = useTheme()
   const main = useRef<HTMLElement>(null)
@@ -52,38 +55,39 @@ export default function App() {
       <a className="skip-link" href="#main">
         跳至主要内容
       </a>
-      <div className="app-shell">
+      <div className={activePath === '/overview' ? 'app-shell study-shell' : 'app-shell'}>
         <header className="site-header">
           <div className="site-header-inner">
             <Link to={home} className="brand" aria-label="阅纹首页">
               <img
                 className="logo-light"
                 src={`${import.meta.env.BASE_URL}brand/logo-mark-light.svg`}
-                width="32"
-                height="32"
+                width="47"
+                height="42"
                 alt=""
               />
               <img
                 className="logo-dark"
                 src={`${import.meta.env.BASE_URL}brand/logo-mark-dark.svg`}
-                width="32"
-                height="32"
+                width="47"
+                height="42"
                 alt=""
               />
               <span className="brand-name">阅纹</span>
             </Link>
             <nav className="primary-nav" aria-label="主导航">
-              {navigation.slice(1).map(({ path, title: label }) => (
+              {navigation.slice(1).map(({ path, title: label, icon: Icon }) => (
                 <Link
                   key={path}
                   to={readingPath(location.pathname, location.search, path.slice(1))}
                   className={`nav-link${path === activePath ? ' active' : ''}`}
                   aria-current={path === activePath ? 'page' : undefined}
                 >
-                  {label}
+                  <Icon className="nav-icon" aria-hidden="true" size={17} /> {label}
                 </Link>
               ))}
             </nav>
+            {activePath === '/overview' && <div className="study-rail" ref={setRail} />}
             <div className="header-actions">
               <nav className="utility-nav" aria-label="报告与连接">
                 {!publicDemo &&
@@ -141,47 +145,51 @@ export default function App() {
                   </p>
                 }
               >
-                <Routes>
-                  <Route path="/demo" element={<Workspace />} />
-                  {publicDemo ? (
-                    <Route path="/" element={<Workspace />} />
-                  ) : (
-                    <>
-                      {navigation.slice(1).map(({ path }) => (
-                        <Route key={path} path={path} element={<Workspace />} />
-                      ))}
-                      <Route path="/archives" element={<Archives />} />
-                      <Route path="/archives/:id" element={<Archives />} />
-                    </>
-                  )}
-                  <Route
-                    element={
+                <RailTarget value={rail}>
+                  <Routes>
+                    <Route path="/demo" element={<Workspace />} />
+                    {publicDemo ? (
+                      <Route path="/" element={<Workspace />} />
+                    ) : (
                       <>
-                        <h1 className={currentPath === '/' ? 'sr-only' : 'page-title'}>{title}</h1>
-                        <Outlet />
-                      </>
-                    }
-                  >
-                    {!publicDemo && (
-                      <>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/settings" element={<Settings />} />
+                        {navigation.slice(1).map(({ path }) => (
+                          <Route key={path} path={path} element={<Workspace />} />
+                        ))}
+                        <Route path="/archives" element={<Archives />} />
+                        <Route path="/archives/:id" element={<Archives />} />
                       </>
                     )}
                     <Route
-                      path="*"
                       element={
-                        <section className="empty-state">
-                          <h2>这一页还没有留下纹理</h2>
-                          <p>地址可能有误，请从顶部导航选择页面。</p>
-                          <Link className="text-link" to={home}>
-                            返回首页
-                          </Link>
-                        </section>
+                        <>
+                          <h1 className={currentPath === '/' ? 'sr-only' : 'page-title'}>
+                            {title}
+                          </h1>
+                          <Outlet />
+                        </>
                       }
-                    />
-                  </Route>
-                </Routes>
+                    >
+                      {!publicDemo && (
+                        <>
+                          <Route path="/" element={<Home />} />
+                          <Route path="/settings" element={<Settings />} />
+                        </>
+                      )}
+                      <Route
+                        path="*"
+                        element={
+                          <section className="empty-state">
+                            <h2>这一页还没有留下纹理</h2>
+                            <p>地址可能有误，请从顶部导航选择页面。</p>
+                            <Link className="text-link" to={home}>
+                              返回首页
+                            </Link>
+                          </section>
+                        }
+                      />
+                    </Route>
+                  </Routes>
+                </RailTarget>
               </Suspense>
             </ErrorBoundary>
           </main>

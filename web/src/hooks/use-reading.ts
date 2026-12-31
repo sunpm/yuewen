@@ -1,6 +1,6 @@
 import { ApiError, api } from '@client/api'
 import type { Connection, ReadingStatsPreview, ReportTask } from '@shared/connection'
-import { createDemo } from '@shared/demo'
+import { createDemoDiary } from '@shared/demo'
 import {
   type Book,
   getRange,
@@ -88,7 +88,8 @@ export function useReading() {
   const [conflict, setConflict] = useState<{ target: ReportTarget; requestId: string } | null>(null)
   const action = useAction()
   const taskAction = useAction()
-  const local = useMemo(() => (sample ? createDemo(range) : null), [sample, range])
+  const diary = useMemo(() => (sample ? createDemoDiary(range) : null), [sample, range])
+  const local = diary?.report
   const valid =
     (development && developmentStatus.isSuccess && !developmentStatus.isFetching) ||
     (!development &&
@@ -521,6 +522,7 @@ export function useReading() {
     (readHistory ? history.error : null) ??
     (development ? developmentStatus.error : sample ? null : connections.error)
   return {
+    booksByDay: diary?.booksByDay,
     sample,
     development,
     connection,

@@ -1,8 +1,14 @@
 # 任务计划：阅纹
 
-更新日期：2026-12-30。
+更新日期：2026-12-31。
 
 ## 当前阶段
+
+书猫与书房公开发布 `in_progress`。通过 `main` 触发 Netlify 官网与 PC 示例部署。以正式域名载入新标志、首页进入阅读概览、书架选书与同书笔记正常为完成判据。[发布路径](docs/plans/website.md#production-handoff)
+
+书猫与朱砂米纸品牌更新本地实施 `complete`。沿用 W21、P31 和 P33 布局，更新[品牌源与主题](docs/plans/design.md#visual)，重新生成共享标志和官网明暗预览。官网、阅读概览、书架及选书路径已用公开示例[本地复验](docs/quality-log.md#book-cat)。
+
+官网与 PC 书房布局本地实施 `complete`。核实逐日数据后接入[官网预览](docs/plans/website.md#public-study)、[书房概览和书架](docs/plans/report-experience.md#study)。按公开示例检查首页目标、选月日历、选书与同书笔记。[实测和限制](docs/quality-log.md#study)
 
 新用户入口检查 `complete`。[验收记录](docs/quality-log.md#guide-review)。下一步为独立云端环境验证按钮部署与备份恢复。对照线上站、main 和 61b1ba4，核验 README、示例路径、部署命令、隐私与恢复说明，以构建、链接检查和手机及桌面走查验收。
 
@@ -50,7 +56,7 @@ PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull
 
 ## 下一步
 
-PC 实例专项 `pending`。有可用的私有实例和已保存报告后，核对真实采集、部分覆盖及历史详情。[本地覆盖范围](docs/quality-log.md#pc-reading-edition)
+PC 实例专项 `pending`。有可用的私有实例和已保存报告后，核对真实采集、部分覆盖、日历分钟数、同范围单书时长和历史详情。发布前复核合并站点的官网到交互示例跳转、主题继承与新图标加载。[本地覆盖范围](docs/quality-log.md#study)
 
 公开站正式域名已复验。私有站从 Zero Trust 订阅和本人邮箱准入接续，再远程构建、部署 Worker，核验匿名及本人访问。[发布方案](docs/plans/website.md#production-handoff)
 

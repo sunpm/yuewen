@@ -16,10 +16,14 @@ import type { Book, Datum, Note, RangeKey, ReadingReport } from './report'
 import publicBooks from './demo-books.json'
 import { readingYears } from './demo-diary'
 
-export function createDemo(
+export function createDemo(key: RangeKey = 'recent', now?: Date): ReadingReport {
+  return createDemoDiary(key, now).report
+}
+
+export function createDemoDiary(
   key: RangeKey = 'recent',
   now = key === '2025' ? new Date('2025-12-31T12:00:00Z') : new Date(),
-): ReadingReport {
+) {
   const range = getRange(key, now)
   const today = shanghaiDate(now)
   const currentYear = Number(today.slice(0, 4))
@@ -52,6 +56,7 @@ export function createDemo(
   })
   const booksById = new Map(books.map((book) => [book.id, book]))
   const notes: Note[] = []
+  const booksByDay = new Map<string, string[]>()
   const daily = new Map<string, number>()
   const hourly = Array<number>(24).fill(0)
   const bookTimes = new Map<string, number>()
@@ -89,6 +94,9 @@ export function createDemo(
       if (date >= preferenceStart && date <= range.end)
         preferenceTimes.set(id, (preferenceTimes.get(id) ?? 0) + seconds)
       if (date < range.start || date > range.end) continue
+      const entries = booksByDay.get(date) ?? []
+      entries.push(id)
+      booksByDay.set(date, entries)
       daily.set(date, (daily.get(date) ?? 0) + seconds)
       bookTimes.set(id, (bookTimes.get(id) ?? 0) + seconds)
       const month = date.slice(0, 7)
@@ -418,5 +426,5 @@ export function createDemo(
     ),
     loadedBooks: new Set(books.map((b) => b.id)),
   })
-  return output
+  return { report: output, booksByDay }
 }

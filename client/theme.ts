@@ -42,4 +42,45 @@ const journal = {
   },
 }
 
-export const readingColors = { olive: journal, pine: journal }
+const pine = {
+  light: {
+    background: '#FCF9F2',
+    surface: '#FFFFFF',
+    foreground: '#29211E',
+    primary: '#AD3624',
+    accent: '#863D28',
+    border: '#E5DCD1',
+    muted: '#F8E5DC',
+    secondary: '#695C52',
+    controlBorder: '#968479',
+    monthBar: '#C75C45',
+    chartText: '#695C52',
+    chartLine: '#E5DCD1',
+    tooltip: '#FCF9F2',
+    empty: '#F8E5DC',
+    onSeries: '#FFFFFF',
+    series: ['#AD3624', '#456C95', '#936020', '#785687'],
+    heatmap: ['#F6DCD0', '#E3A088', '#C6573E', '#AD3624'],
+  },
+  dark: {
+    background: '#1E1917',
+    surface: '#292321',
+    foreground: '#F7EEE4',
+    primary: '#FFAA90',
+    accent: '#F3BB8C',
+    border: '#493C36',
+    muted: '#4B2E27',
+    secondary: '#CFBFB2',
+    controlBorder: '#AA9487',
+    monthBar: '#EE957E',
+    chartText: '#CFBFB2',
+    chartLine: '#493C36',
+    tooltip: '#4B2E27',
+    empty: '#4B2E27',
+    onSeries: '#1E1917',
+    series: ['#FFAA90', '#F3BB8C', '#89B2E3', '#C4AEC4'],
+    heatmap: ['#58382F', '#92513E', '#CB775F', '#FFAA90'],
+  },
+}
+
+export const readingColors = { olive: journal, pine }

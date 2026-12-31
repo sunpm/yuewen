@@ -30,7 +30,8 @@ const hours = (value: number) => value.toLocaleString('zh-CN', { maximumFraction
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="翻阅阅纹的模拟年报，从每月阅读节奏找到最投入的一本书，再读一条留下的划线。不用登录或提供微信读书 Key。" />
     <title>2025 阅读年鉴 · 阅纹示例</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg" media="(prefers-color-scheme: light)" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" type="image/svg+xml" />
     {Astro.site && <link rel="canonical" href={new URL('/sample/', Astro.site).href} />}
     <script is:inline>
       ;(function () {

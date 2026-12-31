@@ -3,6 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --radius-md: var(--radius-control);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -25,21 +26,21 @@
 
 :root {
   scroll-padding-top: 96px;
-  --background: #faf9f6;
-  --day-line: #597ab1;
-  --foreground: #1b2334;
-  --primary: #274780;
+  --background: #fcf9f2;
+  --day-line: #c75c45;
+  --foreground: #29211e;
+  --primary: #ad3624;
   --primary-foreground: #ffffff;
-  --brass: #a34029;
-  --border: #d6d9df;
-  --control-border: #788395;
+  --brass: #863d28;
+  --border: #e5dcd1;
+  --control-border: #968479;
   --surface: #ffffff;
-  --muted: #e7edf8;
-  --muted-foreground: #546076;
-  --destructive: #a53228;
-  --backdrop: rgb(20 26 23 / 42%);
-  --elevation: 0 14px 32px -18px rgb(37 45 41 / 22%), 0 4px 10px -4px rgb(37 45 41 / 8%);
-  --radius-control: 0.375rem;
+  --muted: #f8e5dc;
+  --muted-foreground: #695c52;
+  --destructive: #9e1835;
+  --backdrop: rgb(31 20 15 / 42%);
+  --elevation: 0 14px 32px -18px rgb(45 31 22 / 22%), 0 4px 10px -4px rgb(45 31 22 / 8%);
+  --radius-control: 0.25rem;
   --radius-panel: 8px;
   --radius-connection: 12px;
   color-scheme: light;
@@ -54,18 +55,18 @@
 }
 
 :root.dark {
-  --background: #131923;
-  --day-line: #89abe1;
-  --foreground: #eaf0fc;
-  --primary: #aecaff;
-  --primary-foreground: #131923;
-  --brass: #ffa38a;
-  --border: #38455b;
-  --control-border: #8998b2;
-  --surface: #1e2737;
-  --muted: #263752;
-  --muted-foreground: #b4c1d6;
-  --destructive: #f39a8e;
+  --background: #1e1917;
+  --day-line: #ee957e;
+  --foreground: #f7eee4;
+  --primary: #ffaa90;
+  --primary-foreground: #1e1917;
+  --brass: #f3bb8c;
+  --border: #493c36;
+  --control-border: #aa9487;
+  --surface: #292321;
+  --muted: #4b2e27;
+  --muted-foreground: #cfbfb2;
+  --destructive: #ff91a4;
   --backdrop: rgb(0 0 0 / 56%);
   --elevation: 0 18px 36px -18px rgb(0 0 0 / 60%), 0 4px 12px -4px rgb(0 0 0 / 40%);
   color-scheme: dark;
@@ -180,12 +181,14 @@ blockquote,
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
   flex-shrink: 0;
   min-height: 44px;
-  color: var(--primary);
-  font-size: 23px;
-  letter-spacing: 0.12em;
+  color: var(--foreground);
+  font-size: 29px;
+  line-height: 1;
+  font-weight: 500;
+  -webkit-text-stroke: 0.033em;
 }
 
 .brand img {
@@ -759,47 +762,6 @@ summary {
 }
 
 /* 阅读年鉴 */
-.reading-totals {
-  display: flex;
-  align-items: baseline;
-  gap: 12px 48px;
-  flex-wrap: wrap;
-  padding: 8px 0 28px;
-  color: var(--muted-foreground);
-  font-variant-numeric: tabular-nums;
-}
-.reading-totals > span {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: baseline;
-  gap: 4px 8px;
-  font-size: 14px;
-}
-.reading-totals > :where(span) > span {
-  grid-column: 1 / -1;
-}
-
-.reading-totals small {
-  align-self: end;
-  padding-bottom: 5px;
-}
-.reading-totals strong {
-  letter-spacing: -0.045em;
-  font-weight: 500;
-  color: var(--primary);
-  font-size: clamp(36px, 4vw, 56px);
-  line-height: 1.15;
-}
-.reading-totals small,
-.rhythm-key,
-.quote-panel time {
-  font-size: 14px;
-  color: var(--muted-foreground);
-}
-.overview .page-title {
-  font-size: clamp(30px, 3vw, 42px);
-  letter-spacing: -0.02em;
-}
 .data-panel {
   min-width: 0;
   padding-block: 20px;
@@ -810,6 +772,8 @@ summary {
   padding-block: 18px 0;
 }
 .rhythm-key {
+  color: var(--muted-foreground);
+  font-size: 14px;
   margin: 4px 0 12px;
 }
 .month-strip {
@@ -901,35 +865,6 @@ summary {
 .short-period .day-bars span i {
   width: 65%;
 }
-.reading-spread {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 5%;
-  padding: 28px 0 16px;
-  border-block: 1px solid var(--border);
-  margin-top: 8px;
-}
-.reading-spread > :only-child {
-  grid-column: 1 / -1;
-}
-.monthly-books li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 16px;
-  padding-block: 9px;
-}
-.monthly-books :where(li) > div {
-  overflow-wrap: anywhere;
-}
-.monthly-books :where(li) > span {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: var(--primary);
-}
-.note-total {
-  margin-top: 24px;
-}
 .panel-heading,
 .section-heading,
 .note-meta {
@@ -1008,11 +943,6 @@ summary {
   margin-block: 26px 16px;
 }
 
-.reading-spread .section-heading {
-  margin: 0 0 12px;
-  min-height: 44px;
-}
-
 .trend-footer .method-details {
   margin: 0;
 }
@@ -1050,11 +980,6 @@ summary {
   margin-bottom: 8px;
 }
 /* 书架与书封 */
-.book-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
-}
 
 .book-item {
   position: relative;
@@ -1073,19 +998,6 @@ summary {
   overflow: hidden;
   overflow-wrap: anywhere;
   color: var(--primary);
-}
-.book-grid:not(.book-list) .book-cover:not(:has(img)) {
-  border-inline-start: 4px solid var(--primary);
-  text-align: center;
-  font-family: var(--font-reading);
-  padding-block: 10px;
-  align-content: center;
-  grid-template-rows: minmax(0, auto) auto;
-}
-.book-grid:not(.book-list) .book-item:nth-child(3n + 2) .book-cover:not(:has(img)) {
-  color: var(--brass);
-  background: color-mix(in srgb, var(--brass) 10%, var(--background));
-  border-color: currentColor;
 }
 .book-cover:has(img) {
   display: block;
@@ -1217,29 +1129,6 @@ summary {
   font-variant-numeric: tabular-nums;
 }
 
-.monthly-books .book-item {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
-}
-.monthly-books :where(.book-copy) > span {
-  display: none;
-}
-
-/* 划线回顾 */
-.quote-panel blockquote {
-  max-width: 36em;
-  font-size: 23px;
-  line-height: 1.85;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  margin-bottom: 18px;
-}
-.quote-panel > p {
-  color: var(--muted-foreground);
-  font-size: 14px;
-}
 .chapter-tabs {
   gap: 6px;
   margin: 0 0 12px;
@@ -1619,9 +1508,8 @@ summary {
   border-bottom: 1px solid var(--border);
 }
 
-.book-list {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
+.book-list .book-item[aria-current="true"] {
+  background: var(--muted);
 }
 
 .book-list .book-item {
@@ -1634,12 +1522,12 @@ summary {
   transition: background-color 150ms ease;
 }
 
-:where(.book-list) .book-copy h2 {
+:where(.book-list) .book-copy h3 {
   margin-top: 0;
 }
 
 @media (hover: hover) {
-  .book-item:hover .book-trigger {
+  .book-trigger:hover {
     color: var(--primary);
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -1650,27 +1538,14 @@ summary {
   }
 }
 
-:where(.book-list, .monthly-books, .overview) .book-cover span {
+:where(.book-list, .overview) .book-cover span {
   display: none;
 }
-:is(.book-list, .monthly-books, .overview) .book-cover strong {
+:is(.book-list, .overview) .book-cover strong {
   font-size: 13px;
   padding: 4px;
   max-height: 100%;
   overflow: hidden;
-}
-.monthly-books .book-cover {
-  align-self: start;
-  max-height: 64px;
-}
-.overview .book-grid .book-item {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: 16px;
-}
-.overview :where(.book-copy) h3 {
-  margin-top: 0;
-  font-size: 17px;
 }
 .note-reading:has(.note-book) {
   display: grid;
@@ -2009,10 +1884,6 @@ summary {
   .note-list {
     margin-inline: auto;
   }
-  .reading-spread > :nth-child(2) {
-    border-inline-start: 1px solid var(--border);
-    padding-inline-start: 8%;
-  }
 }
 
 @media (max-width: 1100px) {
@@ -2039,12 +1910,6 @@ summary {
     font-size: 13px;
     padding-inline: 1px;
   }
-  .reading-spread {
-    gap: 4%;
-  }
-  .book-grid:not(.book-list) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 960px) {
@@ -2056,9 +1921,6 @@ summary {
   }
   .day-bars {
     height: 80px;
-  }
-  .overview .book-grid:not(.book-list) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   :root {
     scroll-padding-top: 16px;
@@ -2123,20 +1985,6 @@ summary {
   .module-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .book-grid:not(.book-list) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 16px;
-  }
-  .reading-spread {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-  .reading-totals {
-    gap: 8px 20px;
-  }
-  .reading-totals strong {
-    font-size: 30px;
-  }
   .page-content:has(.report-toolbar) {
     padding-top: 18px;
   }
@@ -2196,6 +2044,10 @@ summary {
   }
   .brand-name {
     display: none;
+  }
+  .brand img {
+    width: 36px;
+    height: 32px;
   }
   .primary-nav {
     gap: 0;
@@ -2264,20 +2116,7 @@ summary {
   }
 }
 
-@media (max-width: 420px) {
-  .book-grid:not(.book-list) {
-    gap: 20px 12px;
-  }
-  .book-grid .book-copy :is(h2, h3) {
-    font-size: 16px;
-  }
-}
-
 @media (max-width: 540px) {
-  .reading-totals small {
-    width: 100%;
-    padding-bottom: 0;
-  }
   .overview-trend:has(.daily-values) {
     display: block;
   }
@@ -2286,9 +2125,6 @@ summary {
   }
   .month-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .overview .book-grid:not(.book-list) {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {

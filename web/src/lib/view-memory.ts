@@ -5,6 +5,7 @@ export interface ViewSnapshot {
   category: string
   sort: string
   list: boolean
+  shelfSelection?: string
   noteType: string
   noteLimit: number
   includeNotes: boolean

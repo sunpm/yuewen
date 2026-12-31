@@ -26,7 +26,7 @@ export function useTheme() {
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
       document
         .querySelector('meta[name="theme-color"]')
-        ?.setAttribute('content', dark ? '#131923' : '#FAF9F6')
+        ?.setAttribute('content', dark ? '#1E1917' : '#FCF9F2')
     }
     const sync = (event: StorageEvent) => {
       if (event.key === themeKey || event.key === null) setPreference(storedTheme())
