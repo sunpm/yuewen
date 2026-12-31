@@ -14,7 +14,7 @@ import { Notebook, NoteMode } from '@/components/notebook'
 import { MonthDetail } from '@/components/report-insights'
 import { number, ReportHeading, ReportModule } from '@/components/report-module'
 import { SaveArchive } from '@/components/save-archive'
-import { BookCover, StudyOverview, StudyShelf } from '@/components/study'
+import { BookCover, booksWithTime, StudyOverview, StudyShelf } from '@/components/study'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -686,10 +686,9 @@ export function WorkspaceContent({
     }
   }
   const keyword = search.trim()
-  const times = new Map(report.insights?.density?.map((item) => [item.bookId, item.seconds]))
-  const recent = (view === 'notes' ? [] : report.books)
-    .map((book) => ({ ...book, seconds: book.seconds ?? times.get(book.id) ?? undefined }))
-    .sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''))
+  const recent = (view === 'notes' ? [] : booksWithTime(report)).sort((a, b) =>
+    (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''),
+  )
   const books = recent
     .filter(
       (book) =>

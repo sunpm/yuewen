@@ -1,7 +1,8 @@
 import { ApiError, api } from '@client/api'
+import type { ArchivedReport } from '@shared/archive'
 import type { Connection, Connections } from '@shared/connection'
 import type { RangeKey, ReportTarget } from '@shared/report'
-import { QueryClient, useMutation, useQuery } from '@tanstack/react-query'
+import { QueryClient, queryOptions, useMutation, useQuery } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
 import { clearViews } from '@/lib/view-memory'
 
@@ -96,6 +97,14 @@ export const message = (error: unknown) =>
 export const errorCode = (error: unknown) => (error instanceof ApiError ? error.code : '')
 export const gone = (error: unknown) =>
   ['ACCESS_REQUIRED', 'KEY_CHANGED', 'REPORT_EXPIRED', 'REPORT_REPLACED'].includes(errorCode(error))
+
+export function archiveQuery(context: string | undefined, id: string | undefined) {
+  return queryOptions({
+    queryKey: ['private', context, 'archives', id ?? 'detail'],
+    queryFn: ({ signal }) =>
+      api<ArchivedReport>(`/archives/${encodeURIComponent(id ?? '')}`, { signal }),
+  })
+}
 
 export function useConnections(enabled = true) {
   return useQuery({

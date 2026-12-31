@@ -4,6 +4,8 @@
 
 ## 当前阶段
 
+PC 历史报告与连接设置本地实施 `complete`。用存档摘要和选中详情接入 H53 预览与 H52 年鉴藏架，S53 使用现有配置检查与清除接口。已用隔离本地 D1 验收视图切换、只读报告、删除确认和连接维护。[体验专题](docs/plans/report-experience.md#archive-library) · [本地验收](docs/quality-log.md#archive-library)
+
 深度报告与阅读笔记本地实施 `complete`。已有模块接入章节索引、全年节律与双月对照，笔记支持按书翻阅和摘录墙。[体验专题](docs/plans/report-experience.md#deep-notebook) · [本地验收](docs/quality-log.md#deep-notebook)。公开站发布 `complete`。正式域名已复验全年节律、双月切换、同书链接和摘录墙筛选。[生产验收](docs/quality-log.md#deep-notebook-release) 之后的私有实例验证仍待可用环境。
 
 设计系统文档重写 `complete`。从官网与 PC 代码提取样式，核对公开实页，重写[设计系统](DESIGN.md)八个章节并生成 [Impeccable 配套数据](.impeccable/design.json)。下一次变更页面样式时同步核对对应规范和预览。[专题与验收](docs/plans/design.md#design-document)
@@ -60,7 +62,7 @@ PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull
 
 ## 下一步
 
-PC 实例专项 `pending`。有可用的私有实例和已保存报告后，核对真实采集、部分覆盖、日历分钟数、同范围单书时长和历史详情。[本地覆盖范围](docs/quality-log.md#study)
+PC 实例专项 `pending`。有可用的私有实例和已保存报告后，核对真实采集、部分覆盖、日历分钟数、同范围单书时长和历史详情。历史报告与设置尚需在私有实例验证真实授权、缺项存档和无正文快照。[本地覆盖范围](docs/quality-log.md#study)
 
 公开站正式域名已复验。私有站从 Zero Trust 订阅和本人邮箱准入接续，再远程构建、部署 Worker，核验匿名及本人访问。[发布方案](docs/plans/website.md#production-handoff)
 

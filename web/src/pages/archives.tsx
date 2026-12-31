@@ -1,12 +1,14 @@
 import { api } from '@client/api'
-import { ARCHIVE_LIMIT, type ArchivedReport, type ArchiveSummary } from '@shared/archive'
-import { duration } from '@shared/report'
+import { ARCHIVE_LIMIT, type ArchiveSummary } from '@shared/archive'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, Trash2 } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
+import { ArchiveLibrary } from '@/components/archive-library'
+import { ConfirmRemoval } from '@/components/confirm-removal'
 import { Button } from '@/components/ui/button'
 import {
+  archiveQuery,
   errorCode,
   flow,
   message,
@@ -30,8 +32,8 @@ export default function Archives() {
   const instance = connections.data?.instance
   const context = instance?.context
   const enabled = !!context && !connections.isFetching && !connections.isError
-  const key = ['private', context, 'archives', id ?? 'detail'] as const
-  const [confirmation, setConfirmation] = useState('')
+  const snapshot = archiveQuery(context, id)
+  const [confirmationId, setConfirmationId] = useState<string>()
   const [error, setError] = useState('')
   const action = useAction()
   const mounted = useRef(true)
@@ -40,12 +42,8 @@ export default function Archives() {
     enabled: enabled && !id,
     queryFn: ({ signal }) => api<ArchiveList>('/archives', { signal }),
   })
-  const detail = useQuery({
-    queryKey: key,
-    enabled: enabled && !!id,
-    queryFn: ({ signal }) =>
-      api<ArchivedReport>(`/archives/${encodeURIComponent(id ?? '')}`, { signal }),
-  })
+  const confirmation = list.data?.items.find((item) => item.id === confirmationId)
+  const detail = useQuery({ ...snapshot, enabled: enabled && !!id })
   const currentError = connections.error ?? (id ? detail.error : list.error)
   useEffect(() => {
     mounted.current = true
@@ -67,9 +65,9 @@ export default function Archives() {
           return api(`/archives/${archiveId}`, { method: 'DELETE' })
         })
         if (!mounted.current || run !== flow.generation) return
-        setConfirmation('')
-        queries.removeQueries({ queryKey: ['private', context, 'archives', archiveId] })
+        setConfirmationId(undefined)
         await list.refetch()
+        queries.removeQueries({ queryKey: ['private', context, 'archives', archiveId] })
       })
     } catch (value) {
       if (mounted.current && run === flow.generation) setError(message(value))
@@ -79,17 +77,13 @@ export default function Archives() {
     online()
     const run = flow.generation
     try {
-      const value = await queries.fetchQuery({
-        queryKey: key,
-        queryFn: ({ signal }) =>
-          api<ArchivedReport>(`/archives/${encodeURIComponent(id ?? '')}`, { signal }),
-      })
+      const value = await queries.fetchQuery(snapshot)
       if (!mounted.current || run !== flow.generation)
         throw new DOMException('页面已变化', 'AbortError')
       return { id: value.id, version: 0, keyVersion: 0, report: value.report }
     } catch (value) {
       if (['ACCESS_REQUIRED', 'ARCHIVE_NOT_FOUND'].includes(errorCode(value))) {
-        queries.removeQueries({ queryKey: key })
+        queries.removeQueries({ queryKey: snapshot.queryKey })
         setError(message(value))
       }
       throw value
@@ -211,103 +205,29 @@ export default function Archives() {
     )
   }
 
-  const count = list.data?.items.length ?? 0
-  const limit = list.data?.limit ?? ARCHIVE_LIMIT
-
   return (
     <>
-      {heading}
-      <section className="archive-page">
-        <div className="archive-summary-bar">
-          <div className="archive-quota">
-            <h2>
-              已保存 {count} / {limit} 份
-            </h2>
-          </div>
-          {count > 0 && (
-            <Link className="text-link" to="/overview">
-              查看当前报告
-            </Link>
-          )}
-        </div>
-        {error && (
-          <p role="alert" className="notice">
-            {error}
-          </p>
-        )}
-        {!count && (
-          <div className="empty-state">
-            <p>还没有历史报告。可在当前报告中选择「保存报告」。</p>
-            <div className="welcome-actions">
-              <Button variant="outline" asChild>
-                <Link to="/overview">前往当前报告</Link>
-              </Button>
-              <Button variant="ghost" asChild>
-                <Link to="/demo">查看示例报告</Link>
-              </Button>
-            </div>
-          </div>
-        )}
-        <div className="archive-list">
-          {list.data?.items.map((saved) => (
-            <article key={saved.id} className="archive-row">
-              <div className="archive-row-main">
-                <div className="archive-row-title">
-                  <span className="archive-tag">{saved.range.label}</span>
-                  <h3>
-                    <Link className="text-link" to={`/archives/${saved.id}`}>
-                      {saved.range.start || '起始日期未知'} — {saved.range.end}
-                    </Link>
-                  </h3>
-                </div>
-                <div className="archive-chips">
-                  <span className="archive-chip">{duration(saved.summary.seconds)}</span>
-                  <span className="archive-chip">
-                    {saved.summary.shelfCount ?? '未知'} 项书架记录
-                  </span>
-                  <span className="archive-chip">
-                    {saved.includeNotes ? '含笔记正文' : '未存笔记正文'}
-                  </span>
-                  {(saved.sourceStatus !== 'completed' || !saved.coverage.complete) && (
-                    <span className="archive-chip is-partial">部分数据</span>
-                  )}
-                </div>
-                <time dateTime={saved.createdAt}>保存于 {date(saved.createdAt)}</time>
-              </div>
-              <div className="connection-actions">
-                {confirmation === saved.id ? (
-                  <>
-                    <span className="muted-copy">删除这份存档？</span>
-                    <Button
-                      variant="destructive"
-                      disabled={action.isPending}
-                      onClick={() => void remove(saved.id)}
-                    >
-                      确认删除
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      disabled={action.isPending}
-                      onClick={() => setConfirmation('')}
-                    >
-                      取消
-                    </Button>
-                  </>
-                ) : (
-                  <Button
-                    variant="ghost"
-                    disabled={action.isPending}
-                    onClick={() => setConfirmation(saved.id)}
-                  >
-                    <Trash2 size={15} aria-hidden="true" />
-                    删除
-                  </Button>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <ArchiveLibrary
+        items={list.data?.items ?? []}
+        limit={list.data?.limit ?? ARCHIVE_LIMIT}
+        context={instance.context}
+        busy={action.isPending}
+        onDelete={(saved) => {
+          setError('')
+          setConfirmationId(saved.id)
+        }}
+      />
+      {confirmation && (
+        <ConfirmRemoval
+          title="删除这份存档？"
+          description={`${confirmation.range.start || '起始日期未知'} — ${confirmation.range.end} · 保存于 ${date(confirmation.createdAt)}`}
+          confirm="确认删除"
+          busy={action.isPending}
+          error={error}
+          onClose={() => setConfirmationId(undefined)}
+          onConfirm={() => remove(confirmation.id)}
+        />
+      )}
     </>
   )
 }

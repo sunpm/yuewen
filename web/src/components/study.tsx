@@ -17,6 +17,14 @@ export type Study = {
   notesFor: (bookId: string, withinMonth?: string) => To
 }
 
+export function booksWithTime(report: ReadingReport) {
+  const times = new Map(report.insights?.density?.map((item) => [item.bookId, item.seconds]))
+  return report.books.map((book) => ({
+    ...book,
+    seconds: book.seconds ?? times.get(book.id) ?? undefined,
+  }))
+}
+
 export function readingTime(seconds?: number) {
   if (seconds == null) return '—'
   if (seconds > 0 && seconds < 60) return '不足 1 分钟'

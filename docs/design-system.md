@@ -181,7 +181,7 @@ PC 常规页标题与引文使用 `--font-reading`。官网大标题和 PC 年�
 
 ### 6.2 表单、搜索与筛选
 
-PC 连接设置页沿用 2026-11-12 用户在 Live 中选定的布局，参数和组件规则见 [DESIGN.md](../DESIGN.md#components)，实际验收边界见[设置页记录](quality-log.md#settings-hierarchy-2026-11-12)。
+PC 连接设置按用途分行，历史报告在预览和年鉴藏架之间切换。参数和组件规则见 [DESIGN.md](../DESIGN.md#components)，实际验收边界见[设置和存档记录](quality-log.md#archive-library)。
 
 表单有明确标签，提示与错误靠近对应字段。占位文字用于示例输入，不替代标签。提交反馈说明发生了什么以及下一步可以做什么，不显示内部堆栈或原始服务回包。
 

@@ -155,6 +155,7 @@ export default function App() {
                         {navigation.slice(1).map(({ path }) => (
                           <Route key={path} path={path} element={<Workspace />} />
                         ))}
+                        <Route path="/settings" element={<Settings />} />
                         <Route path="/archives" element={<Archives />} />
                         <Route path="/archives/:id" element={<Archives />} />
                       </>
@@ -169,12 +170,7 @@ export default function App() {
                         </>
                       }
                     >
-                      {!publicDemo && (
-                        <>
-                          <Route path="/" element={<Home />} />
-                          <Route path="/settings" element={<Settings />} />
-                        </>
-                      )}
+                      {!publicDemo && <Route path="/" element={<Home />} />}
                       <Route
                         path="*"
                         element={

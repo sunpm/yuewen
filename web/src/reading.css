@@ -1,4 +1,4 @@
-:is(.notes-page, .report-page) .page-title {
+:is(.notes-page, .report-page, .archive-page, .settings-page) .page-title {
   font:
     600 30px / 1.35 "Songti SC",
     "STSong",
@@ -29,7 +29,8 @@
   touch-action: manipulation;
 }
 .report-page :where(select),
-.notebook :where(select) {
+.notebook :where(select),
+.archive-page :where(select) {
   cursor: pointer;
   background: var(--surface);
   color: var(--muted-foreground);
@@ -1179,5 +1180,554 @@
 @media (max-width: 760px) {
   .notes-page .report-sample {
     display: none;
+  }
+}
+
+/* 历史报告与连接设置 */
+.archive-page,
+.settings-page {
+  padding-block: 18px 32px;
+}
+.archive-page .page-title {
+  margin: 0;
+}
+.archive-heading .shelf-view,
+.archive-heading [data-slot="button"] {
+  border-color: var(--border);
+}
+.archive-heading [data-slot="button"],
+.setting-row [data-slot="button"]:not(.bg-primary) {
+  background: var(--surface);
+}
+.archive-heading [data-slot="button"]:hover,
+.setting-row [data-slot="button"]:not(.bg-primary):hover {
+  background: var(--muted);
+}
+.archive-page .archive-heading {
+  margin-bottom: 24px;
+  gap: 16px 24px;
+}
+.archive-count,
+.archive-tools,
+.archive-picker header,
+.archive-picker button,
+.archive-flags,
+.archive-flags span,
+.archive-page footer,
+.archive-books li,
+.setting-actions,
+.setting-actions span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.archive-count {
+  gap: 16px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.archive-count b {
+  color: var(--foreground);
+}
+.archive-marks {
+  display: flex;
+  gap: 3px;
+  width: 196px;
+  height: 12px;
+}
+.archive-marks i {
+  flex: 1;
+}
+.archive-tools {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.archive-tools .archive-count {
+  margin-left: auto;
+}
+.archive-tools button {
+  padding: 9px 18px;
+  font-size: 14px;
+  border-radius: var(--radius-control);
+  color: var(--muted-foreground);
+}
+.archive-tools button:hover,
+.archive-picker button:hover {
+  background: var(--soft);
+}
+.archive-page [aria-pressed="true"] {
+  background: var(--muted);
+  color: var(--primary);
+  font-weight: 500;
+}
+.archive-split {
+  display: grid;
+  grid-template-columns: 333px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.archive-picker,
+.archive-album {
+  padding: 18px 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-control);
+}
+.archive-picker header {
+  justify-content: space-between;
+  margin: 0 8px 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.archive-picker .archive-count {
+  display: grid;
+  gap: 6px;
+}
+.archive-picker .archive-marks {
+  gap: 2px;
+  width: 138px;
+  height: 6px;
+}
+.archive-picker > div {
+  max-height: clamp(350px, 65vh, 630px);
+  overflow-y: auto;
+}
+.archive-picker button {
+  width: 100%;
+  min-height: 86px;
+  border-radius: var(--radius-control);
+  padding: 11px 12px;
+  gap: 14px;
+  text-align: left;
+  font-size: 15px;
+}
+.archive-picker svg {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+.archive-page small,
+.archive-page time {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.archive-picker small,
+.archive-books small {
+  display: block;
+  margin-top: 6px;
+}
+.archive-tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-control);
+  color: var(--period, var(--primary));
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.archive-tag[data-kind="月报"] {
+  --period: light-dark(#456799, #adc8ef);
+}
+.archive-tag[data-kind="周报"] {
+  --period: var(--brass);
+}
+.archive-tag[data-kind="跨年"] {
+  --period: light-dark(#755184, #d2afde);
+}
+.archive-picker [aria-pressed="true"] .archive-tag {
+  background: var(--surface);
+}
+.archive-page .archive-preview {
+  padding: 0;
+  overflow: hidden;
+}
+.archive-preview > header {
+  background: var(--wash);
+  min-height: 153px;
+  padding: 20px 29px;
+  margin: 0;
+  flex-wrap: nowrap;
+}
+.archive-preview > header img {
+  width: 36%;
+  height: 120px;
+  object-fit: contain;
+}
+.archive-preview h2,
+.archive-album h2 {
+  font:
+    600 26px / 1.4 "Songti SC",
+    "STSong",
+    var(--font-reading);
+}
+.archive-preview p {
+  margin: 6px 0 12px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.archive-flags {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.archive-flags b {
+  color: var(--brass);
+}
+.archive-flags span {
+  gap: 6px;
+}
+.archive-inside {
+  padding: 0 30px;
+}
+.archive-inside dl,
+.archive-books ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.archive-inside dl {
+  padding: 23px 0;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.archive-inside :where(dl) div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+}
+.archive-inside :where(dd) strong {
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  color: var(--foreground);
+  margin-right: 3px;
+  line-height: 1.3;
+}
+.archive-plot,
+.archive-books,
+.archive-page footer {
+  border-top: 1px solid var(--border);
+  padding: 17px 0;
+}
+.archive-inside h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.archive-bars {
+  height: 145px;
+  display: flex;
+  padding: 0 0 26px;
+  margin-top: 12px;
+}
+.archive-bars > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  color: var(--muted-foreground);
+  gap: 4px;
+  font-size: 12px;
+}
+.archive-bars b {
+  font-weight: 500;
+}
+.archive-bars span {
+  position: absolute;
+  top: 100%;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+.archive-bars i {
+  background: var(--bar);
+  width: 47%;
+  max-width: 24px;
+  min-width: 3px;
+  border-radius: 3px 3px 0 0;
+}
+.archive-bars .peak,
+.archive-bars > div:hover i {
+  background: var(--primary);
+}
+.archive-books ul {
+  margin-top: 14px;
+}
+.archive-books .book-cover {
+  width: 47px;
+  font-size: 12px;
+}
+.archive-page footer {
+  padding: 15px 30px;
+  flex-wrap: wrap;
+}
+.archive-page .archive-delete {
+  min-width: 44px;
+  margin-left: auto;
+  padding-inline: 12px;
+  color: var(--muted-foreground);
+}
+.archive-page .archive-delete:hover {
+  color: var(--destructive);
+}
+.archive-preview :where(footer) a:hover {
+  color: var(--primary-foreground);
+}
+.archive-albums {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 338px), 1fr));
+  gap: 20px;
+}
+.archive-album {
+  display: grid;
+  grid-template-columns: min(32%, 135px) minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: center;
+  padding: 23px 22px 0;
+}
+.archive-album h2 {
+  font-size: 21px;
+}
+.archive-album a:hover,
+.archive-album footer a:hover {
+  color: var(--primary);
+}
+.archive-album p {
+  font-size: 12px;
+  margin: 6px 0;
+}
+.archive-time {
+  font-size: 14px;
+  margin: 18px 0 12px;
+}
+.archive-album footer {
+  grid-column: 1 / -1;
+  margin-top: 22px;
+  padding: 7px 0;
+  gap: 5px;
+}
+.archive-album :where(footer) .text-link {
+  font-size: 13px;
+}
+.archive-jacket {
+  display: block;
+  position: relative;
+  border-radius: 2px 5px 5px 2px;
+  color: #ffdb9c;
+  box-shadow:
+    0 8px 11px -4px #2a1b1440,
+    2px 2px 3px #20161025;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.archive-jacket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #13030240,
+      #ffffff22 3%,
+      #13030235 7%,
+      #fff1 10%,
+      transparent 13%,
+      transparent 97%,
+      #13030224
+    ),
+    repeating-linear-gradient(90deg, transparent 0, #fff1 1px, transparent 2px),
+    repeating-linear-gradient(0deg, transparent 0, #21090818 1px, transparent 2px);
+}
+.archive-jacket span {
+  position: absolute;
+  top: 23%;
+  left: 11%;
+  right: 2%;
+  display: grid;
+  justify-items: center;
+  gap: 5cqw;
+  font: 500 9.5cqw / 1.4 var(--font-reading);
+  letter-spacing: 0.2em;
+}
+.archive-jacket strong {
+  font:
+    500 19cqw / 1.1 Georgia,
+    "Songti SC",
+    var(--font-reading);
+  letter-spacing: 0.02em;
+  color: #fff3d4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .archive-jacket {
+    transition: transform 0.2s;
+  }
+  .archive-cover:hover .archive-jacket,
+  .archive-album:has(h2 a:hover) .archive-jacket {
+    transform: translateY(-3px);
+  }
+}
+
+.settings-page {
+  max-width: 920px;
+  margin: auto;
+  padding-top: 44px;
+}
+.settings-page > header {
+  border-bottom: 1px solid var(--control-border);
+}
+.settings-page > header img {
+  width: min(225px, 45%);
+  margin-bottom: 24px;
+}
+.setting-row {
+  display: grid;
+  grid-template-columns: 29px 1fr auto;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 20px 0;
+  min-height: 103px;
+}
+.setting-row:has(> h2) {
+  min-height: 82px;
+}
+.setting-row + .setting-row {
+  border-top: 1px solid var(--border);
+}
+.setting-row > svg {
+  color: var(--muted-foreground);
+  width: 21px;
+  justify-self: center;
+  stroke-width: 1.6;
+}
+.setting-row h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.setting-row p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+  margin-top: 6px;
+}
+.setting-actions {
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.setting-actions span {
+  gap: 7px;
+}
+.setting-row [data-slot="button"] {
+  min-height: 38px;
+  padding: 7px 14px;
+}
+.setting-row .text-link {
+  font-size: 14px;
+}
+@media (max-width: 1050px) {
+  .archive-split {
+    grid-template-columns: 305px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .archive-inside,
+  .archive-preview > header,
+  .archive-page footer {
+    padding-inline: 18px;
+  }
+  .archive-album footer {
+    padding-inline: 0;
+  }
+  .archive-tools .archive-marks {
+    display: none;
+  }
+  .archive-books ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 830px) {
+  .archive-split {
+    grid-template-columns: 1fr;
+  }
+  .archive-picker > div {
+    display: flex;
+    overflow: auto;
+    gap: 4px;
+  }
+  .archive-picker button {
+    min-width: 236px;
+    min-height: 70px;
+  }
+  .archive-picker header {
+    margin-bottom: 8px;
+    padding-bottom: 10px;
+  }
+  .archive-tools .archive-count {
+    margin-left: 0;
+  }
+  .archive-tools {
+    justify-content: space-between;
+  }
+  .setting-row {
+    grid-template-columns: 24px 1fr;
+  }
+  .setting-row > :last-child {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .setting-actions {
+    gap: 6px 18px;
+  }
+}
+@media (max-width: 620px) {
+  .archive-heading .shelf-view {
+    order: 1;
+  }
+  .archive-page .archive-heading {
+    gap: 12px;
+  }
+  .archive-tools button {
+    padding-inline: 12px;
+  }
+  .archive-preview > header img {
+    display: none;
+  }
+  .archive-preview > header {
+    min-height: 0;
+  }
+  .archive-preview h2 {
+    font-size: 22px;
+  }
+  .archive-inside :where(dd) strong {
+    font-size: 20px;
+  }
+  .archive-plot {
+    overflow-x: auto;
+  }
+  .archive-bars {
+    min-width: 460px;
+  }
+  .archive-page footer {
+    gap: 4px;
+  }
+  .archive-album {
+    column-gap: 14px;
+    padding: 16px 12px 0;
+  }
+  .archive-album h2 {
+    font-size: 18px;
+  }
+  .archive-album time {
+    font-size: 12px;
+  }
+  .archive-time {
+    margin: 10px 0;
+  }
+  .settings-page {
+    padding-top: 18px;
   }
 }
