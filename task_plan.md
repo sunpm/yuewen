@@ -4,7 +4,7 @@
 
 ## 当前阶段
 
-书猫与书房公开发布 `in_progress`。通过 `main` 触发 Netlify 官网与 PC 示例部署。以正式域名载入新标志、首页进入阅读概览、书架选书与同书笔记正常为完成判据。[发布路径](docs/plans/website.md#production-handoff)
+书猫与书房公开发布 `complete`。官网、PC 阅读概览与书架已从 `main` 发布，正式域名已复验书猫标志、主题继承、书架选书和同书笔记。[生产验收](docs/quality-log.md#book-cat-release) · [发布路径](docs/plans/website.md#production-handoff)
 
 书猫与朱砂米纸品牌更新本地实施 `complete`。沿用 W21、P31 和 P33 布局，更新[品牌源与主题](docs/plans/design.md#visual)，重新生成共享标志和官网明暗预览。官网、阅读概览、书架及选书路径已用公开示例[本地复验](docs/quality-log.md#book-cat)。
 
@@ -56,7 +56,7 @@ PC 概览月度复盘：complete。[PR #55](https://github.com/sunpm/yuewen/pull
 
 ## 下一步
 
-PC 实例专项 `pending`。有可用的私有实例和已保存报告后，核对真实采集、部分覆盖、日历分钟数、同范围单书时长和历史详情。发布前复核合并站点的官网到交互示例跳转、主题继承与新图标加载。[本地覆盖范围](docs/quality-log.md#study)
+PC 实例专项 `pending`。有可用的私有实例和已保存报告后，核对真实采集、部分覆盖、日历分钟数、同范围单书时长和历史详情。[本地覆盖范围](docs/quality-log.md#study)
 
 公开站正式域名已复验。私有站从 Zero Trust 订阅和本人邮箱准入接续，再远程构建、部署 Worker，核验匿名及本人访问。[发布方案](docs/plans/website.md#production-handoff)
 

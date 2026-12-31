@@ -8,7 +8,7 @@
 
 ## 公开入口版式
 
-2026-12-31 · W21 本地实施 `complete`。[首页](../../site/src/pages/index.astro)首屏使用[公开 PC 概览实图](../../site/public/reading-overview.webp)，预览和主按钮进入 `/me/`，顶栏「报告示例」保留静态年鉴 `/sample/`。按同一 2025 年报告取时长前五，书名和封面进入同书笔记。使用书猫标志和朱砂米纸配色。更新时从同一公开交互示例截取 1420 × 960 的浅色和[深色概览](../../site/public/reading-overview-dark.webp)，跟随官网主题切换。[品牌验收](../quality-log.md#book-cat)。[验收](../quality-log.md#study)已核对目标和分站实页，合并部署后复验同源跳转。
+2026-12-31 · W21 公开发布 `complete`。[首页](../../site/src/pages/index.astro)首屏使用[公开 PC 概览实图](../../site/public/reading-overview.webp)，预览和主按钮进入 `/me/`，顶栏「报告示例」保留静态年鉴 `/sample/`。按同一 2025 年报告取时长前五，书名和封面进入同书笔记。使用书猫标志和朱砂米纸配色。更新时从同一公开交互示例截取 1420 × 960 的浅色和[深色概览](../../site/public/reading-overview-dark.webp)，跟随官网主题切换。[品牌验收](../quality-log.md#book-cat) · [同源跳转与生产验收](../quality-log.md#book-cat-release)
 
 2026-12-30 · 本地实现 `complete`。首页、模拟年鉴和文档沿用同一主题。保留原导航、示例路径和部署边界。页面样式位于 `site/src/styles/`，通过本地 Astro 与 `/me/` 生产构建检查。未发布。[验收记录](../quality-log.md#ink-journal)
 
@@ -16,7 +16,7 @@
 
 ## 公开站与私有实例发布方案
 
-2026-12-02 · 公开站发布与验收 `complete`，私有实例 `in_progress`。[发布与验收记录](../quality-log.md#production-release-58)
+2026-12-31 · 公开站发布与验收 `complete`，私有实例 `in_progress`。[本轮公开发布](../quality-log.md#book-cat-release) · [首次发布](../quality-log.md#production-release-58)
 
 | 地址 | 用途 | 发布目标 |
 | --- | --- | --- |

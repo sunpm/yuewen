@@ -1,5 +1,14 @@
 # 开发验证记录
 
+<a id="book-cat-release"></a>
+
+## 2026-12-31 · 书猫与书房公开发布
+
+- [应用提交](https://github.com/sunpm/yuewen/commit/6f8081c7f760ef5839e91d8d8f38c6b619152703)推送前，React 类型检查、lint、数据测试 10 项、暂存区差异检查通过。GitHub 未返回 Netlify 状态，改查[生产部署](https://app.netlify.com/projects/sunpm-read/deploys/6b35cdb524ffac1659c7c759)，确认 `main@6f8081c` 已发布。官网浅色预览、书猫图标和书架橘猫图片的线上 SHA-256 均与本地一致。
+- Chromium 从[官网](https://read.sunpm.me/)切换深色，预览加载深色实图。「查看示例报告」进入[阅读概览](https://read.sunpm.me/me/)，保持深色，2025 年共 88.1 小时、118 天、13 本、62 条笔记。恢复自动主题后主色为 `#ad3624`，12 月有 18 个书封日。
+- [我的书架](https://read.sunpm.me/me/?view=shelf)的橘猫图解码后为 1000 × 400。点《小王子》封面，单书回顾显示 58 分钟、2 天、2 条笔记。「全部笔记」进入[同书笔记](https://read.sunpm.me/me/?view=notes&book=demo-2)，书名和条数一致。
+- 界面与用途见[品牌](#book-cat)和[书房](#study)清单。此次发布只涉及 Netlify 公开站，未操作私有 Worker、D1 或真实阅读账户。
+
 <a id="book-cat"></a>
 
 ## 2026-12-31 · 书猫标志与朱砂米纸主题
