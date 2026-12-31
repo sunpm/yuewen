@@ -16,7 +16,7 @@
 
 ## 公开站与私有实例发布方案
 
-2026-12-31 · 公开站发布与验收 `complete`，私有实例 `in_progress`。[本轮公开发布](../quality-log.md#book-cat-release) · [首次发布](../quality-log.md#production-release-58)
+2026-12-31 · 公开站发布与验收 `complete`，私有实例 `in_progress`。[深度报告与笔记发布](../quality-log.md#deep-notebook-release) · [书猫与书房发布](../quality-log.md#book-cat-release) · [首次发布](../quality-log.md#production-release-58)
 
 | 地址 | 用途 | 发布目标 |
 | --- | --- | --- |

@@ -1,5 +1,14 @@
 # 开发验证记录
 
+<a id="deep-notebook-release"></a>
+
+## 2026-12-31 · 深度报告与阅读笔记公开发布
+
+- [应用提交](https://github.com/sunpm/yuewen/commit/c89b760a1605bc5ba04487dd7ea671cef69bbe91)推送前，React 类型检查、lint、数据测试 10 项、设计与指南格式及暂存区差异检查通过。GitHub 未返回构建结果，在 [Netlify 生产部署](https://app.netlify.com/projects/sunpm-read/deploys/6b35fe37d2819a37011e4d5b)确认 `main@c89b760` 已发布。
+- 从正式域名进入[深度报告](https://read.sunpm.me/me/?view=report)，默认全年节律显示 88.1 小时、118 天，三张图和台灯均加载。双月对照显示 8 月比 12 月多读 5.1 小时，交换后方向反转，左页改为 5 月后比 8 月少读 7.5 小时。
+- 点击右页摘录进入[《白夜行》8 月笔记](https://read.sunpm.me/me/?view=notes&book=demo-5&month=2025-08)，按书翻阅显示 6 条。选择划线，搜索「记事簿」，切换摘录墙后保留 8 月 16 日的 1 条结果，关键词未进入地址。清除筛选后仍在摘录墙，恢复全年 62 条，首屏有 9 张卡片。
+- [使用指南](https://read.sunpm.me/docs/report/)已包含双月对照和摘录墙说明。发布范围为 Netlify 公开站，不涉及独立私有实例和真实阅读数据。
+
 <a id="deep-notebook"></a>
 
 ## 2026-12-31 · 深度报告和阅读笔记
